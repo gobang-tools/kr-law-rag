@@ -13,10 +13,10 @@ authors = [
   {name = "gobang-tools"}
 ]
 dependencies = [
-  "fastapi>=0.115.0",
-  "uvicorn>=0.30.0",
-  "pydantic>=2.0.0",
-  "defusedxml>=0.7.1",
+  "fastapi==0.127.0",
+  "uvicorn==0.40.0",
+  "pydantic==2.12.4",
+  "defusedxml==0.7.1",
 ]
 
 [project.scripts]
