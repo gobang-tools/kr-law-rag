@@ -24,7 +24,7 @@
 ## 설치 및 실행
 
 ```bash
-git clone https://github.com/OWNER/kr-law-rag.git
+git clone https://github.com/gobang-tools/kr-law-rag.git
 cd kr-law-rag
 pip install -r requirements.txt
 python3 -m kr_law_rag verify-packs
