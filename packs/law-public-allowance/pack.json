@@ -1,0 +1,24 @@
+{
+  "id": "law-public-allowance",
+  "name": "공무원수당 등에 관한 규정",
+  "label": "공무원수당 등에 관한 규정 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-09-29-36728",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "인사혁신처 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "002303",
+    "title": "공무원수당 등에 관한 규정",
+    "law_type": "대통령령",
+    "promulgated_on": "2026-09-29",
+    "promulgation_no": "36728",
+    "effective_on": "2026-10-02",
+    "ministry": "인사혁신처",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=290323",
+    "fetched_at": "2026-10-31T07:50:19+00:00",
+    "raw_sha256": "ca0461dd0b6d643b8bed74b61b4b5691825d39fc474e572f880fae3ada18d28a",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

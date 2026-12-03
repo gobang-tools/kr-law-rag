@@ -1,0 +1,29 @@
+{
+  "id": "rule-travel-expense-guideline",
+  "name": "공무원보수 등의 업무지침",
+  "label": "공무원 여비 업무 처리기준 (인사혁신처 예규 제9장)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-10-01-226",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "인사혁신처 소관 행정규칙 제9장 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "29532",
+    "title": "공무원보수 등의 업무지침",
+    "law_type": "예규",
+    "promulgated_on": "2026-10-01",
+    "promulgation_no": "226",
+    "effective_on": "2026-10-01",
+    "ministry": "인사혁신처",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=admrul&type=XML&ID=2100000285788",
+    "attachment_url": "http://law.go.kr/flDownload.do?flSeq=170002247",
+    "fetched_at": "2026-10-09T12:38:30+00:00",
+    "raw_file": "raw/rule.hwpx",
+    "raw_sha256": "ffd0a7f64856143380bdb0d7d7643418094eccd61a2d7adf8c28899bbe8e80ee",
+    "text_sha256": "26752f05f2480354ed1e31a2fcf6b17d14a12600257f4ba0520e4b71b1b91fc3",
+    "fetch_method": "law.go.kr DRF lawService(admrul) + HWPX attachment",
+    "chapter": "제9장",
+    "section_count": 89
+  }
+}

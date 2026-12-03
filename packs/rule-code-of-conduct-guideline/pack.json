@@ -1,0 +1,27 @@
+{
+  "id": "rule-code-of-conduct-guideline",
+  "name": "공직자 행동강령 운영지침",
+  "label": "공직자 행동강령 운영지침 (국민권익위원회 예규)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2024-09-10-322",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "국민권익위원회 소관 행정규칙 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "33736",
+    "admrul_serial": "2100000247036",
+    "title": "공직자 행동강령 운영지침",
+    "law_type": "예규",
+    "promulgated_on": "2024-09-10",
+    "promulgation_no": "322",
+    "effective_on": "2024-09-10",
+    "ministry": "국민권익위원회",
+    "department": "국민권익위원회(행동강령과)",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=admrul&type=XML&ID=2100000247036",
+    "fetched_at": "2026-10-31T07:50:50+00:00",
+    "raw_file": "raw/rule.xml",
+    "raw_sha256": "964b97d9a6a0a8265a32375822d146a045dd44fbd2e85d4ec2767e1b21993721",
+    "fetch_method": "law.go.kr DRF lawService(admrul)"
+  }
+}

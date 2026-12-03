@@ -1,0 +1,27 @@
+{
+  "id": "rule-contract-negotiation",
+  "name": "(계약예규) 협상에 의한 계약체결기준",
+  "label": "(계약예규) 협상에 의한 계약체결기준 (재정경제부 계약예규)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-01-02-40",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "재정경제부 소관 행정규칙 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "27946",
+    "admrul_serial": "2100000272436",
+    "title": "(계약예규) 협상에 의한 계약체결기준",
+    "law_type": "계약예규",
+    "promulgated_on": "2026-01-02",
+    "promulgation_no": "40",
+    "effective_on": "2026-01-02",
+    "ministry": "재정경제부",
+    "department": "재정경제부(계약정책과)",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=admrul&type=XML&ID=2100000272436",
+    "fetched_at": "2026-10-31T07:50:42+00:00",
+    "raw_file": "raw/rule.xml",
+    "raw_sha256": "9550bf46b1f1206fa3b0199374605bd19d92e426022832c1f42f268feef3b8e3",
+    "fetch_method": "law.go.kr DRF lawService(admrul)"
+  }
+}

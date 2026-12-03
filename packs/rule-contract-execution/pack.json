@@ -1,0 +1,27 @@
+{
+  "id": "rule-contract-execution",
+  "name": "(계약예규)정부 입찰ㆍ계약 집행기준",
+  "label": "(계약예규)정부 입찰ㆍ계약 집행기준 (재정경제부 계약예규)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-08-25-172",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "재정경제부 소관 행정규칙 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "34470",
+    "admrul_serial": "2100000284266",
+    "title": "(계약예규)정부 입찰ㆍ계약 집행기준",
+    "law_type": "계약예규",
+    "promulgated_on": "2026-08-25",
+    "promulgation_no": "172",
+    "effective_on": "2026-08-25",
+    "ministry": "재정경제부",
+    "department": "재정경제부(계약정책과)",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=admrul&type=XML&ID=2100000284266",
+    "fetched_at": "2026-10-31T07:50:40+00:00",
+    "raw_file": "raw/rule.xml",
+    "raw_sha256": "43be3106629abc3ea2dc60cecb22826b80fa54c5d60fc231399c76fb191cd444",
+    "fetch_method": "law.go.kr DRF lawService(admrul)"
+  }
+}

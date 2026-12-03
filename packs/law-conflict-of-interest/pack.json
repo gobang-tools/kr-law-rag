@@ -1,0 +1,24 @@
+{
+  "id": "law-conflict-of-interest",
+  "name": "공직자의 이해충돌 방지법",
+  "label": "공직자의 이해충돌 방지법 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-03-24-21490",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "국민권익위원회 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "014082",
+    "title": "공직자의 이해충돌 방지법",
+    "law_type": "법률",
+    "promulgated_on": "2026-03-24",
+    "promulgation_no": "21490",
+    "effective_on": "2026-10-02",
+    "ministry": "국민권익위원회",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=290665",
+    "fetched_at": "2026-10-31T15:19:41+00:00",
+    "raw_sha256": "570231cf0b4b67c5d048299e92e0caa6c98892cf8f7a3638e57aa14247c438f0",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

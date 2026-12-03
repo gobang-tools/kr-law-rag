@@ -1,0 +1,24 @@
+{
+  "id": "rule-records",
+  "name": "공공기록물 관리에 관한 법률 시행규칙",
+  "label": "공공기록물 관리에 관한 법률 시행규칙 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-09-11-00642",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "행정안전부 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "006294",
+    "title": "공공기록물 관리에 관한 법률 시행규칙",
+    "law_type": "행정안전부령",
+    "promulgated_on": "2026-09-11",
+    "promulgation_no": "00642",
+    "effective_on": "2026-09-11",
+    "ministry": "행정안전부",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=289825",
+    "fetched_at": "2026-10-31T07:50:33+00:00",
+    "raw_sha256": "872b1610463a9b8ea0adf574403288156e81451f8de6533fa2cbb2eee24b548e",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

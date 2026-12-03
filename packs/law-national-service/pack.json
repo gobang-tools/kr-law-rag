@@ -1,0 +1,24 @@
+{
+  "id": "law-national-service",
+  "name": "국가공무원 복무규정",
+  "label": "국가공무원 복무규정 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-09-29-36728",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "인사혁신처 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "002643",
+    "title": "국가공무원 복무규정",
+    "law_type": "대통령령",
+    "promulgated_on": "2026-09-29",
+    "promulgation_no": "36728",
+    "effective_on": "2026-10-02",
+    "ministry": "인사혁신처",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=290349",
+    "fetched_at": "2026-10-09T12:33:32+00:00",
+    "raw_sha256": "b15aead92fada4fcd48bd834a95729b0f663f7962b89eff7fcb4be6cb357aa4b",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

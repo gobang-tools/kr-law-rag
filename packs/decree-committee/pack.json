@@ -1,0 +1,24 @@
+{
+  "id": "decree-committee",
+  "name": "행정기관 소속 위원회의 설치ㆍ운영에 관한 법률 시행령",
+  "label": "행정기관 소속 위원회의 설치ㆍ운영에 관한 법률 시행령 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2023-11-16-33868",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "행정안전부 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "010953",
+    "title": "행정기관 소속 위원회의 설치ㆍ운영에 관한 법률 시행령",
+    "law_type": "대통령령",
+    "promulgated_on": "2023-11-16",
+    "promulgation_no": "33868",
+    "effective_on": "2023-11-17",
+    "ministry": "행정안전부",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=256109",
+    "fetched_at": "2026-10-31T07:50:30+00:00",
+    "raw_sha256": "869c4af78ab1ce5c852b5ab9f4076b60d224facdfd6035415aaf2534831f0661",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

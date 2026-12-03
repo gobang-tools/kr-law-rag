@@ -1,0 +1,27 @@
+{
+  "id": "rule-local-accounting",
+  "name": "지방자치단체 회계관리에 관한 훈령",
+  "label": "지방자치단체 회계관리에 관한 훈령 (행정안전부 훈령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-06-28-446",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "행정안전부 소관 행정규칙 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "29449",
+    "admrul_serial": "2100000281370",
+    "title": "지방자치단체 회계관리에 관한 훈령",
+    "law_type": "훈령",
+    "promulgated_on": "2026-06-28",
+    "promulgation_no": "446",
+    "effective_on": "2026-07-06",
+    "ministry": "행정안전부",
+    "department": "행정안전부(회계계약제도과)",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=admrul&type=XML&ID=2100000281370",
+    "fetched_at": "2026-10-31T07:50:46+00:00",
+    "raw_file": "raw/rule.xml",
+    "raw_sha256": "88347a5ce7b2fe9db5fa69f6a4c12cb1a42c55a0d975b499c695bba993f74ac5",
+    "fetch_method": "law.go.kr DRF lawService(admrul)"
+  }
+}

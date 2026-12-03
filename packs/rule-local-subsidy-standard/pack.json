@@ -1,0 +1,27 @@
+{
+  "id": "rule-local-subsidy-standard",
+  "name": "지방보조금 관리기준",
+  "label": "지방보조금 관리기준 (행정안전부 예규)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-08-18-378",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "행정안전부 소관 행정규칙 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "2088809",
+    "admrul_serial": "2100000284062",
+    "title": "지방보조금 관리기준",
+    "law_type": "예규",
+    "promulgated_on": "2026-08-18",
+    "promulgation_no": "378",
+    "effective_on": "2026-08-18",
+    "ministry": "행정안전부",
+    "department": "행정안전부(재정협력과)",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=admrul&type=XML&ID=2100000284062",
+    "fetched_at": "2026-10-31T07:50:38+00:00",
+    "raw_file": "raw/rule.xml",
+    "raw_sha256": "f0fada218549795dfe623fda83001421375bcd14697f2ec3f19e9407a94d19f2",
+    "fetch_method": "law.go.kr DRF lawService(admrul)"
+  }
+}

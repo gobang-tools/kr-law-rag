@@ -1,0 +1,31 @@
+{
+  "id": "rule-goods-administration",
+  "name": "물품관리 사무처리규정",
+  "label": "공개 행정규칙 · 선별 조문 참조",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-01-23-2342",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "물품관리 사무처리규정 선별 조문 · 조달청 소관 · 기관 적용 확인 필요",
+  "provenance": {
+    "law_id": "24623",
+    "rule_serial": "2100000274000",
+    "title": "물품관리 사무처리규정",
+    "law_type": "훈령",
+    "promulgation_no": "2342",
+    "promulgated_on": "2026-01-23",
+    "effective_on": "2026-01-23",
+    "ministry": "조달청",
+    "source_url": "https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000274000&admRulId=24623&joTpYn=Y&languageType=KO&chrClsCd=010202&prmlNo=2342&prmlYd=20260123&efYd=20260123",
+    "fetched_at": "2026-10-23T18:41:50.372317+00:00",
+    "raw_sha256": "8505676080ae4ff587fc1e86efa9f9354b1fb71e899dc1716956716d14dfd499",
+    "raw_file": "raw/rule.html",
+    "fetch_method": "law.go.kr official article-form HTML admRulLsInfoR",
+    "selected_articles": [
+      "제1조",
+      "제17조",
+      "제32조"
+    ]
+  }
+}

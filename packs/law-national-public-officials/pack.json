@@ -1,0 +1,24 @@
+{
+  "id": "law-national-public-officials",
+  "name": "국가공무원법",
+  "label": "국가공무원법 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-04-21-21574",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "인사혁신처 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "001719",
+    "title": "국가공무원법",
+    "law_type": "법률",
+    "promulgated_on": "2026-04-21",
+    "promulgation_no": "21574",
+    "effective_on": "2026-10-22",
+    "ministry": "인사혁신처",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=285489",
+    "fetched_at": "2026-10-31T15:19:48+00:00",
+    "raw_sha256": "8c2cd24bd239da28e8ea17b63326828e8e35a4e2ad6a35c3c27d4ac91646d64b",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

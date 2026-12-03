@@ -1,0 +1,24 @@
+{
+  "id": "decree-public-ethics",
+  "name": "공직자윤리법 시행령",
+  "label": "공직자윤리법 시행령 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-09-29-36728",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "인사혁신처 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "002384",
+    "title": "공직자윤리법 시행령",
+    "law_type": "대통령령",
+    "promulgated_on": "2026-09-29",
+    "promulgation_no": "36728",
+    "effective_on": "2026-10-02",
+    "ministry": "인사혁신처",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=290341",
+    "fetched_at": "2026-10-31T15:19:46+00:00",
+    "raw_sha256": "50e1a81d5cdc4a15e3c2dd55724fceda1ec36c5d69c39112b234f52a930260e6",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

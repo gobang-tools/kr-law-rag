@@ -1,0 +1,24 @@
+{
+  "id": "law-subsidy",
+  "name": "보조금 관리에 관한 법률",
+  "label": "보조금 관리에 관한 법률 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-06-02-21751",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "기획예산처 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "000729",
+    "title": "보조금 관리에 관한 법률",
+    "law_type": "법률",
+    "promulgated_on": "2026-06-02",
+    "promulgation_no": "21751",
+    "effective_on": "2026-06-02",
+    "ministry": "기획예산처",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=286449",
+    "fetched_at": "2026-10-31T07:50:06+00:00",
+    "raw_sha256": "2b11b5926e7c258caedb0d02173448e8d0cdd1cfa51bdacaeb8eafc793afeef1",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

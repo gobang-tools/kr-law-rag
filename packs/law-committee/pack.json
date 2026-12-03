@@ -1,0 +1,24 @@
+{
+  "id": "law-committee",
+  "name": "행정기관 소속 위원회의 설치ㆍ운영에 관한 법률",
+  "label": "행정기관 소속 위원회의 설치ㆍ운영에 관한 법률 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2023-05-16-19407",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "행정안전부 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "010893",
+    "title": "행정기관 소속 위원회의 설치ㆍ운영에 관한 법률",
+    "law_type": "법률",
+    "promulgated_on": "2023-05-16",
+    "promulgation_no": "19407",
+    "effective_on": "2023-11-17",
+    "ministry": "행정안전부",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=250953",
+    "fetched_at": "2026-10-31T07:50:29+00:00",
+    "raw_sha256": "904c94be53c924e4d9f34571ae9475da4b4c6d52112c36c85db7b6be8506d071",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

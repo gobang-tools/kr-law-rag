@@ -1,0 +1,27 @@
+{
+  "id": "rule-subsidy-guideline",
+  "name": "국고보조금 통합관리지침",
+  "label": "국고보조금 통합관리지침 (기획예산처 공고)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-05-20-2026-108",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "기획예산처 소관 행정규칙 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "56590",
+    "admrul_serial": "2100000279462",
+    "title": "국고보조금 통합관리지침",
+    "law_type": "공고",
+    "promulgated_on": "2026-05-20",
+    "promulgation_no": "2026-108",
+    "effective_on": "2026-05-20",
+    "ministry": "기획예산처",
+    "department": "기획예산처(성과제도혁신과)",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=admrul&type=XML&ID=2100000279462",
+    "fetched_at": "2026-10-31T07:50:37+00:00",
+    "raw_file": "raw/rule.xml",
+    "raw_sha256": "25c51ef2107cf45e08585cb5c1cc4507b03af92fcb49208d4e6516e64fa59416",
+    "fetch_method": "law.go.kr DRF lawService(admrul)"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "law-code-of-conduct",
+  "name": "공무원 행동강령",
+  "label": "공무원 행동강령 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2022-06-02-32661",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "국민권익위원회 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "009485",
+    "title": "공무원 행동강령",
+    "law_type": "대통령령",
+    "promulgated_on": "2022-06-02",
+    "promulgation_no": "32661",
+    "effective_on": "2022-06-02",
+    "ministry": "국민권익위원회",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=242713",
+    "fetched_at": "2026-10-31T07:50:27+00:00",
+    "raw_sha256": "14e48ce88852ec6ea616dffb28728eea26b134892dfd15cc861ebebb65aceba1",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

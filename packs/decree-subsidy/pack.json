@@ -1,0 +1,24 @@
+{
+  "id": "decree-subsidy",
+  "name": "보조금 관리에 관한 법률 시행령",
+  "label": "보조금 관리에 관한 법률 시행령 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-08-25-36626",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "기획예산처 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "003650",
+    "title": "보조금 관리에 관한 법률 시행령",
+    "law_type": "대통령령",
+    "promulgated_on": "2026-08-25",
+    "promulgation_no": "36626",
+    "effective_on": "2026-08-25",
+    "ministry": "기획예산처",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=288975",
+    "fetched_at": "2026-10-31T07:50:08+00:00",
+    "raw_sha256": "f4264a17263ae5eb8aa1fbd570b26a38ec5c17d5c70228c943acdef7b39abf81",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

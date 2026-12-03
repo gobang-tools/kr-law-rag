@@ -1,0 +1,71 @@
+{
+  "id": "rule-public-enterprise-contract",
+  "name": "공기업ㆍ준정부기관 계약사무규칙",
+  "label": "공기업ㆍ준정부기관 계약사무규칙 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-10-14-54",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "재정경제부 · 계약정책과 소관 공개 법령 전체 조문 · 기관 적용 확인 필요",
+  "provenance": {
+    "law_id": "010568",
+    "title": "공기업ㆍ준정부기관 계약사무규칙",
+    "law_type": "재정경제부령",
+    "promulgation_no": "54",
+    "effective_on": "2026-10-14",
+    "promulgated_on": "2026-10-14",
+    "ministry": "재정경제부 · 계약정책과",
+    "source_url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=291201&efYd=20261014&chrClsCd=010202",
+    "fetched_at": "2026-10-31T07:55:34+00:00",
+    "raw_sha256": "de9bb16d7dd3bb3aef754950d321babeb9ca7e0a9311a3e53b61cd81c61dd47f",
+    "raw_file": "raw/law.html",
+    "fetch_method": "law.go.kr official HTML lsInfoR",
+    "selected_articles": [
+      "제1조",
+      "제2조",
+      "제3조",
+      "제4조",
+      "제5조",
+      "제6조",
+      "제6조의2",
+      "제6조의3",
+      "제6조의4",
+      "제7조",
+      "제7조의2",
+      "제8조",
+      "제8조의2",
+      "제9조",
+      "제10조",
+      "제11조",
+      "제12조",
+      "제13조",
+      "제14조",
+      "제15조",
+      "제16조",
+      "제17조",
+      "제18조",
+      "제19조",
+      "제20조"
+    ],
+    "selected_annexes": [
+      "별표 1",
+      "별표 2",
+      "별표 3",
+      "별표 4"
+    ],
+    "selection": "ALL_ARTICLES",
+    "held_articles": {},
+    "fetch_record": {
+      "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=291201&efYd=20261014&chrClsCd=010202",
+      "sha256": "de9bb16d7dd3bb3aef754950d321babeb9ca7e0a9311a3e53b61cd81c61dd47f",
+      "bytes": 165433,
+      "fetched_at": "2026-10-31T07:55:34+00:00"
+    }
+  },
+  "primary_source_ids": [
+    "LAW-010568-제1조",
+    "LAW-010568-제2조",
+    "LAW-010568-제8조"
+  ]
+}

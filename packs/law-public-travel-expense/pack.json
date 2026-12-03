@@ -1,0 +1,24 @@
+{
+  "id": "law-public-travel-expense",
+  "name": "공무원 여비 규정",
+  "label": "공무원 여비 규정 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-09-29-36728",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "인사혁신처 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "009402",
+    "title": "공무원 여비 규정",
+    "law_type": "대통령령",
+    "promulgated_on": "2026-09-29",
+    "promulgation_no": "36728",
+    "effective_on": "2026-10-02",
+    "ministry": "인사혁신처",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=290313",
+    "fetched_at": "2026-10-09T10:47:01+00:00",
+    "raw_sha256": "64b26cf3a5e97a0ab8bd9a89ffc6ad0040c0f87ac3bb017e22daf22adafa6bf2",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "rule-local-budget-standard",
+  "name": "지방자치단체 예산편성 운영기준",
+  "label": "지방자치단체 예산편성 운영기준 (행정안전부 훈령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-06-30-449",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "행정안전부 소관 행정규칙 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "29536",
+    "admrul_serial": "2100000281550",
+    "title": "지방자치단체 예산편성 운영기준",
+    "law_type": "훈령",
+    "promulgated_on": "2026-06-30",
+    "promulgation_no": "449",
+    "effective_on": "2026-06-30",
+    "ministry": "행정안전부",
+    "department": "행정안전부(재정정책과)",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=admrul&type=XML&ID=2100000281550",
+    "fetched_at": "2026-10-31T07:50:48+00:00",
+    "raw_file": "raw/rule.xml",
+    "raw_sha256": "2e0f760b575304c5a1955fdb1c5dae008c700fce966e67e8742631299bee06a8",
+    "fetch_method": "law.go.kr DRF lawService(admrul)"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ordin-seoul-travel-expense",
+  "name": "서울특별시 공무원여비 조례",
+  "label": "서울특별시 공무원여비 조례 (법제처 자치법규)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2025-01-03-9487",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "서울특별시 자치법규 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "2000466",
+    "title": "서울특별시 공무원여비 조례",
+    "law_type": "조례",
+    "promulgated_on": "2025-01-03",
+    "promulgation_no": "9487",
+    "effective_on": "2025-01-03",
+    "ministry": "서울특별시",
+    "ordinance_serial": "2009867",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=ordin&type=XML&MST=2009867",
+    "fetched_at": "2026-10-09T13:14:02+00:00",
+    "raw_sha256": "958bd7e3ac537d380bf0bd0e62e5fc50f360094a0517ada623f877c40a43c834",
+    "fetch_method": "law.go.kr DRF lawService(ordin)"
+  }
+}

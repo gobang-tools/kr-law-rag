@@ -1,0 +1,1409 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+ <head></head>
+ <body>
+  <input type="hidden" id="lsNm" name="lsNm" value="소방시설 설치 및 관리에 관한 법률" /> 
+  <input type="hidden" id="lsId" name="lsId" value="009503" /> 
+  <input type="hidden" id="lsiSeq" name="lsiSeq" value="236977" /> 
+  <input type="hidden" id="ancYd" name="ancYd" value="20211130" /> 
+  <input type="hidden" id="efYd" name="efYd" value="20241201" /> 
+  <input type="hidden" id="ancNo" name="ancNo" value="18522" /> 
+  <input type="hidden" id="lsBdyChrCls" name="lsBdyChrCls" value="010202" /> 
+  <input type="hidden" id="lumIsConOrdin" value="Y" /> 
+  <input type="hidden" id="nwYnValue" value="Y" /> 
+  <input type="hidden" id="hstLnkDpYn" value="0" /> 
+  <style>
+.byl_pop ul li {
+	padding: 7px;
+	margin-left: 10px;
+}
+</style> 
+  <script type="text/javascript">
+$(document).ready(function(){
+	customResizePop(); // 본문 리사이즈
+	initEDotXPress('\uC18C\uBC29\uC2DC\uC124 \uC124\uCE58 \uBC0F \uAD00\uB9AC\uC5D0 \uAD00\uD55C \uBC95\uB960');
+});
+
+function customResizePop() {
+		// 본문 버튼 높이 만큼 제공한다. 13은 패딩값
+		var $contentHeight = $("#center").height() - ($('.body_top_area').height() + 13);
+		var $conTopHeight = $('#conTop').height() + 35;
+
+		var bdyValue = lsVO.bdyUpdValue.updateContentNm || 'lsBdy';
+		
+        //lsInfoP 가 열릴 때 본문은 무조건 조회 하기 때문에 조건문 밖에 위치 하도록 변경.
+		$('#viewwrapCenter').css('overflow-y', 'hidden');
+        $('#bodyContentTOP > #viewwrapCenter').height($contentHeight);
+        $('#conScroll').height($('#viewwrapCenter').height() - $conTopHeight);
+        
+        if (bdyValue == 'lsBdy') {
+			/* 본문에서는 법령명 고정 때문에 hidden 처리*/
+			$('#viewwrapCenter').css('overflow-y', 'hidden');
+			$('#bodyContentTOP > #viewwrapCenter').height($contentHeight);
+			if($('#viewwrapCenter2').height() != null || $('#viewwrapCenter2').height() == 0){
+				$('#bodyContentTOP > #viewwrapCenter2').height($contentHeight);
+				$('#conScroll').height($('#viewwrapCenter2').height() - $conTopHeight);
+				$('#viewwrapCenter2').css('overflow', 'hidden');
+			}
+			$('#bodyContent').css('width', 'inherit');
+		} else if (bdyValue == 'lsPtnThdCmp') {
+			lspttnThdCmpResize();
+		} else if (bdyValue == 'lumThdCmp') {
+			thdCmpNewScPResize();
+		} else if (bdyValue == 'lumThdCmpSc') {
+
+		} else if (bdyValue == 'thdCmpNew') {
+
+		} else if (bdyValue == 'lsOldAndNew') {				
+			// 신구법은 이전 이후 버튼 높이까지 마이너스 한다. 
+			$('#bodySideContent > #oldAndNewDiv').height(($contentHeight + $('#tmpWidth').height()-114));
+		} else if (bdyValue == 'lsRvsDocInfoR') {
+
+			$('#bodySideContent > #viewwrapCenter').height($contentHeight);
+			$('#conScroll').height($('#viewwrapCenter').height() - $conTopHeight);
+			$('#conTop').height($('.cont_top').height());
+			$('#rvsConScroll').height($('#viewwrapCenter').height() - $('#rvsConTop').height());
+			
+		} else {
+			$('#bodySideContent > #viewwrapCenter').height($contentHeight);
+		}
+}
+
+function fileLayer(temp){
+	var tempStr = $("#hwptext"+temp).attr("value");
+	if(tempStr.length > 32){
+ 		$("#hwptext"+temp).css("width", "80%").css("text-overflow", "ellipsis").css("overflow","hidden").css("white-space","nowrap");
+ 		$("#hwpxtext"+temp).css("width", "80%").css("text-overflow", "ellipsis").css("overflow","hidden").css("white-space","nowrap");
+ 		$("#pdftext"+temp).css("width", "80%").css("text-overflow", "ellipsis").css("overflow","hidden").css("white-space","nowrap");
+ 	}
+
+ 	$(".byl_pop").css("display","none");
+
+ 	//레이어높이값
+ 	var height = $("#fileSaveLayer"+temp).height();
+ 	//본문 제일 하단 위치값 
+	var pagePos = document.querySelector('#center');
+	pagePos = pagePos.getBoundingClientRect().bottom;
+	//레이어버튼위치값
+	var layPos =document.querySelector('#imgPos'+temp);
+	layPos = layPos.getBoundingClientRect().bottom;
+	var lay_pop = $('#fileSaveLayer'+temp);
+	var pos = $('#imgPos'+temp).position();
+	
+	if(pagePos > height+layPos){ //레이어가 잘리지 않을 때 
+		lay_pop.css('top', (pos.top)+25 + 'px');
+		lay_pop.css('left', '250px')
+	}else{ //레이어가 잘릴 때
+		lay_pop.css('top', ((pos.top)-height)+ 'px');
+		lay_pop.css('left', (pos.left)+25+'px');
+	}
+	document.getElementById("fileSaveLayer"+temp).style.display="block";
+}
+
+function copyToClipBoard(temp2){
+	var content = document.getElementById('textarea'+temp2);
+	content.select();
+	document.execCommand('copy');
+	alert("주소가 클립보드에 저장되었습니다.");
+	content.setSelectionRange(0,0);
+}
+
+function delLayer(temp){
+	document.getElementById("fileSaveLayer"+temp).style.display="none";
+}
+
+</script> 
+  <div id="contentBody" class="scr_ctrl"> 
+   <div id="sideCenter" class="cont_area"> 
+    <ul class="cont_icon"> 
+     <li><a><img alt="판" src="/LSW/images/button/btn_jostmdico.gif" />판례</a></li> 
+     <li><a><img alt="연" src="/LSW/images/button/btn_year3.gif" />연혁</a></li> 
+     <li><a><img alt="행" src="/LSW/images/button/btn_entrust3_2.gif" />위임행정규칙</a></li> 
+     <li><a><img alt="규" src="/LSW/images/button/btn_entrust4_2.gif" />규제</a></li> 
+     <li><a><img alt="한" src="/LSW/images/button/btn_oneviewIcon.gif" />한눈보기</a></li> 
+    </ul> 
+    <!-- 연혁법령 안내문구 --> 
+    <!-- 법령명 --> 
+    <div id="conTop" class="cont_top"> 
+     <a id="top"></a> 
+     <!-- 국민신문고 연결배너 출력 --> 
+     <div id="advertise" style="POSITION:absolute; right: 30px; top: 20px;"> 
+      <a href="https://www.epeople.go.kr" title="국민신문고 새창이동" target="_blank"> <img alt="국민신문고 바로가기 배너이미지" src="/LSW/images/epeople_banner.png" /> </a> 
+     </div> 
+     <h2> 소방시설 설치 및 관리에 관한 법률 <span>( 약칭: 소방시설법 )</span> </h2> 
+     <div class="ct_sub"> 
+      <span>[시행 2024. 12. 1.] [법률 제18522호, 2021. 11. 30., 전부개정]</span> 
+     </div> 
+    </div> 
+    <!-- 소관부처 --> 
+    <div id="conScroll" class="scr_area" style="overflow-y: auto;"> 
+     <div class="cont_subtit"> 
+      <p> <a title="팝업으로 이동" onclick="javascript:cptOfiPop('http://www.nfa.go.kr/'); return false;" href="#AJAX" target="_blank"> <span title="http://www.nfa.go.kr/" style="cursor: pointer;">소방청</span> (<span title="" style="cursor: pointer;">예방분석제도과, 소방시설 설치 및 관리</span>), 044-205-7546, 7547 </a> </p> 
+      <p> <a title="팝업으로 이동" onclick="javascript:cptOfiPop('www.nfa.go.kr'); return false;" href="#AJAX" target="_blank"> <span title="www.nfa.go.kr" style="cursor: pointer;">소방청</span> (<span title="" style="cursor: pointer;">예방분석제도과, 자체점검, 관리업</span>), 044-205-7553 </a> </p> 
+      <p> <a title="팝업으로 이동" onclick="javascript:cptOfiPop('http://www.nfa.go.kr/nfa/'); return false;" href="#AJAX" target="_blank"> <span title="http://www.nfa.go.kr/nfa/" style="cursor: pointer;">소방청</span> (<span title="" style="cursor: pointer;">소방산업진흥정책과, 소방용품 관련 규정</span>), 044-205-7511, 7512 </a> </p> 
+     </div> 
+     <!-- 조문정보 --> 
+     <a name="pjuk:80964093" id="pjuk:80964093"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="000100" data-joseq="80964093">         제1장 총칙 </p> 
+     </div> 
+     <a name="J1:0" id="J1:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0001', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000100" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="1:0:000100:80964095" /> <span class="bl"><label for="Y000100"> 제1조(목적) </label> </span> 이 법은 특정소방대상물 등에 설치하여야 하는 소방시설등의 설치ㆍ관리와 소방용품 성능관리에 필요한 사항을 규정함으로써 국민의 생명ㆍ신체 및 재산을 보호하고 공공의 안전과 복리 증진에 이바지함을 목적으로 한다. </p> 
+      </div> 
+     </div> 
+     <a name="J2:0" id="J2:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0002', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:joDelegatePop('236977', '0002', '00', '010102');return false; " style="text-decoration: none;" title="위임행정규칙 팝업으로 이동"> <img src="images/button/btn_entrust3_2.gif" alt="위임행정규칙버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000200" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="2:0:000200:80964097" /> <span class="bl"><label for="Y000200"> 제2조(정의) </label> </span> ① 이 법에서 사용하는 용어의 뜻은 다음과 같다. </p>
+       <p class="pty1_de2h">1. “소방시설”이란 소화설비, 경보설비, 피난구조설비, 소화용수설비, 그 밖에 소화활동설비로서 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123326');" href="javascript:;">대통령령</a>으로 정하는 것을 말한다. </p> 
+       <p class="pty1_de2h">2. “소방시설등”이란 소방시설과 비상구(非常口), 그 밖에 소방 관련 시설로서 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123327');" href="javascript:;">대통령령</a>으로 정하는 것을 말한다. </p> 
+       <p class="pty1_de2h">3. “특정소방대상물”이란 건축물 등의 규모ㆍ용도 및 수용인원 등을 고려하여 소방시설을 설치하여야 하는 소방대상물로서 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123328');" href="javascript:;">대통령령</a>으로 정하는 것을 말한다. </p> 
+       <p class="pty1_de2h">4. “화재안전성능”이란 화재를 예방하고 화재발생 시 피해를 최소화하기 위하여 소방대상물의 재료, 공간 및 설비 등에 요구되는 안전성능을 말한다. </p> 
+       <p class="pty1_de2h">5. “성능위주설계”란 건축물 등의 재료, 공간, 이용자, 화재 특성 등을 종합적으로 고려하여 공학적 방법으로 화재 위험성을 평가하고 그 결과에 따라 화재안전성능이 확보될 수 있도록 특정소방대상물을 설계하는 것을 말한다. </p> 
+       <p class="pty1_de2h">6. “화재안전기준”이란 소방시설 설치 및 관리를 위한 다음 각 목의 기준을 말한다. </p> 
+       <p class="pty1_de3">가. 성능기준: 화재안전 확보를 위하여 재료, 공간 및 설비 등에 요구되는 안전성능으로서 <a href="#AJAX" title="팝업으로 이동" class="delegatedAdmRul_link" onclick="javascript:joDelegatePop('236977','0002','00','010102','DEG','소방청장이 고시로 정하는','14886');">소방청장이 고시로 정하는</a> 기준 <span class="sfon"></span></p> 
+       <p class="pty1_de3">나. 기술기준: 가목에 따른 성능기준을 충족하는 상세한 규격, 특정한 수치 및 시험방법 등에 관한 기준으로서 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178003');" href="javascript:;">행정안전부령</a>으로 정하는 절차에 따라 소방청장의 승인을 받은 기준 <span class="sfon"></span></p> 
+       <p class="pty1_de2h">7. “소방용품”이란 소방시설등을 구성하거나 소방용으로 사용되는 제품 또는 기기로서 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178001');" href="javascript:;">대통령령</a>으로 정하는 것을 말한다. </p> 
+       <p class="pty1_de2_1">② 이 법에서 사용하는 용어의 뜻은 제1항에서 규정하는 것을 제외하고는 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026018953','ALLJO','');" href="javascript:;">「소방기본법」</a>, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026018957','ALLJO','');" href="javascript:;">「화재의 예방 및 안전관리에 관한 법률」</a>, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026018961','ALLJO','');" href="javascript:;">「소방시설공사업법」</a>, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026018955','ALLJO','');" href="javascript:;">「위험물안전관리법」</a> 및 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026018959','ALLJO','');" href="javascript:;">「건축법」</a>에서 정하는 바에 따른다. </p> 
+       <div class="rule_area"> 
+        <div class="btn_rule"> 
+         <a href="javascript:viewDelegatedAdmRul('000200', '236977', '0002', '00', '010102')"><img id="delegatedAdmRul_img_000200" src="images/common/btn_rule_view.gif" title="위임행정규칙" alt="위임행정규칙" /></a> 
+        </div> 
+        <div id="delegated_000200" class="rule_box" style="display: none;"></div> 
+       </div> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J3:0" id="J3:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0003', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000300" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="3:0:000300:80964099" /> <span class="bl"><label for="Y000300"> 제3조(국가 및 지방자치단체의 책무) </label> </span> ① 국가와 지방자치단체는 소방시설등의 설치ㆍ관리와 소방용품의 품질 향상 등을 위하여 필요한 정책을 수립하고 시행하여야 한다. </p>
+       <p class="pty1_de2_1">② 국가와 지방자치단체는 새로운 소방 기술ㆍ기준의 개발 및 조사ㆍ연구, 전문인력 양성 등 필요한 노력을 하여야 한다. </p> 
+       <p class="pty1_de2_1">③ 국가와 지방자치단체는 제1항 및 제2항에 따른 정책을 수립ㆍ시행하는 데 있어 필요한 행정적ㆍ재정적 지원을 하여야 한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J4:0" id="J4:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0004', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000400" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="4:0:000400:80964101" /> <span class="bl"><label for="Y000400"> 제4조(관계인의 의무) </label> </span> ① 관계인(<a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026018963','ALLJO','');" href="javascript:;">「소방기본법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026018965','JO','');" href="javascript:;">제2조</a><a title="팝업으로 이동" class="link sfon4" onclick="javascript:fncLsLawPop('1026018967','JO','');" href="javascript:;">제3호</a>에 따른 관계인을 말한다. 이하 같다)은 소방시설등의 기능과 성능을 보전ㆍ향상시키고 이용자의 편의와 안전성을 높이기 위하여 노력하여야 한다. </p>
+       <p class="pty1_de2_1">② 관계인은 매년 소방시설등의 관리에 필요한 재원을 확보하도록 노력하여야 한다. </p> 
+       <p class="pty1_de2_1">③ 관계인은 국가 및 지방자치단체의 소방시설등의 설치 및 관리 활동에 적극 협조하여야 한다. </p> 
+       <p class="pty1_de2_1">④ 관계인 중 점유자는 소유자 및 관리자의 소방시설등 관리 업무에 적극 협조하여야 한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J5:0" id="J5:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0005', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000500" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="5:0:000500:80964103" /> <span class="bl"><label for="Y000500"> 제5조(다른 법률과의 관계) </label> </span> 특정소방대상물 가운데 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026018969','ALLJO','');" href="javascript:;">「위험물안전관리법」</a>에 따른 위험물 제조소등의 안전관리와 위험물 제조소등에 설치하는 소방시설등의 설치기준에 관하여는 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026018969','ALLJO','');" href="javascript:;">「위험물안전관리법」</a>에서 정하는 바에 따른다. </p> 
+      </div> 
+     </div> 
+     <a name="pjuk:80964105" id="pjuk:80964105"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="000600" data-joseq="80964105">         제2장 소방시설등의 설치ㆍ관리 및 방염 </p> 
+     </div> 
+     <a name="pjuk:80964107" id="pjuk:80964107"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="000600" data-joseq="80964107">         제1절 건축허가등의 동의 등 </p> 
+     </div> 
+     <a name="J6:0" id="J6:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0006', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0006', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000600" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="6:0:000600:80964109" /> <span class="bl"><label for="Y000600"> 제6조(건축허가등의 동의 등) </label> </span> ① 건축물 등의 신축ㆍ증축ㆍ개축ㆍ재축(再築)ㆍ이전ㆍ용도변경 또는 대수선(大修繕)의 허가ㆍ협의 및 사용승인(<a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026018991','ALLJO','');" href="javascript:;">「주택법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026018993','JO','');" href="javascript:;">제15조</a>에 따른 승인 및 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026018975','ALLJO','');" href="javascript:;">같은 법</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026018977','JO','');" href="javascript:;">제49조</a>에 따른 사용검사, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026018981','ALLJO','');" href="javascript:;">「학교시설사업 촉진법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026018983','JO','');" href="javascript:;">제4조</a>에 따른 승인 및 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026018999','ALLJO','');" href="javascript:;">같은 법</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019001','JO','');" href="javascript:;">제13조</a>에 따른 사용승인을 포함하며, 이하 “건축허가등”이라 한다)의 권한이 있는 행정기관은 건축허가등을 할 때 미리 그 건축물 등의 시공지(施工地) 또는 소재지를 관할하는 소방본부장이나 소방서장의 동의를 받아야 한다. </p>
+       <p class="pty1_de2_1">② 건축물 등의 증축ㆍ개축ㆍ재축ㆍ용도변경 또는 대수선의 신고를 수리(受理)할 권한이 있는 행정기관은 그 신고를 수리하면 그 건축물 등의 시공지 또는 소재지를 관할하는 소방본부장이나 소방서장에게 지체 없이 그 사실을 알려야 한다. </p> 
+       <p class="pty1_de2_1">③ 제1항에 따른 건축허가등의 권한이 있는 행정기관과 제2항에 따른 신고를 수리할 권한이 있는 행정기관은 제1항에 따라 건축허가등의 동의를 받거나 제2항에 따른 신고를 수리한 사실을 알릴 때 관할 소방본부장이나 소방서장에게 건축허가등을 하거나 신고를 수리할 때 건축허가등을 받으려는 자 또는 신고를 한 자가 제출한 설계도서 중 건축물의 내부구조를 알 수 있는 설계도면을 제출하여야 한다. 다만, 국가안보상 중요하거나 국가기밀에 속하는 건축물을 건축하는 경우로서 관계 법령에 따라 행정기관이 설계도면을 확보할 수 없는 경우에는 그러하지 아니하다. </p> 
+       <p class="pty1_de2_1">④ 소방본부장 또는 소방서장은 제1항에 따른 동의를 요구받은 경우 해당 건축물 등이 다음 각 호의 사항을 따르고 있는지를 검토하여 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178007');" href="javascript:;">행정안전부령</a>으로 정하는 기간 내에 해당 행정기관에 동의 여부를 알려야 한다. </p> 
+       <p class="pty1_de2h">1. 이 법 또는 이 법에 따른 명령 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026018985','ALLJO','');" href="javascript:;">「소방기본법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026018987','JO','');" href="javascript:;">제21조의2</a>에 따른 소방자동차 전용구역의 설치 </p> 
+       <p class="pty1_de2_1">⑤ 소방본부장 또는 소방서장은 제4항에 따른 건축허가등의 동의 여부를 알릴 경우에는 원활한 소방활동 및 건축물 등의 화재안전성능을 확보하기 위하여 필요한 다음 각 호의 사항에 대한 검토 자료 또는 의견서를 첨부할 수 있다. </p> 
+       <p class="pty1_de2h">1. <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019003','ALLJO','');" href="javascript:;">「건축법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019005','JO','');" href="javascript:;">제49조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019007','JO','');" href="javascript:;">제1항</a> 및 <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019009','JO','');" href="javascript:;">제2항</a>에 따른 피난시설, 방화구획(防火區劃) </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019019','ALLJO','');" href="javascript:;">「건축법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019021','JO','');" href="javascript:;">제49조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019023','JO','');" href="javascript:;">제3항</a>에 따른 소방관 진입창 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026018971','ALLJO','');" href="javascript:;">「건축법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026018973','JO','');" href="javascript:;">제50조</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019011','JO','');" href="javascript:;">제50조의2</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026018979','JO','');" href="javascript:;">제51조</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026018989','JO','');" href="javascript:;">제52조</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026018995','JO','');" href="javascript:;">제52조의2</a> 및 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026018997','JO','');" href="javascript:;">제53조</a>에 따른 방화벽, 마감재료 등(이하 “방화시설”이라 한다) </p> 
+       <p class="pty1_de2h">4. 그 밖에 소방자동차의 접근이 가능한 통로의 설치 등 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123353');" href="javascript:;">대통령령</a>으로 정하는 사항 </p> 
+       <p class="pty1_de2_1">⑥ 제1항에 따라 사용승인에 대한 동의를 할 때에는 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019013','ALLJO','');" href="javascript:;">「소방시설공사업법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019015','JO','');" href="javascript:;">제14조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019017','JO','');" href="javascript:;">제3항</a>에 따른 소방시설공사의 완공검사증명서를 발급하는 것으로 동의를 갈음할 수 있다. 이 경우 제1항에 따른 건축허가등의 권한이 있는 행정기관은 소방시설공사의 완공검사증명서를 확인하여야 한다. </p> 
+       <p class="pty1_de2_1">⑦ 제1항에 따른 건축허가등을 할 때 소방본부장이나 소방서장의 동의를 받아야 하는 건축물 등의 범위는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178005');" href="javascript:;">대통령령</a>으로 정한다. </p> 
+       <p class="pty1_de2_1">⑧ 다른 법령에 따른 인가ㆍ허가 또는 신고 등(건축허가등과 제2항에 따른 신고는 제외하며, 이하 이 항에서 “인허가등”이라 한다)의 시설기준에 소방시설등의 설치ㆍ관리 등에 관한 사항이 포함되어 있는 경우 해당 인허가등의 권한이 있는 행정기관은 인허가등을 할 때 미리 그 시설의 소재지를 관할하는 소방본부장이나 소방서장에게 그 시설이 이 법 또는 이 법에 따른 명령을 따르고 있는지를 확인하여 줄 것을 요청할 수 있다. 이 경우 요청을 받은 소방본부장 또는 소방서장은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178009');" href="javascript:;">행정안전부령</a>으로 정하는 기간 내에 확인 결과를 알려야 한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J7:0" id="J7:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0007', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:joDelegatePop('236977', '0007', '00', '010102');return false; " style="text-decoration: none;" title="위임행정규칙 팝업으로 이동"> <img src="images/button/btn_entrust3_2.gif" alt="위임행정규칙버튼" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0007', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+       <li> <a id="oneViewBtn000700" href="javascript:;" target="" title="한눈보기 팝업으로 이동" onclick="javascript:showOneView(this, '0007', '00'); return false;"> <img src="images/button/btn_oneviewIcon.gif" alt="한눈보기버튼" /> </a> </li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000700" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="7:0:000700:80964111" /> <span class="bl"><label for="Y000700"> 제7조(소방시설의 내진설계기준) </label> </span> <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019025','ALLJO','');" href="javascript:;">「지진ㆍ화산재해대책법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019027','JO','');" href="javascript:;">제14조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019029','JO','');" href="javascript:;">제1항</a> 각 호의 시설 중 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123355');" href="javascript:;">대통령령</a>으로 정하는 <a class="oneView" style="text-decoration: none; " onclick="javascript:oneViewImg('2523697700001');" href="javascript:;">특정소방대상물</a>에 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178011');" href="javascript:;">대통령령</a>으로 정하는 <a class="oneView" style="text-decoration: none; " onclick="javascript:oneViewImg('2523697700002');" href="javascript:;">소방시설</a>을 설치하려는 자는 지진이 발생할 경우 소방시설이 정상적으로 작동될 수 있도록 <a href="#AJAX" title="팝업으로 이동" class="delegatedAdmRul_link" onclick="javascript:joDelegatePop('236977','0007','00','010102','DEG','소방청장이 정하는','14887');">소방청장이 정하는</a> 내진설계기준에 맞게 소방시설을 설치하여야 한다. </p>
+       <div class="rule_area"> 
+        <div class="btn_rule"> 
+         <a href="javascript:viewDelegatedAdmRul('000700', '236977', '0007', '00', '010102')"><img id="delegatedAdmRul_img_000700" src="images/common/btn_rule_view.gif" title="위임행정규칙" alt="위임행정규칙" /></a> 
+        </div> 
+        <div id="delegated_000700" class="rule_box" style="display: none;"></div> 
+       </div> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J8:0" id="J8:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0008', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0008', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+       <li> <a id="oneViewBtn000800" href="javascript:;" target="" title="한눈보기 팝업으로 이동" onclick="javascript:showOneView(this, '0008', '00'); return false;"> <img src="images/button/btn_oneviewIcon.gif" alt="한눈보기버튼" /> </a> </li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000800" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="8:0:000800:80964113" /> <span class="bl"><label for="Y000800"> 제8조(성능위주설계) </label> </span> ① 연면적ㆍ높이ㆍ층수 등이 일정 규모 이상인 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123357');" href="javascript:;">대통령령</a>으로 정하는 특정소방대상물(신축하는 것만 해당한다)에 소방시설을 설치하려는 자는 성능위주설계를 하여야 한다. </p>
+       <p class="pty1_de2_1">② 제1항에 따라 소방시설을 설치하려는 자가 성능위주설계를 한 경우에는 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019039','ALLJO','');" href="javascript:;">「건축법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019041','JO','');" href="javascript:;">제11조</a>에 따른 <a class="oneView" style="text-decoration: none; " onclick="javascript:oneViewImg('2523697700003');" href="javascript:;">건축허가를 신청하기 전에 해당 특정소방대상물의 시공지 또는 소재지를 관할하는 소방서장에게 신고하여야 한다</a>. 해당 특정소방대상물의 연면적ㆍ높이ㆍ층수의 변경 등 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178013');" href="javascript:;">행정안전부령</a>으로 정하는 사유로 신고한 성능위주설계를 변경하려는 경우에도 또한 같다. </p> 
+       <p class="pty1_de2_1">③ 소방서장은 제2항에 따른 신고 또는 변경신고를 받은 경우 그 내용을 검토하여 이 법에 적합하면 신고를 수리하여야 한다. </p> 
+       <p class="pty1_de2_1">④ 제2항에 따라 성능위주설계의 신고 또는 변경신고를 하려는 자는 해당 특정소방대상물이 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019035','ALLJO','');" href="javascript:;">「건축법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019037','JO','');" href="javascript:;">제4조의2</a>에 따른 건축위원회의 심의를 받아야 하는 건축물인 경우에는 그 심의를 신청하기 전에 성능위주설계의 기본설계도서(基本設計圖書) 등에 대해서 해당 특정소방대상물의 시공지 또는 소재지를 관할하는 소방서장의 사전검토를 받아야 한다. </p> 
+       <p class="pty1_de2_1">⑤ 소방서장은 제2항 또는 제4항에 따라 성능위주설계의 신고, 변경신고 또는 사전검토 신청을 받은 경우에는 소방청 또는 관할 소방본부에 설치된 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019031','JO','');" href="javascript:;">제9조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019033','JO','');" href="javascript:;">제1항</a>에 따른 성능위주설계평가단의 검토ㆍ평가를 거쳐야 한다. 다만, 소방서장은 신기술ㆍ신공법 등 검토ㆍ평가에 고도의 기술이 필요한 경우에는 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019043','JO','');" href="javascript:;">제18조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019045','JO','');" href="javascript:;">제1항</a>에 따른 중앙소방기술심의위원회에 심의를 요청할 수 있다. </p> 
+       <p class="pty1_de2_1">⑥ 소방서장은 제5항에 따른 검토ㆍ평가 결과 성능위주설계의 수정 또는 보완이 필요하다고 인정되는 경우에는 성능위주설계를 한 자에게 그 수정 또는 보완을 요청할 수 있으며, 수정 또는 보완 요청을 받은 자는 정당한 사유가 없으면 그 요청에 따라야 한다. </p> 
+       <p class="pty1_de2_1">⑦ 제2항부터 제6항까지에서 규정한 사항 외에 성능위주설계의 신고, 변경신고 및 사전검토의 절차ㆍ방법 등에 필요한 사항과 성능위주설계의 기준은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178015');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J9:0" id="J9:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0009', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000900" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="9:0:000900:80964115" /> <span class="bl"><label for="Y000900"> 제9조(성능위주설계평가단) </label> </span> ① 성능위주설계에 대한 전문적ㆍ기술적인 검토 및 평가를 위하여 소방청 또는 소방본부에 성능위주설계 평가단(이하 “평가단”이라 한다)을 둔다. </p>
+       <p class="pty1_de2_1">② 평가단에 소속되거나 소속되었던 사람은 평가단의 업무를 수행하면서 알게 된 비밀을 이 법에서 정한 목적 외의 용도로 사용하거나 다른 사람 또는 기관에 제공하거나 누설하여서는 아니 된다. </p> 
+       <p class="pty1_de2_1">③ 평가단의 구성 및 운영 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178017');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J10:0" id="J10:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0010', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0010', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001000" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="10:0:001000:80964117" /> <span class="bl"><label for="Y001000"> 제10조(주택에 설치하는 소방시설) </label> </span> ① 다음 각 호의 주택의 소유자는 소화기 등 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178019');" href="javascript:;">대통령령</a>으로 정하는 소방시설(이하 “주택용소방시설”이라 한다)을 설치하여야 한다. </p>
+       <p class="pty1_de2h">1.<a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019047','ALLJO','');" href="javascript:;">「건축법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019049','JO','');" href="javascript:;">제2조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019051','JO','');" href="javascript:;">제2항</a><a title="팝업으로 이동" class="link sfon4" onclick="javascript:fncLsLawPop('1026019053','JO','');" href="javascript:;">제1호</a>의 단독주택 </p> 
+       <p class="pty1_de2h">2.<a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019055','ALLJO','');" href="javascript:;">「건축법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019057','JO','');" href="javascript:;">제2조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019059','JO','');" href="javascript:;">제2항</a><a title="팝업으로 이동" class="link sfon4" onclick="javascript:fncLsLawPop('1026019061','JO','');" href="javascript:;">제2호</a>의 공동주택(아파트 및 기숙사는 제외한다) </p> 
+       <p class="pty1_de2_1">② 국가 및 지방자치단체는 주택용소방시설의 설치 및 국민의 자율적인 안전관리를 촉진하기 위하여 필요한 시책을 마련하여야 한다. </p> 
+       <p class="pty1_de2_1">③ 주택용소방시설의 설치기준 및 자율적인 안전관리 등에 관한 사항은 특별시ㆍ광역시ㆍ특별자치시ㆍ도 또는 특별자치도(이하 “시ㆍ도”라 한다)의 <a href="#AJAX" title="팝업으로 이동" class="delegatedOrdin_link" onclick="javascript:joDelegateOrdinPop('236977','009503','0010','00','010103','','조례로');">조례</a>로 정한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J11:0" id="J11:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0011', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li> <a id="oneViewBtn001100" href="javascript:;" target="" title="한눈보기 팝업으로 이동" onclick="javascript:showOneView(this, '0011', '00'); return false;"> <img src="images/button/btn_oneviewIcon.gif" alt="한눈보기버튼" /> </a> </li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001100" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="11:0:001100:80964119" /> <span class="bl"><label for="Y001100"> 제11조(자동차에 설치 또는 비치하는 소화기) </label> </span> ① <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019069','ALLJO','');" href="javascript:;">「자동차관리법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019071','JO','');" href="javascript:;">제3조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019073','JO','');" href="javascript:;">제1항</a>에 따른 자동차 중 다음 각 호의 어느 하나에 해당하는 자동차를 제작ㆍ조립ㆍ수입ㆍ판매하려는 자 또는 해당 자동차의 소유자는 <a class="oneView" style="text-decoration: none; " onclick="javascript:oneViewImg('2523697700004');" href="javascript:;">차량용 소화기를 설치하거나 비치하여야 한다</a>. </p>
+       <p class="pty1_de2h">1. 5인승 이상의 승용자동차 </p> 
+       <p class="pty1_de2h">2. 승합자동차 </p> 
+       <p class="pty1_de2h">3. 화물자동차 </p> 
+       <p class="pty1_de2h">4. 특수자동차 </p> 
+       <p class="pty1_de2_1">② 제1항에 따른 차량용 소화기의 설치 또는 비치 기준은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178021');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p class="pty1_de2_1">③ 국토교통부장관은 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019063','ALLJO','');" href="javascript:;">「자동차관리법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019065','JO','');" href="javascript:;">제43조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019067','JO','');" href="javascript:;">제1항</a>에 따른 자동차검사 시 차량용 소화기의 설치 또는 비치 여부 등을 확인하여야 하며, 그 결과를 매년 12월 31일까지 소방청장에게 통보하여야 한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:80964121" id="pjuk:80964121"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="001200" data-joseq="80964121">         제2절 특정소방대상물에 설치하는 소방시설의 관리 등 </p> 
+     </div> 
+     <a name="J12:0" id="J12:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0012', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '009503', '236977', '80964123', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:joDelegatePop('236977', '0012', '00', '010102');return false; " style="text-decoration: none;" title="위임행정규칙 팝업으로 이동"> <img src="images/button/btn_entrust3_2.gif" alt="위임행정규칙버튼" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0012', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001200" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="12:0:001200:80964123" /> <span class="bl"><label for="Y001200"> 제12조(특정소방대상물에 설치하는 소방시설의 관리 등) </label> </span> ① 특정소방대상물의 관계인은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123399');" href="javascript:;">대통령령</a>으로 정하는 소방시설을 화재안전기준에 따라 설치ㆍ관리하여야 한다. 이 경우 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019081','ALLJO','');" href="javascript:;">「장애인ㆍ노인ㆍ임산부 등의 편의증진 보장에 관한 법률」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019083','JO','');" href="javascript:;">제2조</a><a title="팝업으로 이동" class="link sfon4" onclick="javascript:fncLsLawPop('1026019085','JO','');" href="javascript:;">제1호</a>에 따른 장애인등이 사용하는 소방시설(경보설비 및 피난구조설비를 말한다)은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123400');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 장애인등에 적합하게 설치ㆍ관리하여야 한다. </p>
+       <p class="pty1_de2_1">② 소방본부장이나 소방서장은 제1항에 따른 소방시설이 화재안전기준에 따라 설치ㆍ관리되고 있지 아니할 때에는 해당 특정소방대상물의 관계인에게 필요한 조치를 명할 수 있다. </p> 
+       <p class="pty1_de2_1">③ 특정소방대상물의 관계인은 제1항에 따라 소방시설을 설치ㆍ관리하는 경우 화재 시 소방시설의 기능과 성능에 지장을 줄 수 있는 폐쇄(잠금을 포함한다. 이하 같다)ㆍ차단 등의 행위를 하여서는 아니 된다. 다만, 소방시설의 점검ㆍ정비를 위하여 필요한 경우 폐쇄ㆍ차단은 할 수 있다. </p> 
+       <p class="pty1_de2_1">④ 소방청장은 제3항 단서에 따라 특정소방대상물의 관계인이 소방시설의 점검ㆍ정비를 위하여 폐쇄ㆍ차단을 하는 경우 안전을 확보하기 위하여 필요한 행동요령에 관한 지침을 마련하여 <a href="#AJAX" title="팝업으로 이동" class="delegatedAdmRul_link" onclick="javascript:joDelegatePop('236977','0012','00','010102','DEG','고시하여야 한다','41343');">고시하여야 한다</a>. <span class="sfon">&lt;신설 2023. 1. 3.&gt;</span> </p> 
+       <p class="pty1_de2_1">⑤ 소방청장, 소방본부장 또는 소방서장은 제1항에 따른 소방시설의 작동정보 등을 실시간으로 수집ㆍ분석할 수 있는 시스템(이하 “소방시설정보관리시스템”이라 한다)을 구축ㆍ운영할 수 있다. <span class="sfon">&lt;개정 2023. 1. 3.&gt;</span> </p> 
+       <p class="pty1_de2_1">⑥ 소방청장, 소방본부장 또는 소방서장은 제5항에 따른 작동정보를 해당 특정소방대상물의 관계인에게 통보하여야 한다. <span class="sfon">&lt;개정 2023. 1. 3.&gt;</span> </p> 
+       <p class="pty1_de2_1">⑦ 소방시설정보관리시스템 구축ㆍ운영의 대상은 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019075','ALLJO','');" href="javascript:;">「화재의 예방 및 안전관리에 관한 법률」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019077','JO','');" href="javascript:;">제24조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019079','JO','');" href="javascript:;">제1항</a> 전단에 따른 소방안전관리대상물 중 소방안전관리의 취약성 등을 고려하여 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178023');" href="javascript:;">대통령령</a>으로 정하고, 그 밖에 운영방법 및 통보 절차 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178025');" href="javascript:;">행정안전부령</a>으로 정한다. <span class="sfon">&lt;개정 2023. 1. 3.&gt;</span> </p> 
+       <div class="rule_area"> 
+        <div class="btn_rule"> 
+         <a href="javascript:viewDelegatedAdmRul('001200', '236977', '0012', '00', '010102')"><img id="delegatedAdmRul_img_001200" src="images/common/btn_rule_view.gif" title="위임행정규칙" alt="위임행정규칙" /></a> 
+        </div> 
+        <div id="delegated_001200" class="rule_box" style="display: none;"></div> 
+       </div> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J13:0" id="J13:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0013', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0013', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001300" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="13:0:001300:80964125" /> <span class="bl"><label for="Y001300"> 제13조(소방시설기준 적용의 특례) </label> </span> ① 소방본부장이나 소방서장은 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019087','JO','');" href="javascript:;">제12조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019089','JO','');" href="javascript:;">제1항</a> 전단에 따른 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178027');" href="javascript:;">대통령령</a> 또는 화재안전기준이 변경되어 그 기준이 강화되는 경우 기존의 특정소방대상물(건축물의 신축ㆍ개축ㆍ재축ㆍ이전 및 대수선 중인 특정소방대상물을 포함한다)의 소방시설에 대하여는 변경 전의 대통령령 또는 화재안전기준을 적용한다. 다만, 다음 각 호의 어느 하나에 해당하는 소방시설의 경우에는 대통령령 또는 화재안전기준의 변경으로 강화된 기준을 적용할 수 있다. </p>
+       <p class="pty1_de2h">1. 다음 각 목의 소방시설 중 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178047');" href="javascript:;">대통령령</a> 또는 화재안전기준으로 정하는 것 </p> 
+       <p class="pty1_de3">가. 소화기구 <span class="sfon"></span></p> 
+       <p class="pty1_de3">나. 비상경보설비 <span class="sfon"></span></p> 
+       <p class="pty1_de3">다. 자동화재탐지설비 <span class="sfon"></span></p> 
+       <p class="pty1_de3">라. 자동화재속보설비 <span class="sfon"></span></p> 
+       <p class="pty1_de3">마. 피난구조설비 <span class="sfon"></span></p> 
+       <p class="pty1_de2h">2. 다음 각 목의 특정소방대상물에 설치하는 소방시설 중 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178035');" href="javascript:;">대통령령</a> 또는 화재안전기준으로 정하는 것 </p> 
+       <p class="pty1_de3">가. <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019107','ALLJO','');" href="javascript:;">「국토의 계획 및 이용에 관한 법률」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019109','JO','');" href="javascript:;">제2조</a><a title="팝업으로 이동" class="link sfon4" onclick="javascript:fncLsLawPop('1026019111','JO','');" href="javascript:;">제9호</a>에 따른 공동구 <span class="sfon"></span></p> 
+       <p class="pty1_de3">나. 전력 및 통신사업용 지하구 <span class="sfon"></span></p> 
+       <p class="pty1_de3">다. 노유자(老幼者) 시설 <span class="sfon"></span></p> 
+       <p class="pty1_de3">라. 의료시설 <span class="sfon"></span></p> 
+       <p class="pty1_de2_1">② 소방본부장이나 소방서장은 특정소방대상물에 설치하여야 하는 소방시설 가운데 기능과 성능이 유사한 스프링클러설비, 물분무등소화설비, 비상경보설비 및 비상방송설비 등의 소방시설의 경우에는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178037');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 유사한 소방시설의 설치를 면제할 수 있다. </p> 
+       <p class="pty1_de2_1">③ 소방본부장이나 소방서장은 기존의 특정소방대상물이 증축되거나 용도변경되는 경우에는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178039');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 증축 또는 용도변경 당시의 소방시설의 설치에 관한 대통령령 또는 화재안전기준을 적용한다. </p> 
+       <p class="pty1_de2_1">④ 다음 각 호의 어느 하나에 해당하는 특정소방대상물 가운데 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178043');" href="javascript:;">대통령령</a>으로 정하는 특정소방대상물에는 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019095','JO','');" href="javascript:;">제12조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019097','JO','');" href="javascript:;">제1항</a> 전단에도 불구하고 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178045');" href="javascript:;">대통령령</a>으로 정하는 소방시설을 설치하지 아니할 수 있다. </p> 
+       <p class="pty1_de2h">1. 화재 위험도가 낮은 특정소방대상물 </p> 
+       <p class="pty1_de2h">2. 화재안전기준을 적용하기 어려운 특정소방대상물 </p> 
+       <p class="pty1_de2h">3. 화재안전기준을 다르게 적용하여야 하는 특수한 용도 또는 구조를 가진 특정소방대상물 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019103','ALLJO','');" href="javascript:;">「위험물안전관리법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019105','JO','');" href="javascript:;">제19조</a>에 따른 자체소방대가 설치된 특정소방대상물 </p> 
+       <p class="pty1_de2_1">⑤ 제4항 각 호의 어느 하나에 해당하는 특정소방대상물에 구조 및 원리 등에서 공법이 특수한 설계로 인정된 소방시설을 설치하는 경우에는 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019099','JO','');" href="javascript:;">제18조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019101','JO','');" href="javascript:;">제1항</a>에 따른 중앙소방기술심의위원회의 심의를 거쳐 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019091','JO','');" href="javascript:;">제12조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019093','JO','');" href="javascript:;">제1항</a> 전단에 따른 화재안전기준을 적용하지 아니할 수 있다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J14:0" id="J14:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0014', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001400" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="14:0:001400:80964127" /> <span class="bl"><label for="Y001400"> 제14조(특정소방대상물별로 설치하여야 하는 소방시설의 정비 등) </label> </span> ① <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019113','JO','');" href="javascript:;">제12조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019115','JO','');" href="javascript:;">제1항</a>에 따라 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178049');" href="javascript:;">대통령령</a>으로 소방시설을 정할 때에는 특정소방대상물의 규모ㆍ용도ㆍ수용인원 및 이용자 특성 등을 고려하여야 한다. </p>
+       <p class="pty1_de2_1">② 소방청장은 건축 환경 및 화재위험특성 변화사항을 효과적으로 반영할 수 있도록 제1항에 따른 소방시설 규정을 3년에 1회 이상 정비하여야 한다. </p> 
+       <p class="pty1_de2_1">③ 소방청장은 건축 환경 및 화재위험특성 변화 추세를 체계적으로 연구하여 제2항에 따른 정비를 위한 개선방안을 마련하여야 한다. </p> 
+       <p class="pty1_de2_1">④ 제3항에 따른 연구의 수행 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178051');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J15:0" id="J15:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0015', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:joDelegatePop('236977', '0015', '00', '010102');return false; " style="text-decoration: none;" title="위임행정규칙 팝업으로 이동"> <img src="images/button/btn_entrust3_2.gif" alt="위임행정규칙버튼" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0015', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+       <li> <a id="oneViewBtn001500" href="javascript:;" target="" title="한눈보기 팝업으로 이동" onclick="javascript:showOneView(this, '0015', '00'); return false;"> <img src="images/button/btn_oneviewIcon.gif" alt="한눈보기버튼" /> </a> </li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001500" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="15:0:001500:80964129" /> <span class="bl"><label for="Y001500"> 제15조(건설현장의 임시소방시설 설치 및 관리) </label> </span> ① <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019117','ALLJO','');" href="javascript:;">「건설산업기본법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019119','JO','');" href="javascript:;">제2조</a><a title="팝업으로 이동" class="link sfon4" onclick="javascript:fncLsLawPop('1026019121','JO','');" href="javascript:;">제4호</a>에 따른 건설공사를 하는 자(이하 “공사시공자”라 한다)는 특정소방대상물의 신축ㆍ증축ㆍ개축ㆍ재축ㆍ이전ㆍ용도변경ㆍ대수선 또는 설비 설치 등을 위한 공사 현장에서 인화성(引火性) 물품을 취급하는 작업 등 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178053');" href="javascript:;">대통령령</a>으로 정하는 작업(이하 “화재위험작업”이라 한다)을 하기 전에 <a class="oneView" style="text-decoration: none; " onclick="javascript:oneViewImg('2523697700005');" href="javascript:;">설치 및 철거가 쉬운 화재대비시설</a>(이하 “임시소방시설”이라 한다)을 설치하고 관리하여야 한다. </p>
+       <p class="pty1_de2_1">② 제1항에도 불구하고 소방시설공사업자가 화재위험작업 현장에 소방시설 중 임시소방시설과 기능 및 성능이 유사한 것으로서 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178055');" href="javascript:;">대통령령</a>으로 정하는 소방시설을 화재안전기준에 맞게 설치 및 관리하고 있는 경우에는 공사시공자가 임시소방시설을 설치하고 관리한 것으로 본다. </p> 
+       <p class="pty1_de2_1">③ 소방본부장 또는 소방서장은 제1항이나 제2항에 따라 임시소방시설 또는 소방시설이 설치 및 관리되지 아니할 때에는 해당 공사시공자에게 필요한 조치를 명할 수 있다. </p> 
+       <p class="pty1_de2_1">④ 제1항에 따라 임시소방시설을 설치하여야 하는 공사의 종류와 규모, 임시소방시설의 종류 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178057');" href="javascript:;">대통령령</a>으로 정하고, 임시소방시설의 설치 및 관리 기준은 <a href="#AJAX" title="팝업으로 이동" class="delegatedAdmRul_link" onclick="javascript:joDelegatePop('236977','0015','00','010102','DEG','소방청장이 정하여 고시한다','26539');">소방청장이 정하여 고시한다</a>. </p> 
+       <div class="rule_area"> 
+        <div class="btn_rule"> 
+         <a href="javascript:viewDelegatedAdmRul('001500', '236977', '0015', '00', '010102')"><img id="delegatedAdmRul_img_001500" src="images/common/btn_rule_view.gif" title="위임행정규칙" alt="위임행정규칙" /></a> 
+        </div> 
+        <div id="delegated_001500" class="rule_box" style="display: none;"></div> 
+       </div> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J16:0" id="J16:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0016', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001600" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="16:0:001600:80964131" /> <span class="bl"><label for="Y001600"> 제16조(피난시설, 방화구획 및 방화시설의 관리) </label> </span> ① 특정소방대상물의 관계인은 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019127','ALLJO','');" href="javascript:;">「건축법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019129','JO','');" href="javascript:;">제49조</a>에 따른 피난시설, 방화구획 및 방화시설에 대하여 정당한 사유가 없는 한 다음 각 호의 행위를 하여서는 아니 된다. </p>
+       <p class="pty1_de2h">1. 피난시설, 방화구획 및 방화시설을 폐쇄하거나 훼손하는 등의 행위 </p> 
+       <p class="pty1_de2h">2. 피난시설, 방화구획 및 방화시설의 주위에 물건을 쌓아두거나 장애물을 설치하는 행위 </p> 
+       <p class="pty1_de2h">3. 피난시설, 방화구획 및 방화시설의 용도에 장애를 주거나 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019123','ALLJO','');" href="javascript:;">「소방기본법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019125','JO','');" href="javascript:;">제16조</a>에 따른 소방활동에 지장을 주는 행위 </p> 
+       <p class="pty1_de2h">4. 그 밖에 피난시설, 방화구획 및 방화시설을 변경하는 행위 </p> 
+       <p class="pty1_de2_1">② 소방본부장이나 소방서장은 특정소방대상물의 관계인이 제1항 각 호의 어느 하나에 해당하는 행위를 한 경우에는 피난시설, 방화구획 및 방화시설의 관리를 위하여 필요한 조치를 명할 수 있다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J17:0" id="J17:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0017', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0017', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001700" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="17:0:001700:80964133" /> <span class="bl"><label for="Y001700"> 제17조(소방용품의 내용연수 등) </label> </span> ① 특정소방대상물의 관계인은 내용연수가 경과한 소방용품을 교체하여야 한다. 이 경우 내용연수를 설정하여야 하는 소방용품의 종류 및 그 내용연수 연한에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178059');" href="javascript:;">대통령령</a>으로 정한다. </p>
+       <p class="pty1_de2_1">② 제1항에도 불구하고 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178061');" href="javascript:;">행정안전부령</a>으로 정하는 절차 및 방법 등에 따라 소방용품의 성능을 확인받은 경우에는 그 사용기한을 연장할 수 있다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J18:0" id="J18:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0018', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001800" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="18:0:001800:80964135" /> <span class="bl"><label for="Y001800"> 제18조(소방기술심의위원회) </label> </span> ① 다음 각 호의 사항을 심의하기 위하여 소방청에 중앙소방기술심의위원회(이하 “중앙위원회”라 한다)를 둔다. </p>
+       <p class="pty1_de2h">1. 화재안전기준에 관한 사항 </p> 
+       <p class="pty1_de2h">2. 소방시설의 구조 및 원리 등에서 공법이 특수한 설계 및 시공에 관한 사항 </p> 
+       <p class="pty1_de2h">3. 소방시설의 설계 및 공사감리의 방법에 관한 사항 </p> 
+       <p class="pty1_de2h">4. 소방시설공사의 하자를 판단하는 기준에 관한 사항 </p> 
+       <p class="pty1_de2h">5. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019131','JO','');" href="javascript:;">제8조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019133','JO','');" href="javascript:;">제5항</a> 단서에 따라 신기술ㆍ신공법 등 검토ㆍ평가에 고도의 기술이 필요한 경우로서 중앙위원회에 심의를 요청한 사항 </p> 
+       <p class="pty1_de2h">6. 그 밖에 소방기술 등에 관하여 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178063');" href="javascript:;">대통령령</a>으로 정하는 사항 </p> 
+       <p class="pty1_de2_1">② 다음 각 호의 사항을 심의하기 위하여 시ㆍ도에 지방소방기술심의위원회(이하 “지방위원회”라 한다)를 둔다. </p> 
+       <p class="pty1_de2h">1. 소방시설에 하자가 있는지의 판단에 관한 사항 </p> 
+       <p class="pty1_de2h">2. 그 밖에 소방기술 등에 관하여 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178065');" href="javascript:;">대통령령</a>으로 정하는 사항 </p> 
+       <p class="pty1_de2_1">③ 중앙위원회 및 지방위원회의 구성ㆍ운영 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178067');" href="javascript:;">대통령령</a>으로 정한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J19:0" id="J19:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0019', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001900" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="19:0:001900:80964137" /> <span class="bl"><label for="Y001900"> 제19조(화재안전기준의 관리ㆍ운영) </label> </span> 소방청장은 화재안전기준을 효율적으로 관리ㆍ운영하기 위하여 다음 각 호의 업무를 수행하여야 한다. </p>
+       <p class="pty1_de2_1"> </p> 
+       <p class="pty1_de2h">1. 화재안전기준의 제정ㆍ개정 및 운영 </p> 
+       <p class="pty1_de2h">2. 화재안전기준의 연구ㆍ개발 및 보급 </p> 
+       <p class="pty1_de2h">3. 화재안전기준의 검증 및 평가 </p> 
+       <p class="pty1_de2h">4. 화재안전기준의 정보체계 구축 </p> 
+       <p class="pty1_de2h">5. 화재안전기준에 대한 교육 및 홍보 </p> 
+       <p class="pty1_de2h">6. 국외 화재안전기준의 제도ㆍ정책 동향 조사ㆍ분석 </p> 
+       <p class="pty1_de2h">7. 화재안전기준 발전을 위한 국제협력 </p> 
+       <p class="pty1_de2h">8. 그 밖에 화재안전기준 발전을 위하여 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178069');" href="javascript:;">대통령령</a>으로 정하는 사항 </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:80964139" id="pjuk:80964139"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="002000" data-joseq="80964139">         제3절 방염 </p> 
+     </div> 
+     <a name="J20:0" id="J20:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0020', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0020', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002000" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="20:0:002000:80964141" /> <span class="bl"><label for="Y002000"> 제20조(특정소방대상물의 방염 등) </label> </span> ① <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123405');" href="javascript:;">대통령령</a>으로 정하는 특정소방대상물에 실내장식 등의 목적으로 설치 또는 부착하는 물품으로서 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178071');" href="javascript:;">대통령령</a>으로 정하는 물품(이하 “방염대상물품”이라 한다)은 방염성능기준 이상의 것으로 설치하여야 한다. </p>
+       <p class="pty1_de2_1">② 소방본부장 또는 소방서장은 방염대상물품이 제1항에 따른 방염성능기준에 미치지 못하거나 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019135','JO','');" href="javascript:;">제21조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019137','JO','');" href="javascript:;">제1항</a>에 따른 방염성능검사를 받지 아니한 것이면 특정소방대상물의 관계인에게 방염대상물품을 제거하도록 하거나 방염성능검사를 받도록 하는 등 필요한 조치를 명할 수 있다. </p> 
+       <p class="pty1_de2_1">③ 제1항에 따른 방염성능기준은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178073');" href="javascript:;">대통령령</a>으로 정한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J21:0" id="J21:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0021', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0021', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002100" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="21:0:002100:80964143" /> <span class="bl"><label for="Y002100"> 제21조(방염성능의 검사) </label> </span> ① <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019139','JO','');" href="javascript:;">제20조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019141','JO','');" href="javascript:;">제1항</a>에 따른 특정소방대상물에 사용하는 방염대상물품은 소방청장이 실시하는 방염성능검사를 받은 것이어야 한다. 다만, <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123430');" href="javascript:;">대통령령</a>으로 정하는 방염대상물품의 경우에는 특별시장ㆍ광역시장ㆍ특별자치시장ㆍ도지사 또는 특별자치도지사(이하 “시ㆍ도지사”라 한다)가 실시하는 방염성능검사를 받은 것이어야 한다. </p>
+       <p class="pty1_de2_1">② <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019143','ALLJO','');" href="javascript:;">「소방시설공사업법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019145','JO','');" href="javascript:;">제4조</a>에 따라 방염처리업의 등록을 한 자는 제1항에 따른 방염성능검사를 할 때에 거짓 시료(試料)를 제출하여서는 아니 된다. </p> 
+       <p class="pty1_de2_1">③ 제1항에 따른 방염성능검사의 방법과 검사 결과에 따른 합격 표시 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123428');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:80964145" id="pjuk:80964145"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="002200" data-joseq="80964145">         제3장 소방시설등의 자체점검 </p> 
+     </div> 
+     <a name="J22:0" id="J22:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0022', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:joDelegatePop('236977', '0022', '00', '010102');return false; " style="text-decoration: none;" title="위임행정규칙 팝업으로 이동"> <img src="images/button/btn_entrust3_2.gif" alt="위임행정규칙버튼" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0022', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+       <li> <a id="oneViewBtn002200" href="javascript:;" target="" title="한눈보기 팝업으로 이동" onclick="javascript:showOneView(this, '0022', '00'); return false;"> <img src="images/button/btn_oneviewIcon.gif" alt="한눈보기버튼" /> </a> </li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002200" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="22:0:002200:80964147" /> <span class="bl"><label for="Y002200"> 제22조(소방시설등의 자체점검) </label> </span> ① <a class="oneView" style="text-decoration: none; " onclick="javascript:oneViewImg('2523697700006');" href="javascript:;">특정소방대상물의 관계인은 그 대상물에 설치되어 있는 소방시설등이 이 법이나 이 법에 따른 명령 등에 적합하게 설치ㆍ관리되고 있는지에 대하여</a> 다음 각 호의 구분에 따른 기간 내에 스스로 점검하거나 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019151','JO','');" href="javascript:;">제34조</a>에 따른 점검능력 평가를 받은 관리업자 또는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('122998');" href="javascript:;">행정안전부령</a>으로 정하는 기술자격자(이하 “관리업자등”이라 한다)로 하여금 정기적으로 점검(이하 “자체점검”이라 한다)하게 하여야 한다. 이 경우 관리업자등이 점검한 경우에는 그 점검 결과를 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178077');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 관계인에게 제출하여야 한다. </p>
+       <p class="pty1_de2h">1. 해당 특정소방대상물의 소방시설등이 신설된 경우: <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019153','ALLJO','');" href="javascript:;">「건축법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019155','JO','');" href="javascript:;">제22조</a>에 따라 건축물을 사용할 수 있게 된 날부터 60일 </p> 
+       <p class="pty1_de2h">2. 제1호 외의 경우: <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178079');" href="javascript:;">행정안전부령</a>으로 정하는 기간 </p> 
+       <p class="pty1_de2_1">② 자체점검의 구분 및 대상, 점검인력의 배치기준, 점검자의 자격, 점검 장비, 점검 방법 및 횟수 등 자체점검 시 준수하여야 할 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178081');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p class="pty1_de2_1">③ 제1항에 따라 관리업자등으로 하여금 자체점검하게 하는 경우의 점검 대가는 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019147','ALLJO','');" href="javascript:;">「엔지니어링산업 진흥법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019149','JO','');" href="javascript:;">제31조</a>에 따른 엔지니어링사업의 대가 기준 가운데 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178083');" href="javascript:;">행정안전부령</a>으로 정하는 방식에 따라 산정한다. </p> 
+       <p class="pty1_de2_1">④ 제3항에도 불구하고 소방청장은 소방시설등 자체점검에 대한 품질확보를 위하여 필요하다고 인정하는 경우에는 특정소방대상물의 규모, 소방시설등의 종류 및 점검인력 등에 따라 관계인이 부담하여야 할 자체점검 비용의 표준이 될 금액(이하 “표준자체점검비”라 한다)을 정하여 공표하거나 관리업자등에게 이를 소방시설등 자체점검에 관한 표준가격으로 활용하도록 권고할 수 있다. </p> 
+       <p class="pty1_de2_1">⑤ 표준자체점검비의 공표 방법 등에 관하여 필요한 사항은 <a href="#AJAX" title="팝업으로 이동" class="delegatedAdmRul_link" onclick="javascript:joDelegatePop('236977','0022','00','010102','DEG','소방청장이 정하여 고시한다','26195');">소방청장이 정하여 고시한다</a>. </p> 
+       <p class="pty1_de2_1">⑥ 관계인은 천재지변이나 그 밖에 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('122997');" href="javascript:;">대통령령</a>으로 정하는 사유로 자체점검을 실시하기 곤란한 경우에는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178075');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 소방본부장 또는 소방서장에게 면제 또는 연기 신청을 할 수 있다. 이 경우 소방본부장 또는 소방서장은 그 면제 또는 연기 신청 승인 여부를 결정하고 그 결과를 관계인에게 알려주어야 한다. </p> 
+       <div class="rule_area"> 
+        <div class="btn_rule"> 
+         <a href="javascript:viewDelegatedAdmRul('002200', '236977', '0022', '00', '010102')"><img id="delegatedAdmRul_img_002200" src="images/common/btn_rule_view.gif" title="위임행정규칙" alt="위임행정규칙" /></a> 
+        </div> 
+        <div id="delegated_002200" class="rule_box" style="display: none;"></div> 
+       </div> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J23:0" id="J23:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0023', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002300" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="23:0:002300:80964149" /> <span class="bl"><label for="Y002300"> 제23조(소방시설등의 자체점검 결과의 조치 등) </label> </span> ① 특정소방대상물의 관계인은 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019157','JO','');" href="javascript:;">제22조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019159','JO','');" href="javascript:;">제1항</a>에 따른 자체점검 결과 소화펌프 고장 등 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178085');" href="javascript:;">대통령령</a>으로 정하는 중대위반사항(이하 이 조에서 “중대위반사항”이라 한다)이 발견된 경우에는 지체 없이 수리 등 필요한 조치를 하여야 한다. </p>
+       <p class="pty1_de2_1">② 관리업자등은 자체점검 결과 중대위반사항을 발견한 경우 즉시 관계인에게 알려야 한다. 이 경우 관계인은 지체 없이 수리 등 필요한 조치를 하여야 한다. </p> 
+       <p class="pty1_de2_1">③ 특정소방대상물의 관계인은 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019161','JO','');" href="javascript:;">제22조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019163','JO','');" href="javascript:;">제1항</a>에 따라 자체점검을 한 경우에는 그 점검 결과를 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('122999');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 소방시설등에 대한 수리ㆍ교체ㆍ정비에 관한 이행계획(중대위반사항에 대한 조치사항을 포함한다. 이하 이 조에서 같다)을 첨부하여 소방본부장 또는 소방서장에게 보고하여야 한다. 이 경우 소방본부장 또는 소방서장은 점검 결과 및 이행계획이 적합하지 아니하다고 인정되는 경우에는 관계인에게 보완을 요구할 수 있다. </p> 
+       <p class="pty1_de2_1">④ 특정소방대상물의 관계인은 제3항에 따른 이행계획을 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123000');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 기간 내에 완료하고, 소방본부장 또는 소방서장에게 이행계획 완료 결과를 보고하여야 한다. 이 경우 소방본부장 또는 소방서장은 이행계획 완료 결과가 거짓 또는 허위로 작성되었다고 판단되는 경우에는 해당 특정소방대상물을 방문하여 그 이행계획 완료 여부를 확인할 수 있다. </p> 
+       <p class="pty1_de2_1">⑤ 제4항에도 불구하고 특정소방대상물의 관계인은 천재지변이나 그 밖에 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178087');" href="javascript:;">대통령령</a>으로 정하는 사유로 제3항에 따른 이행계획을 완료하기 곤란한 경우에는 소방본부장 또는 소방서장에게 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178089');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 이행계획 완료를 연기하여 줄 것을 신청할 수 있다. 이 경우 소방본부장 또는 소방서장은 연기 신청 승인 여부를 결정하고 그 결과를 관계인에게 알려주어야 한다. </p> 
+       <p class="pty1_de2_1">⑥ 소방본부장 또는 소방서장은 관계인이 제4항에 따라 이행계획을 완료하지 아니한 경우에는 필요한 조치의 이행을 명할 수 있고, 관계인은 이에 따라야 한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J24:0" id="J24:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0024', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002400" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="24:0:002400:80964151" /> <span class="bl"><label for="Y002400"> 제24조(점검기록표 게시 등) </label> </span> ① <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019165','JO','');" href="javascript:;">제23조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019167','JO','');" href="javascript:;">제3항</a>에 따라 자체점검 결과 보고를 마친 관계인은 관리업자등, 점검일시, 점검자 등 자체점검과 관련된 사항을 점검기록표에 기록하여 특정소방대상물의 출입자가 쉽게 볼 수 있는 장소에 게시하여야 한다. 이 경우 점검기록표의 기록 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178091');" href="javascript:;">행정안전부령</a>으로 정한다. </p>
+       <p class="pty1_de2_1">② 소방본부장 또는 소방서장은 다음 각 호의 사항을 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019169','JO','');" href="javascript:;">제48조</a>에 따른 전산시스템 또는 인터넷 홈페이지 등을 통하여 국민에게 공개할 수 있다. 이 경우 공개 절차, 공개 기간 및 공개 방법 등 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123002');" href="javascript:;">대통령령</a>으로 정한다. </p> 
+       <p class="pty1_de2h">1. 자체점검 기간 및 점검자 </p> 
+       <p class="pty1_de2h">2. 특정소방대상물의 정보 및 자체점검 결과 </p> 
+       <p class="pty1_de2h">3. 그 밖에 소방본부장 또는 소방서장이 특정소방대상물을 이용하는 불특정다수인의 안전을 위하여 공개가 필요하다고 인정하는 사항 </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:80964153" id="pjuk:80964153"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="002500" data-joseq="80964153">         제4장 소방시설관리사 및 소방시설관리업 </p> 
+     </div> 
+     <a name="pjuk:80964155" id="pjuk:80964155"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="002500" data-joseq="80964155">         제1절 소방시설관리사 </p> 
+     </div> 
+     <a name="J25:0" id="J25:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0025', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0025', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002500" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="25:0:002500:80964157" /> <span class="bl"><label for="Y002500"> 제25조(소방시설관리사) </label> </span> ① 소방시설관리사(이하 “관리사”라 한다)가 되려는 사람은 소방청장이 실시하는 관리사시험에 합격하여야 한다. </p>
+       <p class="pty1_de2_1">② 제1항에 따른 관리사시험의 응시자격, 시험방법, 시험과목, 시험위원, 그 밖에 관리사시험에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178093');" href="javascript:;">대통령령</a>으로 정한다. </p> 
+       <p class="pty1_de2_1">③ 관리사시험의 최종 합격자 발표일을 기준으로 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019175','JO','');" href="javascript:;">제27조</a>의 결격사유에 해당하는 사람은 관리사 시험에 응시할 수 없다. </p> 
+       <p class="pty1_de2_1">④ 소방기술사 등 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178095');" href="javascript:;">대통령령</a>으로 정하는 사람에 대하여는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178097');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 제2항에 따른 관리사시험 과목 가운데 일부를 면제할 수 있다. </p> 
+       <p class="pty1_de2_1">⑤ 소방청장은 제1항에 따른 관리사시험에 합격한 사람에게는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123003');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 소방시설관리사증을 발급하여야 한다. </p> 
+       <p class="pty1_de2_1">⑥ 제5항에 따라 소방시설관리사증을 발급받은 사람이 소방시설관리사증을 잃어버렸거나 못 쓰게 된 경우에는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123006');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 소방시설관리사증을 재발급받을 수 있다. </p> 
+       <p class="pty1_de2_1">⑦ 관리사는 제5항 또는 제6항에 따라 발급 또는 재발급받은 소방시설관리사증을 다른 사람에게 빌려주거나 빌려서는 아니 되며, 이를 알선하여서도 아니 된다. </p> 
+       <p class="pty1_de2_1">⑧ 관리사는 동시에 둘 이상의 업체에 취업하여서는 아니 된다. </p> 
+       <p class="pty1_de2_1">⑨ <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019177','JO','');" href="javascript:;">제22조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019179','JO','');" href="javascript:;">제1항</a>에 따른 기술자격자 및 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019171','JO','');" href="javascript:;">제29조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019173','JO','');" href="javascript:;">제2항</a>에 따라 관리업의 기술인력으로 등록된 관리사는 이 법과 이 법에 따른 명령에 따라 성실하게 자체점검 업무를 수행하여야 한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J26:0" id="J26:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0026', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002600" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="26:0:002600:80964159" /> <span class="bl"><label for="Y002600"> 제26조(부정행위자에 대한 제재) </label> </span> 소방청장은 시험에서 부정한 행위를 한 응시자에 대하여는 그 시험을 정지 또는 무효로 하고, 그 처분이 있은 날부터 2년간 시험 응시자격을 정지한다. </p> 
+      </div> 
+     </div> 
+     <a name="J27:0" id="J27:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0027', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002700" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="27:0:002700:80964161" /> <span class="bl"><label for="Y002700"> 제27조(관리사의 결격사유) </label> </span> 다음 각 호의 어느 하나에 해당하는 사람은 관리사가 될 수 없다. </p>
+       <p class="pty1_de2_1"> </p> 
+       <p class="pty1_de2h">1. 피성년후견인 </p> 
+       <p class="pty1_de2h">2. 이 법, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019187','ALLJO','');" href="javascript:;">「소방기본법」</a>, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019185','ALLJO','');" href="javascript:;">「화재의 예방 및 안전관리에 관한 법률」</a>, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019193','ALLJO','');" href="javascript:;">「소방시설공사업법」</a> 또는 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019181','ALLJO','');" href="javascript:;">「위험물안전관리법」</a>을 위반하여 금고 이상의 실형을 선고받고 그 집행이 끝나거나(집행이 끝난 것으로 보는 경우를 포함한다) 집행이 면제된 날부터 2년이 지나지 아니한 사람 </p> 
+       <p class="pty1_de2h">3. 이 법, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019191','ALLJO','');" href="javascript:;">「소방기본법」</a>, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019197','ALLJO','');" href="javascript:;">「화재의 예방 및 안전관리에 관한 법률」</a>, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019183','ALLJO','');" href="javascript:;">「소방시설공사업법」</a> 또는 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019189','ALLJO','');" href="javascript:;">「위험물안전관리법」</a>을 위반하여 금고 이상의 형의 집행유예를 선고받고 그 유예기간 중에 있는 사람 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019195','JO','');" href="javascript:;">제28조</a>에 따라 자격이 취소(이 조 제1호에 해당하여 자격이 취소된 경우는 제외한다)된 날부터 2년이 지나지 아니한 사람 </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J28:0" id="J28:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0028', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0028', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002800" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="28:0:002800:80964163" /> <span class="bl"><label for="Y002800"> 제28조(자격의 취소ㆍ정지) </label> </span> 소방청장은 관리사가 다음 각 호의 어느 하나에 해당할 때에는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123025');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 그 자격을 취소하거나 1년 이내의 기간을 정하여 그 자격의 정지를 명할 수 있다. 다만, 제1호, 제4호, 제5호 또는 제7호에 해당하면 그 자격을 취소하여야 한다. </p>
+       <p class="pty1_de2_1"> </p> 
+       <p class="pty1_de2h">1. 거짓이나 그 밖의 부정한 방법으로 시험에 합격한 경우 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019201','ALLJO','');" href="javascript:;">「화재의 예방 및 안전관리에 관한 법률」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019203','JO','');" href="javascript:;">제25조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019205','JO','');" href="javascript:;">제2항</a>에 따른 대행인력의 배치기준ㆍ자격ㆍ방법 등 준수사항을 지키지 아니한 경우 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019199','JO','');" href="javascript:;">제22조</a>에 따른 점검을 하지 아니하거나 거짓으로 한 경우 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019207','JO','');" href="javascript:;">제25조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019209','JO','');" href="javascript:;">제7항</a>을 위반하여 소방시설관리사증을 다른 사람에게 빌려준 경우 </p> 
+       <p class="pty1_de2h">5. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019215','JO','');" href="javascript:;">제25조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019217','JO','');" href="javascript:;">제8항</a>을 위반하여 동시에 둘 이상의 업체에 취업한 경우 </p> 
+       <p class="pty1_de2h">6. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019211','JO','');" href="javascript:;">제25조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019213','JO','');" href="javascript:;">제9항</a>을 위반하여 성실하게 자체점검 업무를 수행하지 아니한 경우 </p> 
+       <p class="pty1_de2h">7. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019219','JO','');" href="javascript:;">제27조</a> 각 호의 어느 하나에 따른 결격사유에 해당하게 된 경우 </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:80964165" id="pjuk:80964165"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="002900" data-joseq="80964165">         제2절 소방시설관리업 </p> 
+     </div> 
+     <a name="J29:0" id="J29:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0029', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0029', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002900" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="29:0:002900:80964167" /> <span class="bl"><label for="Y002900"> 제29조(소방시설관리업의 등록 등) </label> </span> ① 소방시설등의 점검 및 관리를 업으로 하려는 자 또는 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019221','ALLJO','');" href="javascript:;">「화재의 예방 및 안전관리에 관한 법률」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019223','JO','');" href="javascript:;">제25조</a>에 따른 소방안전관리업무의 대행을 하려는 자는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123026');" href="javascript:;">대통령령</a>으로 정하는 업종별로 시ㆍ도지사에게 소방시설관리업(이하 “관리업”이라 한다) 등록을 하여야 한다. </p>
+       <p class="pty1_de2_1">② 제1항에 따른 업종별 기술인력 등 관리업의 등록기준 및 영업범위 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178099');" href="javascript:;">대통령령</a>으로 정한다. </p> 
+       <p class="pty1_de2_1">③ 관리업의 등록신청과 등록증ㆍ등록수첩의 발급ㆍ재발급 신청, 그 밖에 관리업의 등록에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123027');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J30:0" id="J30:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0030', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003000" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="30:0:003000:80964169" /> <span class="bl"><label for="Y003000"> 제30조(등록의 결격사유) </label> </span> 다음 각 호의 어느 하나에 해당하는 자는 관리업의 등록을 할 수 없다. </p>
+       <p class="pty1_de2_1"> </p> 
+       <p class="pty1_de2h">1. 피성년후견인 </p> 
+       <p class="pty1_de2h">2. 이 법, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019229','ALLJO','');" href="javascript:;">「소방기본법」</a>, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019231','ALLJO','');" href="javascript:;">「화재의 예방 및 안전관리에 관한 법률」</a>, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019233','ALLJO','');" href="javascript:;">「소방시설공사업법」</a> 또는 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019237','ALLJO','');" href="javascript:;">「위험물안전관리법」</a>을 위반하여 금고 이상의 실형을 선고받고 그 집행이 끝나거나(집행이 끝난 것으로 보는 경우를 포함한다) 집행이 면제된 날부터 2년이 지나지 아니한 사람 </p> 
+       <p class="pty1_de2h">3. 이 법, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019227','ALLJO','');" href="javascript:;">「소방기본법」</a>, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019225','ALLJO','');" href="javascript:;">「화재의 예방 및 안전관리에 관한 법률」</a>, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019235','ALLJO','');" href="javascript:;">「소방시설공사업법」</a> 또는 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019243','ALLJO','');" href="javascript:;">「위험물안전관리법」</a>을 위반하여 금고 이상의 형의 집행유예를 선고받고 그 유예기간 중에 있는 사람 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019239','JO','');" href="javascript:;">제35조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019241','JO','');" href="javascript:;">제1항</a>에 따라 관리업의 등록이 취소(제1호에 해당하여 등록이 취소된 경우는 제외한다)된 날부터 2년이 지나지 아니한 자 </p> 
+       <p class="pty1_de2h">5. 임원 중에 제1호부터 제4호까지의 어느 하나에 해당하는 사람이 있는 법인 </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J31:0" id="J31:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0031', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0031', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003100" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="31:0:003100:80964171" /> <span class="bl"><label for="Y003100"> 제31조(등록사항의 변경신고) </label> </span> 관리업자(관리업의 등록을 한 자를 말한다. 이하 같다)는 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019245','JO','');" href="javascript:;">제29조</a>에 따라 등록한 사항 중 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123028');" href="javascript:;">행정안전부령</a>으로 정하는 중요 사항이 변경되었을 때에는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123029');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 시ㆍ도지사에게 변경사항을 신고하여야 한다. </p> 
+      </div> 
+     </div> 
+     <a name="J32:0" id="J32:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0032', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0032', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003200" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="32:0:003200:80964173" /> <span class="bl"><label for="Y003200"> 제32조(관리업자의 지위승계) </label> </span> ① 다음 각 호의 어느 하나에 해당하는 자는 종전의 관리업자의 지위를 승계한다. </p>
+       <p class="pty1_de2h">1. 관리업자가 사망한 경우 그 상속인 </p> 
+       <p class="pty1_de2h">2. 관리업자가 그 영업을 양도한 경우 그 양수인 </p> 
+       <p class="pty1_de2h">3. 법인인 관리업자가 합병한 경우 합병 후 존속하는 법인이나 합병으로 설립되는 법인 </p> 
+       <p class="pty1_de2_1">② <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019255','ALLJO','');" href="javascript:;">「민사집행법」</a>에 따른 경매, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019251','ALLJO','');" href="javascript:;">「채무자 회생 및 파산에 관한 법률」</a>에 따른 환가, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019249','ALLJO','');" href="javascript:;">「국세징수법」</a>, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019257','ALLJO','');" href="javascript:;">「관세법」</a> 또는 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019247','ALLJO','');" href="javascript:;">「지방세징수법」</a>에 따른 압류재산의 매각과 그 밖에 이에 준하는 절차에 따라 관리업의 시설 및 장비의 전부를 인수한 자는 종전의 관리업자의 지위를 승계한다. </p> 
+       <p class="pty1_de2_1">③ 제1항이나 제2항에 따라 종전의 관리업자의 지위를 승계한 자는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123030');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 시ㆍ도지사에게 신고하여야 한다. </p> 
+       <p class="pty1_de2_1">④ 제1항이나 제2항에 따라 지위를 승계한 자의 결격사유에 관하여는 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019253','JO','');" href="javascript:;">제30조</a>를 준용한다. 다만, 상속인이 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019253','JO','');" href="javascript:;">제30조</a> 각 호의 어느 하나에 해당하는 경우에는 상속받은 날부터 3개월 동안은 그러하지 아니하다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J33:0" id="J33:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0033', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003300" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="33:0:003300:80964175" /> <span class="bl"><label for="Y003300"> 제33조(관리업의 운영) </label> </span> ① 관리업자는 이 법이나 이 법에 따른 명령 등에 맞게 소방시설등을 점검하거나 관리하여야 한다. </p>
+       <p class="pty1_de2_1">② 관리업자는 관리업의 등록증이나 등록수첩을 다른 자에게 빌려주거나 빌려서는 아니 되며, 이를 알선하여서도 아니 된다. </p> 
+       <p class="pty1_de2_1">③ 관리업자는 다음 각 호의 어느 하나에 해당하는 경우에는 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019273','ALLJO','');" href="javascript:;">「화재의 예방 및 안전관리에 관한 법률」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019275','JO','');" href="javascript:;">제25조</a>에 따라 소방안전관리업무를 대행하게 하거나 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019265','JO','');" href="javascript:;">제22조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019267','JO','');" href="javascript:;">제1항</a>에 따라 소방시설등의 점검업무를 수행하게 한 특정소방대상물의 관계인에게 지체 없이 그 사실을 알려야 한다. </p> 
+       <p class="pty1_de2h">1. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019263','JO','');" href="javascript:;">제32조</a>에 따라 관리업자의 지위를 승계한 경우 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019259','JO','');" href="javascript:;">제35조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019261','JO','');" href="javascript:;">제1항</a>에 따라 관리업의 등록취소 또는 영업정지 처분을 받은 경우 </p> 
+       <p class="pty1_de2h">3. 휴업 또는 폐업을 한 경우 </p> 
+       <p class="pty1_de2_1">④ 관리업자는 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019281','JO','');" href="javascript:;">제22조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019283','JO','');" href="javascript:;">제1항</a> 및 <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019285','JO','');" href="javascript:;">제2항</a>에 따라 자체점검을 하거나 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019269','ALLJO','');" href="javascript:;">「화재의 예방 및 안전관리에 관한 법률」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019271','JO','');" href="javascript:;">제25조</a>에 따른 소방안전관리업무의 대행을 하는 때에는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178101');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 소속 기술인력을 참여시켜야 한다. </p> 
+       <p class="pty1_de2_1">⑤ <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019277','JO','');" href="javascript:;">제35조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019279','JO','');" href="javascript:;">제1항</a>에 따라 등록취소 또는 영업정지 처분을 받은 관리업자는 그 날부터 소방안전관리업무를 대행하거나 소방시설등에 대한 점검을 하여서는 아니 된다. 다만, 영업정지처분의 경우 도급계약이 해지되지 아니한 때에는 대행 또는 점검 중에 있는 특정소방대상물의 소방안전관리업무 대행과 자체점검은 할 수 있다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J34:0" id="J34:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0034', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003400" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="34:0:003400:80964177" /> <span class="bl"><label for="Y003400"> 제34조(점검능력 평가 및 공시 등) </label> </span> ① 소방청장은 특정소방대상물의 관계인이 적정한 관리업자를 선정할 수 있도록 하기 위하여 관리업자의 신청이 있는 경우 해당 관리업자의 점검능력을 종합적으로 평가하여 공시하여야 한다. </p>
+       <p class="pty1_de2_1">② 제1항에 따라 점검능력 평가를 신청하려는 관리업자는 소방시설등의 점검실적을 증명하는 서류 등을 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123049');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 소방청장에게 제출하여야 한다. </p> 
+       <p class="pty1_de2_1">③ 제1항에 따른 점검능력 평가 및 공시방법, 수수료 등 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178103');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p class="pty1_de2_1">④ 소방청장은 제1항에 따른 점검능력을 평가하기 위하여 관리업자의 기술인력, 장비 보유현황, 점검실적 및 행정처분 이력 등 필요한 사항에 대하여 데이터베이스를 구축ㆍ운영할 수 있다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J35:0" id="J35:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0035', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003500" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="35:0:003500:80964179" /> <span class="bl"><label for="Y003500"> 제35조(등록의 취소와 영업정지 등) </label> </span> ① 시ㆍ도지사는 관리업자가 다음 각 호의 어느 하나에 해당하는 경우에는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123050');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 그 등록을 취소하거나 6개월 이내의 기간을 정하여 이의 시정이나 그 영업의 정지를 명할 수 있다. 다만, 제1호ㆍ제4호 또는 제5호에 해당할 때에는 등록을 취소하여야 한다. </p>
+       <p class="pty1_de2h">1. 거짓이나 그 밖의 부정한 방법으로 등록을 한 경우 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019291','JO','');" href="javascript:;">제22조</a>에 따른 점검을 하지 아니하거나 거짓으로 한 경우 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019307','JO','');" href="javascript:;">제29조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019309','JO','');" href="javascript:;">제2항</a>에 따른 등록기준에 미달하게 된 경우 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019295','JO','');" href="javascript:;">제30조</a> 각 호의 어느 하나에 해당하게 된 경우. 다만, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019303','JO','');" href="javascript:;">제30조</a><a title="팝업으로 이동" class="link sfon4" onclick="javascript:fncLsLawPop('1026019305','JO','');" href="javascript:;">제5호</a>에 해당하는 법인으로서 결격사유에 해당하게 된 날부터 2개월 이내에 그 임원을 결격사유가 없는 임원으로 바꾸어 선임한 경우는 제외한다. </p> 
+       <p class="pty1_de2h">5. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019287','JO','');" href="javascript:;">제33조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019289','JO','');" href="javascript:;">제2항</a>을 위반하여 등록증 또는 등록수첩을 빌려준 경우 </p> 
+       <p class="pty1_de2h">6. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019299','JO','');" href="javascript:;">제34조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019301','JO','');" href="javascript:;">제1항</a>에 따른 점검능력 평가를 받지 아니하고 자체점검을 한 경우 </p> 
+       <p class="pty1_de2_1">② <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019297','JO','');" href="javascript:;">제32조</a>에 따라 관리업자의 지위를 승계한 상속인이 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019293','JO','');" href="javascript:;">제30조</a> 각 호의 어느 하나에 해당하는 경우에는 상속을 개시한 날부터 6개월 동안은 제1항제4호를 적용하지 아니한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J36:0" id="J36:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0036', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003600" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="36:0:003600:80964181" /> <span class="bl"><label for="Y003600"> 제36조(과징금처분) </label> </span> ① 시ㆍ도지사는 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019317','JO','');" href="javascript:;">제35조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019319','JO','');" href="javascript:;">제1항</a>에 따라 영업정지를 명하는 경우로서 그 영업정지가 이용자에게 불편을 주거나 그 밖에 공익을 해칠 우려가 있을 때에는 영업정지처분을 갈음하여 3천만원 이하의 과징금을 부과할 수 있다. </p>
+       <p class="pty1_de2_1">② 제1항에 따른 과징금을 부과하는 위반행위의 종류와 위반 정도 등에 따른 과징금의 금액, 그 밖에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178105');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p class="pty1_de2_1">③ 시ㆍ도지사는 제1항에 따른 과징금을 내야 하는 자가 납부기한까지 내지 아니하면 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019311','ALLJO','');" href="javascript:;">「지방행정제재ㆍ부과금의 징수 등에 관한 법률」</a>에 따라 징수한다. </p> 
+       <p class="pty1_de2_1">④ 시ㆍ도지사는 제1항에 따른 과징금의 부과를 위하여 필요한 경우에는 다음 각 호의 사항을 적은 문서로 관할 세무관서의 장에게 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019313','ALLJO','');" href="javascript:;">「국세기본법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019315','JO','');" href="javascript:;">제81조의13</a>에 따른 과세정보의 제공을 요청할 수 있다. </p> 
+       <p class="pty1_de2h">1. 납세자의 인적사항 </p> 
+       <p class="pty1_de2h">2. 과세정보의 사용 목적 </p> 
+       <p class="pty1_de2h">3. 과징금의 부과 기준이 되는 매출액 </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:80964183" id="pjuk:80964183"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="003700" data-joseq="80964183">         제5장 소방용품의 품질관리 </p> 
+     </div> 
+     <a name="J37:0" id="J37:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0037', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:joDelegatePop('236977', '0037', '00', '010102');return false; " style="text-decoration: none;" title="위임행정규칙 팝업으로 이동"> <img src="images/button/btn_entrust3_2.gif" alt="위임행정규칙버튼" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0037', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+       <li> <a id="oneViewBtn003700" href="javascript:;" target="" title="한눈보기 팝업으로 이동" onclick="javascript:showOneView(this, '0037', '00'); return false;"> <img src="images/button/btn_oneviewIcon.gif" alt="한눈보기버튼" /> </a> </li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003700" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="37:0:003700:80964185" /> <span class="bl"><label for="Y003700"> 제37조(<a class="oneView" style="text-decoration: none; " onclick="javascript:oneViewImg('2523697700007');" href="javascript:;">소방용품의 형식승인 등</a>) </label> </span> ① <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178107');" href="javascript:;">대통령령</a>으로 정하는 소방용품을 제조하거나 수입하려는 자는 소방청장의 형식승인을 받아야 한다. 다만, 연구개발 목적으로 제조하거나 수입하는 소방용품은 그러하지 아니하다. </p>
+       <p class="pty1_de2_1">② 제1항에 따른 형식승인을 받으려는 자는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123057');" href="javascript:;">행정안전부령</a>으로 정하는 기준에 따라 형식승인을 위한 시험시설을 갖추고 소방청장의 심사를 받아야 한다. 다만, 소방용품을 수입하는 자가 판매를 목적으로 하지 아니하고 자신의 건축물에 직접 설치하거나 사용하려는 경우 등 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178111');" href="javascript:;">행정안전부령</a>으로 정하는 경우에는 시험시설을 갖추지 아니할 수 있다. </p> 
+       <p class="pty1_de2_1">③ 제1항과 제2항에 따라 형식승인을 받은 자는 그 소방용품에 대하여 소방청장이 실시하는 제품검사를 받아야 한다. </p> 
+       <p class="pty1_de2_1">④ 제1항에 따른 형식승인의 방법ㆍ절차 등과 제3항에 따른 제품검사의 구분ㆍ방법ㆍ순서ㆍ합격표시 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178115');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p class="pty1_de2_1">⑤ 소방용품의 형상ㆍ구조ㆍ재질ㆍ성분ㆍ성능 등(이하 “형상등”이라 한다)의 형식승인 및 제품검사의 기술기준 등에 필요한 사항은 <a href="#AJAX" title="팝업으로 이동" class="delegatedAdmRul_link" onclick="javascript:joDelegatePop('236977','0037','00','010102','DEG','소방청장이 정하여 고시한다','14891');">소방청장이 정하여 고시한다</a>. </p> 
+       <p class="pty1_de2_1">⑥ 누구든지 다음 각 호의 어느 하나에 해당하는 소방용품을 판매하거나 판매 목적으로 진열하거나 소방시설공사에 사용할 수 없다. </p> 
+       <p class="pty1_de2h">1. 형식승인을 받지 아니한 것 </p> 
+       <p class="pty1_de2h">2. 형상등을 임의로 변경한 것 </p> 
+       <p class="pty1_de2h">3. 제품검사를 받지 아니하거나 합격표시를 하지 아니한 것 </p> 
+       <p class="pty1_de2_1">⑦ 소방청장, 소방본부장 또는 소방서장은 제6항을 위반한 소방용품에 대하여는 그 제조자ㆍ수입자ㆍ판매자 또는 시공자에게 수거ㆍ폐기 또는 교체 등 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178119');" href="javascript:;">행정안전부령</a>으로 정하는 필요한 조치를 명할 수 있다. </p> 
+       <p class="pty1_de2_1">⑧ 소방청장은 소방용품의 작동기능, 제조방법, 부품 등이 제5항에 따라 <a href="#AJAX" title="팝업으로 이동" class="delegatedAdmRul_link" onclick="javascript:joDelegatePop('236977','0037','00','010102','DEG','소방청장이 고시하는','28189');">소방청장이 고시하는</a> 형식승인 및 제품검사의 기술기준에서 정하고 있는 방법이 아닌 새로운 기술이 적용된 제품의 경우에는 관련 전문가의 평가를 거쳐 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178117');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 제4항에 따른 방법 및 절차와 다른 방법 및 절차로 형식승인을 할 수 있으며, 외국의 공인기관으로부터 인정받은 신기술 제품은 형식승인을 위한 시험 중 일부를 생략하여 형식승인을 할 수 있다. </p> 
+       <p class="pty1_de2_1">⑨ 다음 각 호의 어느 하나에 해당하는 소방용품의 형식승인 내용에 대하여 공인기관의 평가 결과가 있는 경우 형식승인 및 제품검사 시험 중 일부만을 적용하여 형식승인 및 제품검사를 할 수 있다. </p> 
+       <p class="pty1_de2h">1. <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019321','ALLJO','');" href="javascript:;">「군수품관리법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019323','JO','');" href="javascript:;">제2조</a>에 따른 군수품 </p> 
+       <p class="pty1_de2h">2. 주한외국공관 또는 주한외국군 부대에서 사용되는 소방용품 </p> 
+       <p class="pty1_de2h">3. 외국의 차관이나 국가 간의 협약 등에 따라 건설되는 공사에 사용되는 소방용품으로서 사전에 합의된 것 </p> 
+       <p class="pty1_de2h">4. 그 밖에 특수한 목적으로 사용되는 소방용품으로서 소방청장이 인정하는 것 </p> 
+       <p class="pty1_de2_1">⑩ 하나의 소방용품에 두 가지 이상의 형식승인 사항 또는 형식승인과 성능인증 사항이 결합된 경우에는 두 가지 이상의 형식승인 또는 형식승인과 성능인증 시험을 함께 실시하고 하나의 형식승인을 할 수 있다. </p> 
+       <p class="pty1_de2_1">⑪ 제9항 및 제10항에 따른 형식승인의 방법 및 절차 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178113');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <div class="rule_area"> 
+        <div class="btn_rule"> 
+         <a href="javascript:viewDelegatedAdmRul('003700', '236977', '0037', '00', '010102')"><img id="delegatedAdmRul_img_003700" src="images/common/btn_rule_view.gif" title="위임행정규칙" alt="위임행정규칙" /></a> 
+        </div> 
+        <div id="delegated_003700" class="rule_box" style="display: none;"></div> 
+       </div> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J38:0" id="J38:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0038', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0038', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003800" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="38:0:003800:80964187" /> <span class="bl"><label for="Y003800"> 제38조(형식승인의 변경) </label> </span> ① <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019325','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019327','JO','');" href="javascript:;">제1항</a> 및 <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019329','JO','');" href="javascript:;">제10항</a>에 따른 형식승인을 받은 자가 해당 소방용품에 대하여 형상등의 일부를 변경하려면 소방청장의 변경승인을 받아야 한다. </p>
+       <p class="pty1_de2_1">② 제1항에 따른 변경승인의 대상ㆍ구분ㆍ방법 및 절차 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178121');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J39:0" id="J39:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0039', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003900" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="39:0:003900:80964189" /> <span class="bl"><label for="Y003900"> 제39조(형식승인의 취소 등) </label> </span> ① 소방청장은 소방용품의 형식승인을 받았거나 제품검사를 받은 자가 다음 각 호의 어느 하나에 해당할 때에는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178123');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 그 형식승인을 취소하거나 6개월 이내의 기간을 정하여 제품검사의 중지를 명할 수 있다. 다만, 제1호ㆍ제3호 또는 제5호의 경우에는 해당 소방용품의 형식승인을 취소하여야 한다. </p>
+       <p class="pty1_de2h">1. 거짓이나 그 밖의 부정한 방법으로 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019335','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019337','JO','');" href="javascript:;">제1항</a> 및 <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019339','JO','');" href="javascript:;">제10항</a>에 따른 형식승인을 받은 경우 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019331','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019333','JO','');" href="javascript:;">제2항</a>에 따른 시험시설의 시설기준에 미달되는 경우 </p> 
+       <p class="pty1_de2h">3. 거짓이나 그 밖의 부정한 방법으로 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019345','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019347','JO','');" href="javascript:;">제3항</a>에 따른 제품검사를 받은 경우 </p> 
+       <p class="pty1_de2h">4. 제품검사 시 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019341','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019343','JO','');" href="javascript:;">제5항</a>에 따른 기술기준에 미달되는 경우 </p> 
+       <p class="pty1_de2h">5. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019349','JO','');" href="javascript:;">제38조</a>에 따른 변경승인을 받지 아니하거나 거짓이나 그 밖의 부정한 방법으로 변경승인을 받은 경우 </p> 
+       <p class="pty1_de2_1">② 제1항에 따라 소방용품의 형식승인이 취소된 자는 그 취소된 날부터 2년 이내에는 형식승인이 취소된 소방용품과 동일한 품목에 대하여 형식승인을 받을 수 없다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J40:0" id="J40:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0040', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:joDelegatePop('236977', '0040', '00', '010102');return false; " style="text-decoration: none;" title="위임행정규칙 팝업으로 이동"> <img src="images/button/btn_entrust3_2.gif" alt="위임행정규칙버튼" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0040', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004000" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="40:0:004000:80964191" /> <span class="bl"><label for="Y004000"> 제40조(소방용품의 성능인증 등) </label> </span> ① 소방청장은 제조자 또는 수입자 등의 요청이 있는 경우 소방용품에 대하여 성능인증을 할 수 있다. </p>
+       <p class="pty1_de2_1">② 제1항에 따라 성능인증을 받은 자는 그 소방용품에 대하여 소방청장의 제품검사를 받아야 한다. </p> 
+       <p class="pty1_de2_1">③ 제1항에 따른 성능인증의 대상ㆍ신청ㆍ방법 및 성능인증서 발급에 관한 사항과 제2항에 따른 제품검사의 구분ㆍ대상ㆍ절차ㆍ방법ㆍ합격표시 및 수수료 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178125');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p class="pty1_de2_1">④ 제1항에 따른 성능인증 및 제2항에 따른 제품검사의 기술기준 등에 필요한 사항은 <a href="#AJAX" title="팝업으로 이동" class="delegatedAdmRul_link" onclick="javascript:joDelegatePop('236977','0040','00','010102','DEG','소방청장이 정하여 고시한다','48369');">소방청장이 정하여 고시한다</a>. </p> 
+       <p class="pty1_de2_1">⑤ 제2항에 따른 제품검사에 합격하지 아니한 소방용품에는 성능인증을 받았다는 표시를 하거나 제품검사에 합격하였다는 표시를 하여서는 아니 되며, 제품검사를 받지 아니하거나 합격표시를 하지 아니한 소방용품을 판매 또는 판매 목적으로 진열하거나 소방시설공사에 사용하여서는 아니 된다. </p> 
+       <p class="pty1_de2_1">⑥ 하나의 소방용품에 성능인증 사항이 두 가지 이상 결합된 경우에는 해당 성능인증 시험을 모두 실시하고 하나의 성능인증을 할 수 있다. </p> 
+       <p class="pty1_de2_1">⑦ 제6항에 따른 성능인증의 방법 및 절차 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123074');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <div class="rule_area"> 
+        <div class="btn_rule"> 
+         <a href="javascript:viewDelegatedAdmRul('004000', '236977', '0040', '00', '010102')"><img id="delegatedAdmRul_img_004000" src="images/common/btn_rule_view.gif" title="위임행정규칙" alt="위임행정규칙" /></a> 
+        </div> 
+        <div id="delegated_004000" class="rule_box" style="display: none;"></div> 
+       </div> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J41:0" id="J41:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0041', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0041', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004100" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="41:0:004100:80964193" /> <span class="bl"><label for="Y004100"> 제41조(성능인증의 변경) </label> </span> ① <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019351','JO','');" href="javascript:;">제40조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019353','JO','');" href="javascript:;">제1항</a> 및 <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019355','JO','');" href="javascript:;">제6항</a>에 따른 성능인증을 받은 자가 해당 소방용품에 대하여 형상등의 일부를 변경하려면 소방청장의 변경인증을 받아야 한다. </p>
+       <p class="pty1_de2_1">② 제1항에 따른 변경인증의 대상ㆍ구분ㆍ방법 및 절차 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123082');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J42:0" id="J42:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0042', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004200" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="42:0:004200:80964195" /> <span class="bl"><label for="Y004200"> 제42조(성능인증의 취소 등) </label> </span> ① 소방청장은 소방용품의 성능인증을 받았거나 제품검사를 받은 자가 다음 각 호의 어느 하나에 해당하는 때에는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123083');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 해당 소방용품의 성능인증을 취소하거나 6개월 이내의 기간을 정하여 해당 소방용품의 제품검사 중지를 명할 수 있다. 다만, 제1호ㆍ제2호 또는 제5호에 해당하는 경우에는 해당 소방용품의 성능인증을 취소하여야 한다. </p>
+       <p class="pty1_de2h">1. 거짓이나 그 밖의 부정한 방법으로 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019361','JO','');" href="javascript:;">제40조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019363','JO','');" href="javascript:;">제1항</a> 및 <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019365','JO','');" href="javascript:;">제6항</a>에 따른 성능인증을 받은 경우 </p> 
+       <p class="pty1_de2h">2. 거짓이나 그 밖의 부정한 방법으로 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019357','JO','');" href="javascript:;">제40조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019359','JO','');" href="javascript:;">제2항</a>에 따른 제품검사를 받은 경우 </p> 
+       <p class="pty1_de2h">3. 제품검사 시 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019367','JO','');" href="javascript:;">제40조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019369','JO','');" href="javascript:;">제4항</a>에 따른 기술기준에 미달되는 경우 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019371','JO','');" href="javascript:;">제40조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019373','JO','');" href="javascript:;">제5항</a>을 위반한 경우 </p> 
+       <p class="pty1_de2h">5. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019375','JO','');" href="javascript:;">제41조</a>에 따라 변경인증을 받지 아니하고 해당 소방용품에 대하여 형상등의 일부를 변경하거나 거짓이나 그 밖의 부정한 방법으로 변경인증을 받은 경우 </p> 
+       <p class="pty1_de2_1">② 제1항에 따라 소방용품의 성능인증이 취소된 자는 그 취소된 날부터 2년 이내에는 성능인증이 취소된 소방용품과 동일한 품목에 대하여는 성능인증을 받을 수 없다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J43:0" id="J43:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0043', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:openCtlInfoList('236977', '009503', '0043', '00');return false;" style="text-decoration: none;" title="관련규정 팝업으로 이동"> <img src="images/button/btn_entrust4_2.gif" alt="관련규제버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004300" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="43:0:004300:80964197" /> <span class="bl"><label for="Y004300"> 제43조(우수품질 제품에 대한 인증) </label> </span> ① 소방청장은 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019383','JO','');" href="javascript:;">제37조</a>에 따른 형식승인의 대상이 되는 소방용품 중 품질이 우수하다고 인정하는 소방용품에 대하여 인증(이하 “우수품질인증”이라 한다)을 할 수 있다. </p>
+       <p class="pty1_de2_1">② 우수품질인증을 받으려는 자는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178127');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 소방청장에게 신청하여야 한다. </p> 
+       <p class="pty1_de2_1">③ 우수품질인증을 받은 소방용품에는 우수품질인증 표시를 할 수 있다. </p> 
+       <p class="pty1_de2_1">④ 우수품질인증의 유효기간은 5년의 범위에서 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178129');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p class="pty1_de2_1">⑤ 소방청장은 다음 각 호의 어느 하나에 해당하는 경우에는 우수품질인증을 취소할 수 있다. 다만, 제1호에 해당하는 경우에는 우수품질인증을 취소하여야 한다. </p> 
+       <p class="pty1_de2h">1. 거짓이나 그 밖의 부정한 방법으로 우수품질인증을 받은 경우 </p> 
+       <p class="pty1_de2h">2. 우수품질인증을 받은 제품이 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019377','ALLJO','');" href="javascript:;">「발명진흥법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019379','JO','');" href="javascript:;">제2조</a><a title="팝업으로 이동" class="link sfon4" onclick="javascript:fncLsLawPop('1026019381','JO','');" href="javascript:;">제4호</a>에 따른 산업재산권 등 타인의 권리를 침해하였다고 판단되는 경우 </p> 
+       <p class="pty1_de2_1">⑥ 제1항부터 제5항까지에서 규정한 사항 외에 우수품질인증을 위한 기술기준, 제품의 품질관리 평가, 우수품질인증의 갱신, 수수료, 인증표시 등 우수품질인증에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178131');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J44:0" id="J44:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0044', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004400" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="44:0:004400:80964199" /> <span class="bl"><label for="Y004400"> 제44조(우수품질인증 소방용품에 대한 지원 등) </label> </span> 다음 각 호의 어느 하나에 해당하는 기관 및 단체는 건축물의 신축ㆍ증축 및 개축 등으로 소방용품을 변경 또는 신규 비치하여야 하는 경우 우수품질인증 소방용품을 우선 구매ㆍ사용하도록 노력하여야 한다. </p>
+       <p class="pty1_de2_1"> </p> 
+       <p class="pty1_de2h">1. 중앙행정기관 </p> 
+       <p class="pty1_de2h">2. 지방자치단체 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019385','ALLJO','');" href="javascript:;">「공공기관의 운영에 관한 법률」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019387','JO','');" href="javascript:;">제4조</a>에 따른 공공기관(이하 “공공기관”이라 한다) </p> 
+       <p class="pty1_de2h">4. 그 밖에 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178109');" href="javascript:;">대통령령</a>으로 정하는 기관 </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J45:0" id="J45:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0045', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004500" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="45:0:004500:80964201" /> <span class="bl"><label for="Y004500"> 제45조(소방용품의 제품검사 후 수집검사 등) </label> </span> ① 소방청장은 소방용품의 품질관리를 위하여 필요하다고 인정할 때에는 유통 중인 소방용품을 수집하여 검사할 수 있다. </p>
+       <p class="pty1_de2_1">② 소방청장은 제1항에 따른 수집검사 결과 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178133');" href="javascript:;">행정안전부령</a>으로 정하는 중대한 결함이 있다고 인정되는 소방용품에 대하여는 그 제조자 및 수입자에게 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178139');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 회수ㆍ교환ㆍ폐기 또는 판매중지를 명하고, 형식승인 또는 성능인증을 취소할 수 있다. </p> 
+       <p class="pty1_de2_1">③ 제2항에 따라 소방용품의 회수ㆍ교환ㆍ폐기 또는 판매중지 명령을 받은 제조자 및 수입자는 해당 소방용품이 이미 판매되어 사용 중인 경우 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178135');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 구매자에게 그 사실을 알리고 회수 또는 교환 등 필요한 조치를 하여야 한다. </p> 
+       <p class="pty1_de2_1">④ 소방청장은 제2항에 따라 회수ㆍ교환ㆍ폐기 또는 판매중지를 명하거나 형식승인 또는 성능인증을 취소한 때에는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178137');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 그 사실을 소방청 홈페이지 등에 공표하여야 한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:80964203" id="pjuk:80964203"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="004600" data-joseq="80964203">         제6장 보칙 </p> 
+     </div> 
+     <a name="J46:0" id="J46:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0046', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004600" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="46:0:004600:80964205" /> <span class="bl"><label for="Y004600"> 제46조(제품검사 전문기관의 지정 등) </label> </span> ① 소방청장은 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019395','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019397','JO','');" href="javascript:;">제3항</a> 및 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019399','JO','');" href="javascript:;">제40조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019401','JO','');" href="javascript:;">제2항</a>에 따른 제품검사를 전문적ㆍ효율적으로 실시하기 위하여 다음 각 호의 요건을 모두 갖춘 기관을 제품검사 전문기관(이하 “전문기관”이라 한다)으로 지정할 수 있다. </p>
+       <p class="pty1_de2h">1. 다음 각 목의 어느 하나에 해당하는 기관일 것 </p> 
+       <p class="pty1_de3">가. <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019407','ALLJO','');" href="javascript:;">「과학기술분야 정부출연연구기관 등의 설립ㆍ운영 및 육성에 관한 법률」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019409','JO','');" href="javascript:;">제8조</a>에 따라 설립된 연구기관 <span class="sfon"></span></p> 
+       <p class="pty1_de3">나. 공공기관 <span class="sfon"></span></p> 
+       <p class="pty1_de3">다. 소방용품의 시험ㆍ검사 및 연구를 주된 업무로 하는 비영리 법인 <span class="sfon"></span></p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019391','ALLJO','');" href="javascript:;">「국가표준기본법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019393','JO','');" href="javascript:;">제23조</a>에 따라 인정을 받은 시험ㆍ검사기관일 것 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178141');" href="javascript:;">행정안전부령</a>으로 정하는 검사인력 및 검사설비를 갖추고 있을 것 </p> 
+       <p class="pty1_de2h">4. 기관의 대표자가 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019403','JO','');" href="javascript:;">제27조</a><a title="팝업으로 이동" class="link sfon4" onclick="javascript:fncLsLawPop('1026019405','JO','');" href="javascript:;">제1호부터 제3호</a>까지의 어느 하나에 해당하지 아니할 것 </p> 
+       <p class="pty1_de2h">5. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019389','JO','');" href="javascript:;">제47조</a>에 따라 전문기관의 지정이 취소된 경우 그 지정이 취소된 날부터 2년이 경과하였을 것 </p> 
+       <p class="pty1_de2_1">② 전문기관 지정의 방법 및 절차 등에 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178143');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p class="pty1_de2_1">③ 소방청장은 제1항에 따라 전문기관을 지정하는 경우에는 소방용품의 품질 향상, 제품검사의 기술개발 등에 드는 비용을 부담하게 하는 등 필요한 조건을 붙일 수 있다. 이 경우 그 조건은 공공의 이익을 증진하기 위하여 필요한 최소한도에 그쳐야 하며, 부당한 의무를 부과하여서는 아니 된다. </p> 
+       <p class="pty1_de2_1">④ 전문기관은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178145');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 제품검사 실시 현황을 소방청장에게 보고하여야 한다. </p> 
+       <p class="pty1_de2_1">⑤ 소방청장은 전문기관을 지정한 경우에는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178147');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 전문기관의 제품검사 업무에 대한 평가를 실시할 수 있으며, 제품검사를 받은 소방용품에 대하여 확인검사를 할 수 있다. </p> 
+       <p class="pty1_de2_1">⑥ 소방청장은 제5항에 따라 전문기관에 대한 평가를 실시하거나 확인검사를 실시한 때에는 그 평가 결과 또는 확인검사 결과를 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178149');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 공표할 수 있다. </p> 
+       <p class="pty1_de2_1">⑦ 소방청장은 제5항에 따른 확인검사를 실시하는 때에는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178151');" href="javascript:;">행정안전부령</a>으로 정하는 바에 따라 전문기관에 대하여 확인검사에 드는 비용을 부담하게 할 수 있다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J47:0" id="J47:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0047', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004700" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="47:0:004700:80964207" /> <span class="bl"><label for="Y004700"> 제47조(전문기관의 지정취소 등) </label> </span> 소방청장은 전문기관이 다음 각 호의 어느 하나에 해당할 때에는 그 지정을 취소하거나 6개월 이내의 기간을 정하여 그 업무의 정지를 명할 수 있다. 다만, 제1호에 해당할 때에는 그 지정을 취소하여야 한다. </p>
+       <p class="pty1_de2_1"> </p> 
+       <p class="pty1_de2h">1. 거짓이나 그 밖의 부정한 방법으로 지정을 받은 경우 </p> 
+       <p class="pty1_de2h">2. 정당한 사유 없이 1년 이상 계속하여 제품검사 또는 실무교육 등 지정받은 업무를 수행하지 아니한 경우 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019417','JO','');" href="javascript:;">제46조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019419','JO','');" href="javascript:;">제1항</a> 각 호의 요건을 갖추지 못하거나 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019421','JO','');" href="javascript:;">제46조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019423','JO','');" href="javascript:;">제3항</a>에 따른 조건을 위반한 경우 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019411','JO','');" href="javascript:;">제52조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019413','JO','');" href="javascript:;">제1항</a><a title="팝업으로 이동" class="link sfon4" onclick="javascript:fncLsLawPop('1026019415','JO','');" href="javascript:;">제7호</a>에 따른 감독 결과 이 법이나 다른 법령을 위반하여 전문기관으로서의 업무를 수행하는 것이 부적당하다고 인정되는 경우 </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J48:0" id="J48:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0048', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004800" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="48:0:004800:80964209" /> <span class="bl"><label for="Y004800"> 제48조(전산시스템 구축 및 운영) </label> </span> ① 소방청장, 소방본부장 또는 소방서장은 특정소방대상물의 체계적인 안전관리를 위하여 다음 각 호의 정보가 포함된 전산시스템을 구축ㆍ운영하여야 한다. </p>
+       <p class="pty1_de2h">1. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019429','JO','');" href="javascript:;">제6조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019431','JO','');" href="javascript:;">제3항</a>에 따라 제출받은 설계도면의 관리 및 활용 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019425','JO','');" href="javascript:;">제23조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019427','JO','');" href="javascript:;">제3항</a>에 따라 보고받은 자체점검 결과의 관리 및 활용 </p> 
+       <p class="pty1_de2h">3. 그 밖에 소방청장, 소방본부장 또는 소방서장이 필요하다고 인정하는 자료의 관리 및 활용 </p> 
+       <p class="pty1_de2_1">② 소방청장, 소방본부장 또는 소방서장은 제1항에 따른 전산시스템의 구축ㆍ운영에 필요한 자료의 제출 또는 정보의 제공을 관계 행정기관의 장에게 요청할 수 있다. 이 경우 자료의 제출이나 정보의 제공을 요청받은 관계 행정기관의 장은 정당한 사유가 없으면 이에 따라야 한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J49:0" id="J49:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0049', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004900" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="49:0:004900:80964211" /> <span class="bl"><label for="Y004900"> 제49조(청문) </label> </span> 소방청장 또는 시ㆍ도지사는 다음 각 호의 어느 하나에 해당하는 처분을 하려면 청문을 하여야 한다. </p>
+       <p class="pty1_de2_1"> </p> 
+       <p class="pty1_de2h">1. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019445','JO','');" href="javascript:;">제28조</a>에 따른 관리사 자격의 취소 및 정지 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019435','JO','');" href="javascript:;">제35조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019437','JO','');" href="javascript:;">제1항</a>에 따른 관리업의 등록취소 및 영업정지 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019447','JO','');" href="javascript:;">제39조</a>에 따른 소방용품의 형식승인 취소 및 제품검사 중지 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019443','JO','');" href="javascript:;">제42조</a>에 따른 성능인증의 취소 </p> 
+       <p class="pty1_de2h">5. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019439','JO','');" href="javascript:;">제43조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019441','JO','');" href="javascript:;">제5항</a>에 따른 우수품질인증의 취소 </p> 
+       <p class="pty1_de2h">6. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019433','JO','');" href="javascript:;">제47조</a>에 따른 전문기관의 지정취소 및 업무정지 </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J50:0" id="J50:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0050', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y005000" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="50:0:005000:80964213" /> <span class="bl"><label for="Y005000"> 제50조(권한 또는 업무의 위임ㆍ위탁 등) </label> </span> ① 이 법에 따른 소방청장 또는 시ㆍ도지사의 권한은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178153');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 그 일부를 소속 기관의 장, 시ㆍ도지사, 소방본부장 또는 소방서장에게 위임할 수 있다. </p>
+       <p class="pty1_de2_1">② 소방청장은 다음 각 호의 업무를 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019449','ALLJO','');" href="javascript:;">「소방산업의 진흥에 관한 법률」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019451','JO','');" href="javascript:;">제14조</a>에 따른 한국소방산업기술원(이하 “기술원”이라 한다)에 위탁할 수 있다. 이 경우 소방청장은 기술원에 소방시설 및 소방용품에 관한 기술개발ㆍ연구 등에 필요한 경비의 일부를 보조할 수 있다. </p> 
+       <p class="pty1_de2h">1. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019459','JO','');" href="javascript:;">제21조</a>에 따른 방염성능검사 중 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178155');" href="javascript:;">대통령령</a>으로 정하는 검사 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019471','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019473','JO','');" href="javascript:;">제1항</a>ㆍ제2항 및 제8항부터 제10항까지의 규정에 따른 소방용품의 형식승인 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019469','JO','');" href="javascript:;">제38조</a>에 따른 형식승인의 변경승인 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019453','JO','');" href="javascript:;">제39조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019455','JO','');" href="javascript:;">제1항</a>에 따른 형식승인의 취소 </p> 
+       <p class="pty1_de2h">5. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019495','JO','');" href="javascript:;">제40조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019497','JO','');" href="javascript:;">제1항</a>ㆍ제6항에 따른 성능인증 및 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019467','JO','');" href="javascript:;">제42조</a>에 따른 성능인증의 취소 </p> 
+       <p class="pty1_de2h">6. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019499','JO','');" href="javascript:;">제41조</a>에 따른 성능인증의 변경인증 </p> 
+       <p class="pty1_de2h">7. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019457','JO','');" href="javascript:;">제43조</a>에 따른 우수품질인증 및 그 취소 </p> 
+       <p class="pty1_de2_1">③ 소방청장은 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019475','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019477','JO','');" href="javascript:;">제3항</a> 및 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019479','JO','');" href="javascript:;">제40조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019481','JO','');" href="javascript:;">제2항</a>에 따른 제품검사 업무를 기술원 또는 전문기관에 위탁할 수 있다. </p> 
+       <p class="pty1_de2_1">④ 제2항 및 제3항에 따라 위탁받은 업무를 수행하는 기술원 및 전문기관이 갖추어야 하는 시설기준 등에 관하여 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178161');" href="javascript:;">행정안전부령</a>으로 정한다. </p> 
+       <p class="pty1_de2_1">⑤ 소방청장은 다음 각 호의 업무를 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178157');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 소방기술과 관련된 법인 또는 단체에 위탁할 수 있다. </p> 
+       <p class="pty1_de2h">1. 표준자체점검비의 산정 및 공표 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019461','JO','');" href="javascript:;">제25조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019463','JO','');" href="javascript:;">제5항</a> 및 <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019465','JO','');" href="javascript:;">제6항</a>에 따른 소방시설관리사증의 발급ㆍ재발급 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019487','JO','');" href="javascript:;">제34조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019489','JO','');" href="javascript:;">제1항</a>에 따른 점검능력 평가 및 공시 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019491','JO','');" href="javascript:;">제34조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019493','JO','');" href="javascript:;">제4항</a>에 따른 데이터베이스 구축ㆍ운영 </p> 
+       <p class="pty1_de2_1">⑥ 소방청장은 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019483','JO','');" href="javascript:;">제14조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019485','JO','');" href="javascript:;">제3항</a>에 따른 건축 환경 및 화재위험특성 변화 추세 연구에 관한 업무를 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178159');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 화재안전 관련 전문연구기관에 위탁할 수 있다. 이 경우 소방청장은 연구에 필요한 경비를 지원할 수 있다. </p> 
+       <p class="pty1_de2_1">⑦ 제2항부터 제6항까지의 규정에 따라 위탁받은 업무에 종사하고 있거나 종사하였던 사람은 업무를 수행하면서 알게 된 비밀을 이 법에서 정한 목적 외의 용도로 사용하거나 다른 사람 또는 기관에 제공하거나 누설하여서는 아니 된다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J51:0" id="J51:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0051', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y005100" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="51:0:005100:80964215" /> <span class="bl"><label for="Y005100"> 제51조(벌칙 적용에서 공무원 의제) </label> </span> 다음 각 호의 어느 하나에 해당하는 자는 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1026019501','ALLJO','');" href="javascript:;">「형법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019503','JO','');" href="javascript:;">제129조부터 제132조</a>까지의 규정을 적용할 때에는 공무원으로 본다. </p>
+       <p class="pty1_de2_1"> </p> 
+       <p class="pty1_de2h">1. 평가단의 구성원 중 공무원이 아닌 사람 </p> 
+       <p class="pty1_de2h">2. 중앙위원회 및 지방위원회의 위원 중 공무원이 아닌 사람 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019505','JO','');" href="javascript:;">제50조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019507','JO','');" href="javascript:;">제2항부터 제6항</a>까지의 규정에 따라 위탁받은 업무를 수행하는 기술원, 전문기관, 법인 또는 단체, 화재안전 관련 전문연구기관의 담당 임직원 </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J52:0" id="J52:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0052', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y005200" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="52:0:005200:80964217" /> <span class="bl"><label for="Y005200"> 제52조(감독) </label> </span> ① 소방청장, 시ㆍ도지사, 소방본부장 또는 소방서장은 다음 각 호의 어느 하나에 해당하는 자, 사업체 또는 소방대상물 등의 감독을 위하여 필요하면 관계인에게 필요한 보고 또는 자료제출을 명할 수 있으며, 관계 공무원으로 하여금 소방대상물ㆍ사업소ㆍ사무소 또는 사업장에 출입하여 관계 서류ㆍ시설 및 제품 등을 검사하게 하거나 관계인에게 질문하게 할 수 있다. </p>
+       <p class="pty1_de2h">1. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019533','JO','');" href="javascript:;">제22조</a>에 따라 관리업자등이 점검한 특정소방대상물 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019527','JO','');" href="javascript:;">제25조</a>에 따른 관리사 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019513','JO','');" href="javascript:;">제29조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019515','JO','');" href="javascript:;">제1항</a>에 따른 등록한 관리업자 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019523','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019525','JO','');" href="javascript:;">제1항부터 제3항</a>까지 및 제10항에 따른 소방용품의 형식승인, 제품검사 또는 시험시설의 심사를 받은 자 </p> 
+       <p class="pty1_de2h">5. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019509','JO','');" href="javascript:;">제38조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019511','JO','');" href="javascript:;">제1항</a>에 따라 변경승인을 받은 자 </p> 
+       <p class="pty1_de2h">6. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019517','JO','');" href="javascript:;">제40조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019519','JO','');" href="javascript:;">제1항</a>, <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019521','JO','');" href="javascript:;">제2항</a> 및 제6항에 따라 성능인증 및 제품검사를 받은 자 </p> 
+       <p class="pty1_de2h">7. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019529','JO','');" href="javascript:;">제46조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019531','JO','');" href="javascript:;">제1항</a>에 따라 지정을 받은 전문기관 </p> 
+       <p class="pty1_de2h">8. 소방용품을 판매하는 자 </p> 
+       <p class="pty1_de2_1">② 제1항에 따라 출입ㆍ검사 업무를 수행하는 관계 공무원은 그 권한을 표시하는 증표를 지니고 이를 관계인에게 내보여야 한다. </p> 
+       <p class="pty1_de2_1">③ 제1항에 따라 출입ㆍ검사 업무를 수행하는 관계 공무원은 관계인의 정당한 업무를 방해하거나 출입ㆍ검사 업무를 수행하면서 알게 된 비밀을 다른 사람에게 누설하여서는 아니 된다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J53:0" id="J53:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0053', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y005300" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="53:0:005300:80964219" /> <span class="bl"><label for="Y005300"> 제53조(수수료 등) </label> </span> 다음 각 호의 어느 하나에 해당하는 자는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('123110');" href="javascript:;">행정안전부령</a>으로 정하는 수수료를 내야 한다. </p>
+       <p class="pty1_de2_1"> </p> 
+       <p class="pty1_de2h">1. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019561','JO','');" href="javascript:;">제21조</a>에 따른 방염성능검사를 받으려는 자 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019551','JO','');" href="javascript:;">제25조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019553','JO','');" href="javascript:;">제1항</a>에 따른 관리사시험에 응시하려는 사람 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019535','JO','');" href="javascript:;">제25조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019537','JO','');" href="javascript:;">제5항</a> 및 <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019539','JO','');" href="javascript:;">제6항</a>에 따라 소방시설관리사증을 발급받거나 재발급받으려는 자 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019569','JO','');" href="javascript:;">제29조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019571','JO','');" href="javascript:;">제1항</a>에 따른 관리업의 등록을 하려는 자 </p> 
+       <p class="pty1_de2h">5. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019577','JO','');" href="javascript:;">제29조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019579','JO','');" href="javascript:;">제3항</a>에 따라 관리업의 등록증이나 등록수첩을 재발급 받으려는 자 </p> 
+       <p class="pty1_de2h">6. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019593','JO','');" href="javascript:;">제32조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019595','JO','');" href="javascript:;">제3항</a>에 따라 관리업자의 지위승계를 신고하려는 자 </p> 
+       <p class="pty1_de2h">7. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019573','JO','');" href="javascript:;">제34조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019575','JO','');" href="javascript:;">제1항</a>에 따라 점검능력 평가를 받으려는 자 </p> 
+       <p class="pty1_de2h">8. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019555','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019557','JO','');" href="javascript:;">제1항</a> 및 <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019559','JO','');" href="javascript:;">제10항</a>에 따라 소방용품의 형식승인을 받으려는 자 </p> 
+       <p class="pty1_de2h">9. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019597','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019599','JO','');" href="javascript:;">제2항</a>에 따라 시험시설의 심사를 받으려는 자 </p> 
+       <p class="pty1_de2h">10. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019581','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019583','JO','');" href="javascript:;">제3항</a>에 따라 형식승인을 받은 소방용품의 제품검사를 받으려는 자 </p> 
+       <p class="pty1_de2h">11. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019565','JO','');" href="javascript:;">제38조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019567','JO','');" href="javascript:;">제1항</a>에 따라 형식승인의 변경승인을 받으려는 자 </p> 
+       <p class="pty1_de2h">12. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019541','JO','');" href="javascript:;">제40조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019543','JO','');" href="javascript:;">제1항</a> 및 <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019545','JO','');" href="javascript:;">제6항</a>에 따라 소방용품의 성능인증을 받으려는 자 </p> 
+       <p class="pty1_de2h">13. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019547','JO','');" href="javascript:;">제40조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019549','JO','');" href="javascript:;">제2항</a>에 따라 성능인증을 받은 소방용품의 제품검사를 받으려는 자 </p> 
+       <p class="pty1_de2h">14. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019589','JO','');" href="javascript:;">제41조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019591','JO','');" href="javascript:;">제1항</a>에 따른 성능인증의 변경인증을 받으려는 자 </p> 
+       <p class="pty1_de2h">15. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019585','JO','');" href="javascript:;">제43조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019587','JO','');" href="javascript:;">제1항</a>에 따른 우수품질인증을 받으려는 자 </p> 
+       <p class="pty1_de2h">16. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019563','JO','');" href="javascript:;">제46조</a>에 따라 전문기관으로 지정을 받으려는 자 </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J54:0" id="J54:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0054', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y005400" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="54:0:005400:80964221" /> <span class="bl"><label for="Y005400"> 제54조(조치명령등의 기간연장) </label> </span> ① 다음 각 호에 따른 조치명령 또는 이행명령(이하 “조치명령등”이라 한다)을 받은 관계인 등은 천재지변이나 그 밖에 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178163');" href="javascript:;">대통령령</a>으로 정하는 사유로 조치명령등을 그 기간 내에 이행할 수 없는 경우에는 조치명령등을 명령한 소방청장, 소방본부장 또는 소방서장에게 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178165');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 조치명령등을 연기하여 줄 것을 신청할 수 있다. </p>
+       <p class="pty1_de2h">1. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019601','JO','');" href="javascript:;">제12조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019603','JO','');" href="javascript:;">제2항</a>에 따른 소방시설에 대한 조치명령 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019609','JO','');" href="javascript:;">제16조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019611','JO','');" href="javascript:;">제2항</a>에 따른 피난시설, 방화구획 또는 방화시설에 대한 조치명령 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019621','JO','');" href="javascript:;">제20조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019623','JO','');" href="javascript:;">제2항</a>에 따른 방염대상물품의 제거 또는 방염성능검사 조치명령 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019605','JO','');" href="javascript:;">제23조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019607','JO','');" href="javascript:;">제6항</a>에 따른 소방시설에 대한 이행계획 조치명령 </p> 
+       <p class="pty1_de2h">5. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019617','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019619','JO','');" href="javascript:;">제7항</a>에 따른 형식승인을 받지 아니한 소방용품의 수거ㆍ폐기 또는 교체 등의 조치명령 </p> 
+       <p class="pty1_de2h">6. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019613','JO','');" href="javascript:;">제45조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019615','JO','');" href="javascript:;">제2항</a>에 따른 중대한 결함이 있는 소방용품의 회수ㆍ교환ㆍ폐기 조치명령 </p> 
+       <p class="pty1_de2_1">② 제1항에 따라 연기신청을 받은 소방청장, 소방본부장 또는 소방서장은 연기 신청 승인 여부를 결정하고 그 결과를 조치명령등의 이행 기간 내에 관계인 등에게 알려주어야 한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J55:0" id="J55:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0055', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y005500" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="55:0:005500:80964223" /> <span class="bl"><label for="Y005500"> 제55조(위반행위의 신고 및 신고포상금의 지급) </label> </span> ① 누구든지 소방본부장 또는 소방서장에게 다음 각 호의 어느 하나에 해당하는 행위를 한 자를 신고할 수 있다. </p>
+       <p class="pty1_de2h">1. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019629','JO','');" href="javascript:;">제12조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019631','JO','');" href="javascript:;">제1항</a>을 위반하여 소방시설을 설치 또는 관리한 자 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019625','JO','');" href="javascript:;">제12조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019627','JO','');" href="javascript:;">제3항</a>을 위반하여 폐쇄ㆍ차단 등의 행위를 한 자 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019633','JO','');" href="javascript:;">제16조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019635','JO','');" href="javascript:;">제1항</a> 각 호의 어느 하나에 해당하는 행위를 한 자 </p> 
+       <p class="pty1_de2_1">② 소방본부장 또는 소방서장은 제1항에 따른 신고를 받은 경우 신고 내용을 확인하여 이를 신속하게 처리하고, 그 처리결과를 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178167');" href="javascript:;">행정안전부령</a>으로 정하는 방법 및 절차에 따라 신고자에게 통지하여야 한다. </p> 
+       <p class="pty1_de2_1">③ 소방본부장 또는 소방서장은 제1항에 따른 신고를 한 사람에게 예산의 범위에서 포상금을 지급할 수 있다. </p> 
+       <p class="pty1_de2_1">④ 제3항에 따른 신고포상금의 지급대상, 지급기준, 지급절차 등에 필요한 사항은 시ㆍ도의 <a href="#AJAX" title="팝업으로 이동" class="delegatedOrdin_link" onclick="javascript:joDelegateOrdinPop('236977','009503','0055','00','010103','','조례로');">조례</a>로 정한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:80964225" id="pjuk:80964225"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="005600" data-joseq="80964225">         제7장 벌칙 </p> 
+     </div> 
+     <a name="J56:0" id="J56:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0056', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y005600" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="56:0:005600:80964227" /> <span class="bl"><label for="Y005600"> 제56조(벌칙) </label> </span> ① <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019637','JO','');" href="javascript:;">제12조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019639','JO','');" href="javascript:;">제3항</a> 본문을 위반하여 소방시설에 폐쇄ㆍ차단 등의 행위를 한 자는 5년 이하의 징역 또는 5천만원 이하의 벌금에 처한다. </p>
+       <p class="pty1_de2_1">② 제1항의 죄를 범하여 사람을 상해에 이르게 한 때에는 7년 이하의 징역 또는 7천만원 이하의 벌금에 처하며, 사망에 이르게 한 때에는 10년 이하의 징역 또는 1억원 이하의 벌금에 처한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J57:0" id="J57:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0057', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y005700" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="57:0:005700:80964229" /> <span class="bl"><label for="Y005700"> 제57조(벌칙) </label> </span> 다음 각 호의 어느 하나에 해당하는 자는 3년 이하의 징역 또는 3천만원 이하의 벌금에 처한다. </p>
+       <p class="pty1_de2_1"> </p> 
+       <p class="pty1_de2h">1. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019681','JO','');" href="javascript:;">제12조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019683','JO','');" href="javascript:;">제2항</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019657','JO','');" href="javascript:;">제15조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019659','JO','');" href="javascript:;">제3항</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019685','JO','');" href="javascript:;">제16조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019687','JO','');" href="javascript:;">제2항</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019647','JO','');" href="javascript:;">제20조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019649','JO','');" href="javascript:;">제2항</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019661','JO','');" href="javascript:;">제23조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019663','JO','');" href="javascript:;">제6항</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019665','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019667','JO','');" href="javascript:;">제7항</a> 또는 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019669','JO','');" href="javascript:;">제45조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019671','JO','');" href="javascript:;">제2항</a>에 따른 명령을 정당한 사유 없이 위반한 자 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019701','JO','');" href="javascript:;">제29조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019703','JO','');" href="javascript:;">제1항</a>을 위반하여 관리업의 등록을 하지 아니하고 영업을 한 자 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019641','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019643','JO','');" href="javascript:;">제1항</a>, <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019645','JO','');" href="javascript:;">제2항</a> 및 제10항을 위반하여 소방용품의 형식승인을 받지 아니하고 소방용품을 제조하거나 수입한 자 또는 거짓이나 그 밖의 부정한 방법으로 형식승인을 받은 자 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019689','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019691','JO','');" href="javascript:;">제3항</a>을 위반하여 제품검사를 받지 아니한 자 또는 거짓이나 그 밖의 부정한 방법으로 제품검사를 받은 자 </p> 
+       <p class="pty1_de2h">5. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019693','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019695','JO','');" href="javascript:;">제6항</a>을 위반하여 소방용품을 판매ㆍ진열하거나 소방시설공사에 사용한 자 </p> 
+       <p class="pty1_de2h">6. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019651','JO','');" href="javascript:;">제40조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019653','JO','');" href="javascript:;">제1항</a> 및 <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019655','JO','');" href="javascript:;">제2항</a>을 위반하여 거짓이나 그 밖의 부정한 방법으로 성능인증 또는 제품검사를 받은 자 </p> 
+       <p class="pty1_de2h">7. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019677','JO','');" href="javascript:;">제40조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019679','JO','');" href="javascript:;">제5항</a>을 위반하여 제품검사를 받지 아니하거나 합격표시를 하지 아니한 소방용품을 판매ㆍ진열하거나 소방시설공사에 사용한 자 </p> 
+       <p class="pty1_de2h">8. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019673','JO','');" href="javascript:;">제45조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019675','JO','');" href="javascript:;">제3항</a>을 위반하여 구매자에게 명령을 받은 사실을 알리지 아니하거나 필요한 조치를 하지 아니한 자 </p> 
+       <p class="pty1_de2h">9. 거짓이나 그 밖의 부정한 방법으로 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019697','JO','');" href="javascript:;">제46조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019699','JO','');" href="javascript:;">제1항</a>에 따른 전문기관으로 지정을 받은 자 </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J58:0" id="J58:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0058', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y005800" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="58:0:005800:80964231" /> <span class="bl"><label for="Y005800"> 제58조(벌칙) </label> </span> 다음 각 호의 어느 하나에 해당하는 자는 1년 이하의 징역 또는 1천만원 이하의 벌금에 처한다. </p>
+       <p class="pty1_de2_1"> </p> 
+       <p class="pty1_de2h">1. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019723','JO','');" href="javascript:;">제22조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019725','JO','');" href="javascript:;">제1항</a>을 위반하여 소방시설등에 대하여 스스로 점검을 하지 아니하거나 관리업자등으로 하여금 정기적으로 점검하게 하지 아니한 자 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019739','JO','');" href="javascript:;">제25조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019741','JO','');" href="javascript:;">제7항</a>을 위반하여 소방시설관리사증을 다른 사람에게 빌려주거나 빌리거나 이를 알선한 자 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019727','JO','');" href="javascript:;">제25조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019729','JO','');" href="javascript:;">제8항</a>을 위반하여 동시에 둘 이상의 업체에 취업한 자 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019717','JO','');" href="javascript:;">제28조</a>에 따라 자격정지처분을 받고 그 자격정지기간 중에 관리사의 업무를 한 자 </p> 
+       <p class="pty1_de2h">5. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019713','JO','');" href="javascript:;">제33조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019715','JO','');" href="javascript:;">제2항</a>을 위반하여 관리업의 등록증이나 등록수첩을 다른 자에게 빌려주거나 빌리거나 이를 알선한 자 </p> 
+       <p class="pty1_de2h">6. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019735','JO','');" href="javascript:;">제35조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019737','JO','');" href="javascript:;">제1항</a>에 따라 영업정지처분을 받고 그 영업정지기간 중에 관리업의 업무를 한 자 </p> 
+       <p class="pty1_de2h">7. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019747','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019749','JO','');" href="javascript:;">제3항</a>에 따른 제품검사에 합격하지 아니한 제품에 합격표시를 하거나 합격표시를 위조 또는 변조하여 사용한 자 </p> 
+       <p class="pty1_de2h">8. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019709','JO','');" href="javascript:;">제38조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019711','JO','');" href="javascript:;">제1항</a>을 위반하여 형식승인의 변경승인을 받지 아니한 자 </p> 
+       <p class="pty1_de2h">9. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019719','JO','');" href="javascript:;">제40조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019721','JO','');" href="javascript:;">제5항</a>을 위반하여 제품검사에 합격하지 아니한 소방용품에 성능인증을 받았다는 표시 또는 제품검사에 합격하였다는 표시를 하거나 성능인증을 받았다는 표시 또는 제품검사에 합격하였다는 표시를 위조 또는 변조하여 사용한 자 </p> 
+       <p class="pty1_de2h">10. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019731','JO','');" href="javascript:;">제41조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019733','JO','');" href="javascript:;">제1항</a>을 위반하여 성능인증의 변경인증을 받지 아니한 자 </p> 
+       <p class="pty1_de2h">11. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019743','JO','');" href="javascript:;">제43조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019745','JO','');" href="javascript:;">제1항</a>에 따른 우수품질인증을 받지 아니한 제품에 우수품질인증 표시를 하거나 우수품질인증 표시를 위조하거나 변조하여 사용한 자 </p> 
+       <p class="pty1_de2h">12. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019705','JO','');" href="javascript:;">제52조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019707','JO','');" href="javascript:;">제3항</a>을 위반하여 관계인의 정당한 업무를 방해하거나 출입ㆍ검사 업무를 수행하면서 알게 된 비밀을 다른 사람에게 누설한 자 </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J59:0" id="J59:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0059', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y005900" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="59:0:005900:80964233" /> <span class="bl"><label for="Y005900"> 제59조(벌칙) </label> </span> 다음 각 호의 어느 하나에 해당하는 자는 300만원 이하의 벌금에 처한다. </p>
+       <p class="pty1_de2_1"> </p> 
+       <p class="pty1_de2h">1. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019761','JO','');" href="javascript:;">제9조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019763','JO','');" href="javascript:;">제2항</a> 및 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019765','JO','');" href="javascript:;">제50조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019767','JO','');" href="javascript:;">제7항</a>을 위반하여 업무를 수행하면서 알게 된 비밀을 이 법에서 정한 목적 외의 용도로 사용하거나 다른 사람 또는 기관에 제공하거나 누설한 자 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019769','JO','');" href="javascript:;">제21조</a>를 위반하여 방염성능검사에 합격하지 아니한 물품에 합격표시를 하거나 합격표시를 위조하거나 변조하여 사용한 자 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019757','JO','');" href="javascript:;">제21조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019759','JO','');" href="javascript:;">제2항</a>을 위반하여 거짓 시료를 제출한 자 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019751','JO','');" href="javascript:;">제23조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019753','JO','');" href="javascript:;">제1항</a> 및 <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019755','JO','');" href="javascript:;">제2항</a>을 위반하여 필요한 조치를 하지 아니한 관계인 또는 관계인에게 중대위반사항을 알리지 아니한 관리업자등 </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J60:0" id="J60:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0060', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y006000" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="60:0:006000:80964235" /> <span class="bl"><label for="Y006000"> 제60조(양벌규정) </label> </span> 법인의 대표자나 법인 또는 개인의 대리인, 사용인, 그 밖의 종업원이 그 법인 또는 개인의 업무에 관하여 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019771','JO','');" href="javascript:;">제56조부터 제59조</a>까지의 어느 하나에 해당하는 위반행위를 하면 그 행위자를 벌하는 외에 그 법인 또는 개인에게도 해당 조문의 벌금형을 과(科)한다. 다만, 법인 또는 개인이 그 위반행위를 방지하기 위하여 해당 업무에 관하여 상당한 주의와 감독을 게을리하지 아니한 경우에는 그러하지 아니하다. </p> 
+      </div> 
+     </div> 
+     <a name="J61:0" id="J61:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('236977', '0061', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y006100" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="61:0:006100:80964237" /> <span class="bl"><label for="Y006100"> 제61조(과태료) </label> </span> ① 다음 각 호의 어느 하나에 해당하는 자에게는 300만원 이하의 과태료를 부과한다. </p>
+       <p class="pty1_de2h">1. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019791','JO','');" href="javascript:;">제12조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019793','JO','');" href="javascript:;">제1항</a>을 위반하여 소방시설을 화재안전기준에 따라 설치ㆍ관리하지 아니한 자 </p> 
+       <p class="pty1_de2h">2. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019799','JO','');" href="javascript:;">제15조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019801','JO','');" href="javascript:;">제1항</a>을 위반하여 공사 현장에 임시소방시설을 설치ㆍ관리하지 아니한 자 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019815','JO','');" href="javascript:;">제16조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019817','JO','');" href="javascript:;">제1항</a>을 위반하여 피난시설, 방화구획 또는 방화시설의 폐쇄ㆍ훼손ㆍ변경 등의 행위를 한 자 </p> 
+       <p class="pty1_de2h">4. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019803','JO','');" href="javascript:;">제20조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019805','JO','');" href="javascript:;">제1항</a>을 위반하여 방염대상물품을 방염성능기준 이상으로 설치하지 아니한 자 </p> 
+       <p class="pty1_de2h">5. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019795','JO','');" href="javascript:;">제22조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019797','JO','');" href="javascript:;">제1항</a> 전단을 위반하여 점검능력 평가를 받지 아니하고 점검을 한 관리업자 </p> 
+       <p class="pty1_de2h">6. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019807','JO','');" href="javascript:;">제22조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019809','JO','');" href="javascript:;">제1항</a> 후단을 위반하여 관계인에게 점검 결과를 제출하지 아니한 관리업자등 </p> 
+       <p class="pty1_de2h">7. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019811','JO','');" href="javascript:;">제22조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019813','JO','');" href="javascript:;">제2항</a>에 따른 점검인력의 배치기준 등 자체점검 시 준수사항을 위반한 자 </p> 
+       <p class="pty1_de2h">8. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019823','JO','');" href="javascript:;">제23조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019825','JO','');" href="javascript:;">제3항</a>을 위반하여 점검 결과를 보고하지 아니하거나 거짓으로 보고한 자 </p> 
+       <p class="pty1_de2h">9. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019773','JO','');" href="javascript:;">제23조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019775','JO','');" href="javascript:;">제4항</a>을 위반하여 이행계획을 기간 내에 완료하지 아니한 자 또는 이행계획 완료 결과를 보고하지 아니하거나 거짓으로 보고한 자 </p> 
+       <p class="pty1_de2h">10. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019827','JO','');" href="javascript:;">제24조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019829','JO','');" href="javascript:;">제1항</a>을 위반하여 점검기록표를 기록하지 아니하거나 특정소방대상물의 출입자가 쉽게 볼 수 있는 장소에 게시하지 아니한 관계인 </p> 
+       <p class="pty1_de2h">11. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019781','JO','');" href="javascript:;">제31조</a> 또는 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019777','JO','');" href="javascript:;">제32조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019779','JO','');" href="javascript:;">제3항</a>을 위반하여 신고를 하지 아니하거나 거짓으로 신고한 자 </p> 
+       <p class="pty1_de2h">12. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019787','JO','');" href="javascript:;">제33조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019789','JO','');" href="javascript:;">제3항</a>을 위반하여 지위승계, 행정처분 또는 휴업ㆍ폐업의 사실을 특정소방대상물의 관계인에게 알리지 아니하거나 거짓으로 알린 관리업자 </p> 
+       <p class="pty1_de2h">13. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019819','JO','');" href="javascript:;">제33조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019821','JO','');" href="javascript:;">제4항</a>을 위반하여 소속 기술인력의 참여 없이 자체점검을 한 관리업자 </p> 
+       <p class="pty1_de2h">14. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019783','JO','');" href="javascript:;">제34조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019785','JO','');" href="javascript:;">제2항</a>에 따른 점검실적을 증명하는 서류 등을 거짓으로 제출한 자 </p> 
+       <p class="pty1_de2h">15. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1026019831','JO','');" href="javascript:;">제52조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1026019833','JO','');" href="javascript:;">제1항</a>에 따른 명령을 위반하여 보고 또는 자료제출을 하지 아니하거나 거짓으로 보고 또는 자료제출을 한 자 또는 정당한 사유 없이 관계 공무원의 출입 또는 검사를 거부ㆍ방해 또는 기피한 자 </p> 
+       <p class="pty1_de2_1">② 제1항에 따른 과태료는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('178169');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 소방청장, 시ㆍ도지사, 소방본부장 또는 소방서장이 부과ㆍ징수한다. </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <!-- 조문정보 --> 
+     <!-- 부칙 영역 끝 --> 
+     <br /> 
+     <div id="arDivArea"> 
+      <a name="arArea"></a> 
+      <a name="J8610781" id="J8610781"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <a class="nun" onclick="javascript:arView('ar8610781','<법률 제18522호,  2021. 11. 30.>'); return false;" href="#AJAX"> <img id="ar8610781btn" style="vertical-align: middle;" alt="부칙 <법률 제18522호,  2021. 11. 30.>조문목록 접기" src="/LSW/images/button/btn_cocl.gif" /> </a> <input name="arInf" id="chk8610781" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제18522호,  2021. 11. 30.>체크박스 " value="8610781" /> <a class="nun" onclick="javascript:arView('ar8610781','<법률 제18522호,  2021. 11. 30.>'); return false;" href="#AJAX"> <label for="chk8610781"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제18522호, 2021. 11. 30.&gt;</span> </a> <a class="nun" onclick="javascript:arView('ar8610781','<법률 제18522호,  2021. 11. 30.>');return false;" href="#AJAX"> <img id="ar8610781MrBtn" style="vertical-align: middle;" alt="부칙 <법률 제18522호,  2021. 11. 30.>보기" src="/LSW/images/button/btn_more_bu.gif" /> </a> </p> 
+       <p class="pty3_dep1"><span class="bl">제1조(시행일)</span> 이 법은 공포 후 1년이 경과한 날부터 시행한다. 다만, 제11조의 개정규정은 공포 후 3년이 경과한 날부터 시행한다.</p>
+       <div id="ar8610781">
+        <p class="pty3_dep1"><span class="bl">제2조(성능위주설계에 관한 적용례)</span> 제8조의 개정규정은 이 법 시행 이후 특정소방대상물에 소방시설을 설치하려는 자가 성능위주설계를 신고하는 것부터 적용한다.</p>
+        <p class="pty3_dep1"><span class="bl">제3조(자동차에 설치 또는 비치하는 소화기에 관한 적용례)</span> 제11조의 개정규정은 같은 개정규정 시행 이후 제작ㆍ조립ㆍ수입ㆍ판매되는 자동차와 소유권이 변동되어 「자동차관리법」 제6조에 따라 등록된 자동차부터 적용한다.</p>
+        <p class="pty3_dep1"><span class="bl">제4조(소방시설등의 자체점검에 관한 적용례)</span> 제22조의 개정규정은 이 법 시행 이후 최초로 자체점검 대상이 되는 특정소방대상물의 소방시설등부터 적용한다. 다만, 점검능력 평가를 받은 관리업자의 자체점검에 관한 규정은 이 법 시행 후 2년이 경과한 날부터 적용한다.</p>
+        <p class="pty3_dep1"><span class="bl">제5조(일반적 경과조치)</span> 이 법 시행 당시 종전의 「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」에 따라 행한 처분ㆍ절차와 그 밖의 행위로서 이 법에 그에 해당하는 규정이 있으면 이 법의 해당 규정에 따라 행하여진 것으로 본다.</p>
+        <p class="pty3_dep1"><span class="bl">제6조(소방기술심의위원회에 대한 경과조치)</span> 이 법 시행 당시 종전의 「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제11조의2에 따라 설치된 중앙소방기술심의위원회 및 지방소방기술심의위원회는 제18조의 개정규정에 따른 중앙소방기술심의위원회 및 지방소방기술심의위원회로 본다.</p>
+        <p class="pty3_dep1"><span class="bl">제7조(관리업의 등록에 관한 경과조치)</span> 이 법 시행 당시 종전의 「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제29조에 따라 등록한 관리업은 제29조의 개정규정에 따라 등록한 관리업으로 본다.</p>
+        <p class="pty3_dep1"><span class="bl">제8조(소방용품의 형식승인 등에 관한 경과조치)</span> ① 이 법 시행 당시 종전의 「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제36조에 따라 소방청장의 형식승인 또는 제품검사를 받은 소방용품은 제37조의 개정규정에 따라 형식승인 또는 제품검사를 받은 것으로 본다.</p>
+        <p class="pty3_dep2"> ② 이 법 시행 당시 종전의 「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제37조에 따라 소방청장의 변경승인을 받은 소방용품은 제38조의 개정규정에 따라 변경승인을 받은 것으로 본다.</p>
+        <p class="pty3_dep1"><span class="bl">제9조(소방용품의 성능인증 등에 관한 경과조치)</span> ① 이 법 시행 당시 종전의 「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제39조에 따라 소방청장의 성능인증 또는 제품검사를 받은 소방용품은 제40조의 개정규정에 따라 성능인증 또는 제품검사를 받은 것으로 본다.</p>
+        <p class="pty3_dep2"> ② 이 법 시행 당시 종전의 「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제39조의2에 따라 소방청장의 변경인증을 받은 소방용품은 제41조의 개정규정에 따라 변경인증을 받은 것으로 본다.</p>
+        <p class="pty3_dep1"><span class="bl">제10조(우수품질 제품 인증에 관한 경과조치)</span> 이 법 시행 당시 종전의 「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제40조에 따라 소방청장의 우수품질인증을 받은 소방용품은 제43조의 개정규정에 따라 우수품질인증을 받은 것으로 본다.</p>
+        <p class="pty3_dep1"><span class="bl">제11조(제품검사 전문기관의 지정에 관한 경과조치)</span> 이 법 시행 당시 종전의 「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제42조에 따라 제품검사 전문기관으로 지정을 받은 기관은 제46조의 개정규정에 따라 제품검사 전문기관으로 지정을 받은 기관으로 본다.</p>
+        <p class="pty3_dep1"><span class="bl">제12조(행정처분에 관한 경과조치)</span> 이 법 시행 전의 위반행위에 대한 행정처분의 적용은 종전의 「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」의 규정에 따른다.</p>
+        <p class="pty3_dep1"><span class="bl">제13조(벌칙 등에 관한 경과조치)</span> 이 법 시행 전의 위반행위에 대하여 벌칙이나 과태료를 적용할 때에는 종전의 「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」의 규정에 따른다.</p>
+        <p class="pty3_dep1"><span class="bl">제14조(다른 법률의 개정)</span> ① 가덕도신공항 건설을 위한 특별법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제11조제1항제31호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ② 간선급행버스체계의 건설 및 운영에 관한 특별법 일부를 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제9조제1항제10호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ③ 갯벌 및 그 주변지역의 지속가능한 관리와 복원에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제23조제1항제1호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ④ 건축물관리법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제7조제3항제2호 및 제20조제2항제2호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제25조”를 각각 “「소방시설 설치 및 관리에 관한 법률」 제22조”로 한다.</p>
+        <p class="pty3_dep2"> ⑤ 공익신고자 보호법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 별표 458호를 다음과 같이 한다.</p>
+        <p class="pty3_dep2"> 458. 「소방시설 설치 및 관리에 관한 법률」</p>
+        <p class="pty3_dep2"> ⑥ 공항시설법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제8조제1항제20호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> 제19조제1항 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제9조”를 “「소방시설 설치 및 관리에 관한 법률」 제12조”로 한다.</p>
+        <p class="pty3_dep2"> ⑦ 국가통합교통체계효율화법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제65조제1항제6호 중 “「소방시설설치유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ⑧ 국립묘지의 설치 및 운영에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제11조의4제1항제13호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ⑨ 국제회의산업 육성에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제17조제1항제3호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ⑩ 농어촌마을 주거환경 개선 및 리모델링 촉진을 위한 특별법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제17조제1항제15호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ⑪ 농어촌정비법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제106조제2항제18호 중 “「소방시설설치유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ⑫ 농업인등의 농외소득 활동 지원에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제11조제2항제3호 및 같은 조 제3항제3호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 각각 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ⑬ 농업생산기반시설 및 주변지역 활용에 관한 특별법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제15조제1항제20호 중 “「소방시설설치유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ⑭ 다중이용업소의 안전관리에 관한 특별법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제2조제2항 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 “「화재의 예방 및 안전관리에 관한 법률」, 「소방시설 설치 및 관리에 관한 법률」”로 한다.</p>
+        <p class="pty3_dep2"> 제10조제2항 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제12조”를 「소방시설 설치 및 관리에 관한 법률」 제20조"로 한다.</p>
+        <p class="pty3_dep2"> 제11조 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제10조”를 「소방시설 설치 및 관리에 관한 법률」 제16조"로 한다.</p>
+        <p class="pty3_dep2"> 제13조제2항 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 「소방시설 설치 및 관리에 관한 법률」"로 한다.</p>
+        <p class="pty3_dep2"> 제16조제2항제5호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 “「화재의 예방 및 안전관리에 관한 법률」, 「소방시설 설치 및 관리에 관한 법률」”로 한다.</p>
+        <p class="pty3_dep2"> ⑮ 댐 주변지역 친환경 보전 및 활용에 관한 특별법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제15조제1항제16호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ⑯ 도로교통법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제32조제6호나목 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 “「소방시설 설치 및 관리에 관한 법률」”로 한다.</p>
+        <p class="pty3_dep2"> ⑰ 도시 및 주거환경정비법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제57조제1항제18호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ⑱ 도시재생 활성화 및 지원에 관한 특별법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제49조제1항제28호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ⑲ 도시철도법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제8조제1항제13호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ⑳ 마리나항만의 조성 및 관리 등에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제16조제1항제14호 중 “「소방시설설치유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ㉑ 무역거래기반 조성에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제15조제1항제4호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ㉒ 무인도서의 보전 및 관리에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제18조제1항제1호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ㉓ 문화재보호법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제14조의3제1항 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 “「소방시설 설치 및 관리에 관한 법률」”로 한다.</p>
+        <p class="pty3_dep2"> ㉔ 물류시설의 개발 및 운영에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제52조제1항제8호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ㉕ 민방위기본법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제15조제2항제2호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제9조 및 「소방기본법」 제13조”를 “「소방시설 설치 및 관리에 관한 법률」 제12조 및 「화재의 예방 및 안전관리에 관한 법률」 제18조”로 한다.</p>
+        <p class="pty3_dep2"> ㉖ 빈집 및 소규모주택 정비에 관한 특례법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제55조제1항제12호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ㉗ 사법경찰관리의 직무를 수행할 자와 그 직무범위에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제6조제10호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 “「소방시설 설치 및 관리에 관한 법률」”로 한다. </p>
+        <p class="pty3_dep2"> ㉘ 산업집적활성화 및 공장설립에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제14조제1항제5호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> 제14조의2 제1항제2호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ㉙ 산업표준화법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제26조제7호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제36조”를 “「소방시설 설치 및 관리에 관한 법률」 제37조”로 한다.</p>
+        <p class="pty3_dep2"> ㉚ 새만금사업 추진 및 지원에 관한 특별법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제17조제1항제25호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ㉛ 소방기본법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제42조제1호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 “「소방시설 설치 및 관리에 관한 법률」”로 하고, 같은 조 제2호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 “「화재의 예방 및 안전관리에 관한 법률」”로 한다.</p>
+        <p class="pty3_dep2"> ㉜ 소방산업의 진흥에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제2조제1호가목 및 나목 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 각각 “「소방시설 설치 및 관리에 관한 법률」”로 한다.</p>
+        <p class="pty3_dep2"> ㉝ 소방시설공사업법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제2조제1항제1호라목 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제12조”를 “「소방시설 설치 및 관리에 관한 법률」 제20조”로 한다.</p>
+        <p class="pty3_dep2"> 제2조제1항제4호 각 목 외의 부분 및 같은 호 가목 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 각각 “「소방시설 설치 및 관리에 관한 법률」”로 한다.</p>
+        <p class="pty3_dep2"> 제2조제2항, 제3조 및 제5조제3호ㆍ제4호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 각각 “「화재의 예방 및 안전관리에 관한 법률」, 「소방시설 설치 및 관리에 관한 법률」”로 한다.</p>
+        <p class="pty3_dep2"> 제9조제1항제9호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제9조제1항”을 “「소방시설 설치 및 관리에 관한 법률」 제2조제1항제6호”로 한다.</p>
+        <p class="pty3_dep2"> 제11조제1항 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제11조의2”를 “「소방시설 설치 및 관리에 관한 법률」 제18조”로 한다.</p>
+        <p class="pty3_dep2"> 제11조제2항 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제9조의3”을 “「소방시설 설치 및 관리에 관한 법률」 제8조제1항”으로 한다.</p>
+        <p class="pty3_dep2"> 제15조제5항 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제11조의2”를 “「소방시설 설치 및 관리에 관한 법률」 제18조”로 한다.</p>
+        <p class="pty3_dep2"> 제16조제1항제4호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제2조제1항제4호”를 “「소방시설 설치 및 관리에 관한 법률」 제2조제1항제7호”로 한다.</p>
+        <p class="pty3_dep2"> 제20조의2 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제12조”를 “「소방시설 설치 및 관리에 관한 법률」 제20조”로 한다.</p>
+        <p class="pty3_dep2"> 제27조제1항 및 제29조제1항ㆍ제2항 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 각각 “「소방시설 설치 및 관리에 관한 법률」”로 한다.</p>
+        <p class="pty3_dep2"> 법률 제18087호 소방시설공사업법 일부개정법률 제28조의2제3항 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제43조 및 제44조”를 “「소방시설 설치 및 관리에 관한 법률」 제47조 및 제49조”로 한다.</p>
+        <p class="pty3_dep2"> 제29조제5항 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제43조 및 제44조”를 “「소방시설 설치 및 관리에 관한 법률」 제47조 및 제49조”로 한다.</p>
+        <p class="pty3_dep2"> ㉞ 스마트도시 조성 및 산업진흥 등에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제15조제1항제17호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ㉟ 신항만건설 촉진법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제9조제2항제10호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> 제11조제1항 각 호 외의 부분 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제9조”를 “「소방시설 설치 및 관리에 관한 법률」 제12조”로 한다.</p>
+        <p class="pty3_dep2"> ㊱ 어촌특화발전 지원 특별법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제16조제15호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ㊲ 여수세계박람회 기념 및 사후활용에 관한 특별법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제19조제1항제13호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ㊳ 역세권의 개발 및 이용에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제16조제1항제14호 중 “「소방시설설치유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ㊴ 연안관리법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제26조제1항제1호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ㊵ 위험물안전관리법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제2조제2항 및 제16조제4항제3호ㆍ제4호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 각각 “「화재의 예방 및 안전관리에 관한 법률」, 「소방시설 설치 및 관리에 관한 법률」”로 한다.</p>
+        <p class="pty3_dep2"> ㊶ 자동차관리법 일부를 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제68조의13제1항제6호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ㊷ 전시산업발전법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제27조제1항제3호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ㊸ 전통시장 및 상점가 육성을 위한 특별법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제40조제1항제15호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ㊹ 전파법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제58조의3제1항제4호마목 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 “「소방시설 설치 및 관리에 관한 법률」”로 한다. </p>
+        <p class="pty3_dep2"> ㊺ 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제454조제2항 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제11조의2”를 “「소방시설 설치 및 관리에 관한 법률」 제18조”로 한다.</p>
+        <p class="pty3_dep2"> 제457조제1항 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」”을 “「소방시설 설치 및 관리에 관한 법률」”로 한다.</p>
+        <p class="pty3_dep2"> ㊻ 주한미군 공여구역주변지역 등 지원 특별법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제29조제1항제27호 중 “「소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> ㊼ 주한미군기지 이전에 따른 평택시 등의 지원 등에 관한 특별법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제5조제1항제16호 중 “소방시설설치유지및안전관리에관한법률 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ㊽ 중소기업창업 지원법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제35조제2항제4호 및 같은 조 제3항제2호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 각각 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> ㊾ 지방세특례제한법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제110조제1항제1호의2 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제2조에 따른 소방시설(같은 법 제9조”를 “「소방시설 설치 및 관리에 관한 법률」 제2조에 따른 소방시설(같은 법 제12조”로 한다.</p>
+        <p class="pty3_dep2"> ㊿ 철도의 건설 및 철도시설 유지관리에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제11조제1항제15호 중 “「소방시설설치유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> 제18조제1항 각 호 외의 부분 중 “「소방시설설치유지 및 안전관리에 관한 법률」 제9조”를 “「소방시설 설치 및 관리에 관한 법률」 제12조”로 한다. </p>
+        <p class="pty3_dep2"> &lt;51&gt; 친수구역 활용에 관한 특별법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제15조제1항제17호 중 “「소방시설설치유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> &lt;52&gt; 한옥 등 건축자산의 진흥에 관한 법률 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제14조제1항제3호를 다음과 같이 한다. </p>
+        <p class="pty3_dep2"> 3. 「소방시설 설치 및 관리에 관한 법률」제12조 및 제13조</p>
+        <p class="pty3_dep2"> &lt;53&gt; 항만 재개발 및 주변지역 발전에 관한 법률 일부를 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제19조제1항제28호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다. </p>
+        <p class="pty3_dep2"> &lt;54&gt; 항만법 일부를 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제98조제1항제27호 중 “「화재예방, 소방시설 설치ㆍ유지 및 안전관리에 관한 법률」 제7조”를 “「소방시설 설치 및 관리에 관한 법률」 제6조”로 한다.</p>
+        <p class="pty3_dep1"><span class="bl">제15조(다른 법령과의 관계)</span> 이 법 시행 당시 다른 법령에서 종전의 「화재예방, 소방시설의 설치ㆍ유지 및 안전관리에 관한 법률」 또는 그 규정을 인용한 경우 이 법 가운데 그에 해당하는 규정이 있으면 종전의 「화재예방, 소방시설의 설치ㆍ유지 및 안전관리에 관한 법률」 또는 그 규정을 갈음하여 이 법 또는 이 법의 해당 규정을 인용한 것으로 본다.</p>
+       </div> 
+      </div> 
+     </div> 
+     <!-- 부칙 영역 끝 --> 
+     <!-- 별표 서식 시작 --> 
+     <!-- 별표 서식 끝 --> 
+    </div> 
+   </div> 
+  </div> 
+ </body>
+</html>

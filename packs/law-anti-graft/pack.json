@@ -1,0 +1,24 @@
+{
+  "id": "law-anti-graft",
+  "name": "부정청탁 및 금품등 수수의 금지에 관한 법률",
+  "label": "부정청탁 및 금품등 수수의 금지에 관한 법률 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2025-01-21-20712",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "국민권익위원회 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "012268",
+    "title": "부정청탁 및 금품등 수수의 금지에 관한 법률",
+    "law_type": "법률",
+    "promulgated_on": "2025-01-21",
+    "promulgation_no": "20712",
+    "effective_on": "2025-01-21",
+    "ministry": "국민권익위원회",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=268655",
+    "fetched_at": "2026-10-31T07:50:24+00:00",
+    "raw_sha256": "dace442b0973b287aa63254f5825a5b366d0068457a2dbe5fc3122466581a337",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

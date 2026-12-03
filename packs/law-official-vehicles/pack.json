@@ -1,0 +1,24 @@
+{
+  "id": "law-official-vehicles",
+  "name": "공무용 차량 관리 규정",
+  "label": "공무용 차량 관리 규정 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2024-07-02-34626",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "행정안전부 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "002525",
+    "title": "공무용 차량 관리 규정",
+    "law_type": "대통령령",
+    "promulgated_on": "2024-07-02",
+    "promulgation_no": "34626",
+    "effective_on": "2024-07-02",
+    "ministry": "행정안전부",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=263509",
+    "fetched_at": "2026-10-31T07:50:32+00:00",
+    "raw_sha256": "16bc0683b19adcc9a8378bf0379bd5c013542d8692c4db00e5eeab5c94af462b",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

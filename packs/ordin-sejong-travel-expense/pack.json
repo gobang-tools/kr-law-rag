@@ -1,0 +1,25 @@
+{
+  "id": "ordin-sejong-travel-expense",
+  "name": "세종특별자치시 지방공무원 여비 조례",
+  "label": "세종특별자치시 지방공무원 여비 조례 (법제처 자치법규)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2024-04-12-2412",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "세종특별자치시 자치법규 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "2140813",
+    "title": "세종특별자치시 지방공무원 여비 조례",
+    "law_type": "조례",
+    "promulgated_on": "2024-04-12",
+    "promulgation_no": "2412",
+    "effective_on": "2024-04-12",
+    "ministry": "세종특별자치시",
+    "ordinance_serial": "1921063",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=ordin&type=XML&MST=1921063",
+    "fetched_at": "2026-10-09T13:14:03+00:00",
+    "raw_sha256": "31c2d0d77c41e95b0008abe0eb1160cdc863b21e14e7ed4f7477bfa80b1f6c4d",
+    "fetch_method": "law.go.kr DRF lawService(ordin)"
+  }
+}

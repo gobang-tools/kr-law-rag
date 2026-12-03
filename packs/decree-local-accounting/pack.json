@@ -1,0 +1,24 @@
+{
+  "id": "decree-local-accounting",
+  "name": "지방회계법 시행령",
+  "label": "지방회계법 시행령 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-06-02-36369",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "행정안전부 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "012678",
+    "title": "지방회계법 시행령",
+    "law_type": "대통령령",
+    "promulgated_on": "2026-06-02",
+    "promulgation_no": "36369",
+    "effective_on": "2026-06-02",
+    "ministry": "행정안전부",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=286643",
+    "fetched_at": "2026-10-31T07:50:16+00:00",
+    "raw_sha256": "b9931234592ca24542f743767be214b8fb645d7a81cfb6734962b23651e50e69",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

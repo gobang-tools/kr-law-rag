@@ -1,0 +1,24 @@
+{
+  "id": "decree-treasury",
+  "name": "국고금 관리법 시행령",
+  "label": "국고금 관리법 시행령 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2025-12-30-35947",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "재정경제부 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "009450",
+    "title": "국고금 관리법 시행령",
+    "law_type": "대통령령",
+    "promulgated_on": "2025-12-30",
+    "promulgation_no": "35947",
+    "effective_on": "2026-01-02",
+    "ministry": "재정경제부",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=280813",
+    "fetched_at": "2026-10-31T07:50:17+00:00",
+    "raw_sha256": "227dab6514eb7ece42d8abc04937ef38d424df508d34a617a36be181d84e2634",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

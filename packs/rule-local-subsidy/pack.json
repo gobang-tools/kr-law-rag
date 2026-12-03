@@ -1,0 +1,24 @@
+{
+  "id": "rule-local-subsidy",
+  "name": "지방자치단체 보조금 관리에 관한 법률 시행규칙",
+  "label": "지방자치단체 보조금 관리에 관한 법률 시행규칙 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2023-12-13-00438",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "행정안전부 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "014143",
+    "title": "지방자치단체 보조금 관리에 관한 법률 시행규칙",
+    "law_type": "행정안전부령",
+    "promulgated_on": "2023-12-13",
+    "promulgation_no": "00438",
+    "effective_on": "2023-12-13",
+    "ministry": "행정안전부",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=256949",
+    "fetched_at": "2026-10-31T07:50:13+00:00",
+    "raw_sha256": "de6a873bbb0a56ec79e3bd33a69b9e3d932f26e6f6533d3f4ceb274f4b6e4890",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

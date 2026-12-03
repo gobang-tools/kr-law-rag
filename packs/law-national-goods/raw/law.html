@@ -1,0 +1,1071 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+ <head></head>
+ <body>
+  <input type="hidden" id="lsNm" name="lsNm" value="물품관리법" /> 
+  <input type="hidden" id="lsId" name="lsId" value="001595" /> 
+  <input type="hidden" id="lsiSeq" name="lsiSeq" value="276107" /> 
+  <input type="hidden" id="ancYd" name="ancYd" value="20251001" /> 
+  <input type="hidden" id="efYd" name="efYd" value="20260102" /> 
+  <input type="hidden" id="ancNo" name="ancNo" value="21065" /> 
+  <input type="hidden" id="lsBdyChrCls" name="lsBdyChrCls" value="010202" /> 
+  <input type="hidden" id="lumIsConOrdin" value="" /> 
+  <input type="hidden" id="nwYnValue" value="Y" /> 
+  <input type="hidden" id="hstLnkDpYn" value="0" /> 
+  <style>
+.byl_pop ul li {
+	padding: 7px;
+	margin-left: 10px;
+}
+</style> 
+  <script type="text/javascript">
+$(document).ready(function(){
+	customResizePop(); // 본문 리사이즈
+	initEDotXPress('\uBB3C\uD488\uAD00\uB9AC\uBC95');
+});
+
+function customResizePop() {
+		// 본문 버튼 높이 만큼 제공한다. 13은 패딩값
+		var $contentHeight = $("#center").height() - ($('.body_top_area').height() + 13);
+		var $conTopHeight = $('#conTop').height() + 35;
+
+		var bdyValue = lsVO.bdyUpdValue.updateContentNm || 'lsBdy';
+		
+        //lsInfoP 가 열릴 때 본문은 무조건 조회 하기 때문에 조건문 밖에 위치 하도록 변경.
+		$('#viewwrapCenter').css('overflow-y', 'hidden');
+        $('#bodyContentTOP > #viewwrapCenter').height($contentHeight);
+        $('#conScroll').height($('#viewwrapCenter').height() - $conTopHeight);
+        
+        if (bdyValue == 'lsBdy') {
+			/* 본문에서는 법령명 고정 때문에 hidden 처리*/
+			$('#viewwrapCenter').css('overflow-y', 'hidden');
+			$('#bodyContentTOP > #viewwrapCenter').height($contentHeight);
+			if($('#viewwrapCenter2').height() != null || $('#viewwrapCenter2').height() == 0){
+				$('#bodyContentTOP > #viewwrapCenter2').height($contentHeight);
+				$('#conScroll').height($('#viewwrapCenter2').height() - $conTopHeight);
+				$('#viewwrapCenter2').css('overflow', 'hidden');
+			}
+			$('#bodyContent').css('width', 'inherit');
+		} else if (bdyValue == 'lsPtnThdCmp') {
+			lspttnThdCmpResize();
+		} else if (bdyValue == 'lumThdCmp') {
+			thdCmpNewScPResize();
+		} else if (bdyValue == 'lumThdCmpSc') {
+
+		} else if (bdyValue == 'thdCmpNew') {
+
+		} else if (bdyValue == 'lsOldAndNew') {				
+			// 신구법은 이전 이후 버튼 높이까지 마이너스 한다. 
+			$('#bodySideContent > #oldAndNewDiv').height(($contentHeight + $('#tmpWidth').height()-114));
+		} else if (bdyValue == 'lsRvsDocInfoR') {
+
+			$('#bodySideContent > #viewwrapCenter').height($contentHeight);
+			$('#conScroll').height($('#viewwrapCenter').height() - $conTopHeight);
+			$('#conTop').height($('.cont_top').height());
+			$('#rvsConScroll').height($('#viewwrapCenter').height() - $('#rvsConTop').height());
+			
+		} else {
+			$('#bodySideContent > #viewwrapCenter').height($contentHeight);
+		}
+}
+
+function fileLayer(temp){
+	var tempStr = $("#hwptext"+temp).attr("value");
+	if(tempStr.length > 32){
+ 		$("#hwptext"+temp).css("width", "80%").css("text-overflow", "ellipsis").css("overflow","hidden").css("white-space","nowrap");
+ 		$("#hwpxtext"+temp).css("width", "80%").css("text-overflow", "ellipsis").css("overflow","hidden").css("white-space","nowrap");
+ 		$("#pdftext"+temp).css("width", "80%").css("text-overflow", "ellipsis").css("overflow","hidden").css("white-space","nowrap");
+ 	}
+
+ 	$(".byl_pop").css("display","none");
+
+ 	//레이어높이값
+ 	var height = $("#fileSaveLayer"+temp).height();
+ 	//본문 제일 하단 위치값 
+	var pagePos = document.querySelector('#center');
+	pagePos = pagePos.getBoundingClientRect().bottom;
+	//레이어버튼위치값
+	var layPos =document.querySelector('#imgPos'+temp);
+	layPos = layPos.getBoundingClientRect().bottom;
+	var lay_pop = $('#fileSaveLayer'+temp);
+	var pos = $('#imgPos'+temp).position();
+	
+	if(pagePos > height+layPos){ //레이어가 잘리지 않을 때 
+		lay_pop.css('top', (pos.top)+25 + 'px');
+		lay_pop.css('left', '250px')
+	}else{ //레이어가 잘릴 때
+		lay_pop.css('top', ((pos.top)-height)+ 'px');
+		lay_pop.css('left', (pos.left)+25+'px');
+	}
+	document.getElementById("fileSaveLayer"+temp).style.display="block";
+}
+
+function copyToClipBoard(temp2){
+	var content = document.getElementById('textarea'+temp2);
+	content.select();
+	document.execCommand('copy');
+	alert("주소가 클립보드에 저장되었습니다.");
+	content.setSelectionRange(0,0);
+}
+
+function delLayer(temp){
+	document.getElementById("fileSaveLayer"+temp).style.display="none";
+}
+
+</script> 
+  <div id="contentBody" class="scr_ctrl"> 
+   <div id="sideCenter" class="cont_area"> 
+    <ul class="cont_icon"> 
+     <li><a><img alt="판" src="/LSW/images/button/btn_jostmdico.gif" />판례</a></li> 
+     <li><a><img alt="연" src="/LSW/images/button/btn_year3.gif" />연혁</a></li> 
+     <li><a><img alt="행" src="/LSW/images/button/btn_entrust3_2.gif" />위임행정규칙</a></li> 
+     <li><a><img alt="규" src="/LSW/images/button/btn_entrust4_2.gif" />규제</a></li> 
+     <li><a><img alt="한" src="/LSW/images/button/btn_oneviewIcon.gif" />한눈보기</a></li> 
+    </ul> 
+    <!-- 연혁법령 안내문구 --> 
+    <!-- 법령명 --> 
+    <div id="conTop" class="cont_top"> 
+     <a id="top"></a> 
+     <!-- 국민신문고 연결배너 출력 --> 
+     <h2> 물품관리법 </h2> 
+     <div class="ct_sub"> 
+      <span>[시행 2026. 1. 2.] [법률 제21065호, 2025. 10. 1., 타법개정]</span> 
+     </div> 
+    </div> 
+    <!-- 소관부처 --> 
+    <div id="conScroll" class="scr_area" style="overflow-y: auto;"> 
+     <div class="cont_subtit"> 
+      <p> <a title="팝업으로 이동" onclick="javascript:cptOfiPop('https://www.moef.go.kr/main.do'); return false;" href="#AJAX" target="_blank"> <span title="https://www.moef.go.kr/main.do" style="cursor: pointer;">재정경제부</span> (<span title="" style="cursor: pointer;">국유재산협력과</span>), 044-215-5163 </a> </p> 
+     </div> 
+     <!-- 조문정보 --> 
+     <a name="pjuk:94690647" id="pjuk:94690647"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="000100" data-joseq="94690647">         제1장 총칙 <span class="sfon">&lt;개정 2009. 3. 25.&gt;</span> </p> 
+     </div> 
+     <a name="J1:0" id="J1:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0001', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690651', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000100" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="1:0:000100:94690651" /> <span class="bl"><label for="Y000100"> 제1조(목적) </label> </span> 이 법은 국가 물품(物品)의 취득ㆍ보관ㆍ사용 및 처분에 관한 기본적인 사항을 정하여 국가 물품을 효율적이고 적정하게 관리하는 것을 목적으로 한다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J2:0" id="J2:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0002', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690653', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000200" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="2:0:000200:94690653" /> <span class="bl"><label for="Y000200"> 제2조(정의) </label> </span> ① 이 법에서 “물품”이란 국가가 소유하는 동산(動産)과 국가가 사용하기 위하여 보관하는 동산(<a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1031740879','ALLJO','');" href="javascript:;">「국유재산법」</a>에 따라 관리하고 있는 국유재산에서 개별적으로 분리된 동산을 포함한다)을 말한다. 다만, 다음 각 호의 동산은 제외한다. </p>
+       <p class="pty1_de2h">1. 현금 </p> 
+       <p class="pty1_de2h">2. 법령에 따라 한국은행에 기탁(寄託)하여야 할 유가증권 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1031740795','ALLJO','');" href="javascript:;">「국유재산법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740797','JO','');" href="javascript:;">제5조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740799','JO','');" href="javascript:;">제1항</a><a title="팝업으로 이동" class="link sfon4" onclick="javascript:fncLsLawPop('1031740801','JO','');" href="javascript:;">제1호부터 제3호</a>까지와 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740881','JO','');" href="javascript:;">같은 조</a> <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740883','JO','');" href="javascript:;">제2항</a>에 따른 국유재산 </p> 
+       <p class="pty1_de2_1">② 이 법에서 “중앙관서의 장”이란 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1031740793','ALLJO','');" href="javascript:;">「국가재정법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740791','JO','');" href="javascript:;">제6조</a>에 따른 중앙관서의 장을 말한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J3:0" id="J3:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0003', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690657', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000300" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="3:0:000300:94690657" /> <span class="bl"><label for="Y000300"> 제3조(군수품관리에 관한 특례) </label> </span> 군수품의 관리에 관하여는 따로 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('147140');" href="javascript:;">법률</a>로 정한다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J4:0" id="J4:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0004', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690659', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000400" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="4:0:000400:94690659" /> <span class="bl"><label for="Y000400"> 제4조(다른 법률과의 관계) </label> </span> 물품관리에 관하여는 다른 법률에 특별한 규정이 있는 경우 외에는 이 법에서 정하는 바에 따른다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:94690661" id="pjuk:94690661"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="000500" data-joseq="94690661">         제2장 물품의 분류 및 표준화 <span class="sfon">&lt;개정 2009. 3. 25.&gt;</span> </p> 
+     </div> 
+     <a name="J5:0" id="J5:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0005', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690665', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:joDelegatePop('276107', '0005', '00', '010102');return false; " style="text-decoration: none;" title="위임행정규칙 팝업으로 이동"> <img src="images/button/btn_entrust3_2.gif" alt="위임행정규칙버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000500" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="5:0:000500:94690665" /> <span class="bl"><label for="Y000500"> 제5조(분류) </label> </span> ① 각 중앙관서의 장은 그 소관(所管) 물품을 기관별ㆍ사업별 및 성질별로 분류하여 효율적이고 적정하게 관리하여야 한다. </p>
+       <p class="pty1_de2_1">② 각 중앙관서의 장은 그 소관 물품의 효율적인 사용과 처분을 위하여 필요하면 그 소관 물품의 소속 분류를 전환할 수 있다. </p> 
+       <p class="pty1_de2_1">③ 제1항과 제2항에 따른 물품 분류의 기준, 소속 분류의 전환, 그 밖에 물품 분류에 필요한 사항은 <a href="#AJAX" title="팝업으로 이동" class="delegatedAdmRul_link" onclick="javascript:joDelegatePop('276107','0005','00','010102','DEG','조달청장이 정하여 고시한다','8793');">조달청장이 정하여 고시한다</a>. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <div class="rule_area"> 
+        <div class="btn_rule"> 
+         <a href="javascript:viewDelegatedAdmRul('000500', '276107', '0005', '00', '010102')"><img id="delegatedAdmRul_img_000500" src="images/common/btn_rule_view.gif" title="위임행정규칙" alt="위임행정규칙" /></a> 
+        </div> 
+        <div id="delegated_000500" class="rule_box" style="display: none;"></div> 
+       </div> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J6:0" id="J6:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0006', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690669', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000600" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="6:0:000600:94690669" /> <span class="bl"><label for="Y000600"> 제6조(표준화) </label> </span> ① 각 중앙관서의 장은 해당 관서와 그 소속 기관에서만 사용하는 주요 물품에 관하여 그 표준을 정하고, 조달청장은 정부 각 기관에서 공통적으로 사용하는 주요 물품에 관하여 그 표준을 정하여야 한다. </p>
+       <p class="pty1_de2_1">② 제1항에 따른 표준을 정할 때 필요한 사항은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58459');" href="javascript:;">대통령령</a>으로 정한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:94690673" id="pjuk:94690673"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="000700" data-joseq="94690673">         제3장 물품의 관리기관 <span class="sfon">&lt;개정 2009. 3. 25.&gt;</span> </p> 
+     </div> 
+     <a name="J7:0" id="J7:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0007', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690675', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000700" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="7:0:000700:94690675" /> <span class="bl"><label for="Y000700"> 제7조(총괄기관) </label> </span> ① 재정경제부장관은 물품관리의 제도와 정책에 관한 사항을 관장하며, 물품관리에 관한 정책의 결정을 위하여 필요하면 조달청장이나 각 중앙관서의 장으로 하여금 물품관리 상황에 관한 보고를 하게 하거나 필요한 조치를 할 수 있다. <span class="sfon">&lt;개정 2025. 10. 1.&gt;</span> </p>
+       <p class="pty1_de2_1">② 조달청장은 각 중앙관서의 장이 수행하는 물품관리에 관한 업무를 총괄ㆍ조정한다. </p> 
+       <p class="pty1_de2_1">③ 조달청장은 각 중앙관서의 장이 수행하는 물품관리에 관한 사항에 대하여 다음 각 호의 조치를 할 수 있다. </p> 
+       <p class="pty1_de2h">1. 각 중앙관서의 장이 수행하는 물품관리 상황에 관한 자료의 요구 및 감사의 실시 </p> 
+       <p class="pty1_de2h">2. 각 중앙관서의 장이 수행하는 물품관리에 관한 모범사례 등 주요 사항의 관보게재 </p> 
+       <p class="pty1_de2h">3. <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740897','JO','');" href="javascript:;">제35조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740899','JO','');" href="javascript:;">제1항</a>에 따라 불용(不用) 결정된 물품의 재활용촉진에 관한 조치 </p> 
+       <p class="pty1_de2h">4. 그 밖에 물품관리에 필요한 사항으로서 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58460');" href="javascript:;">대통령령</a>으로 정하는 조치 </p> 
+       <p class="pty1_de2_1">④ 조달청장이 제3항제1호에 따라 실시하는 물품관리 상황에 관한 감사는 실지감사(實地監査) 또는 서면감사(書面監査)의 방법으로 한다. </p> 
+       <p class="pty1_de2_1">⑤ 조달청장은 제3항제1호에 따른 감사 결과 부당하거나 위법한 사실이 있으면 해당 중앙관서의 장에게 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58461');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 시정 요구 등의 조치를 하여야 한다. </p> 
+       <p class="pty1_de2_1">⑥ 조달청장은 부당하거나 위법한 사실의 재발 방지를 위하여 필요하다고 인정하는 경우에는 제5항에 따른 시정 요구 등과 함께 책임 있는 관계 공무원에 대한 주의 또는 징계 처분을 요구할 수 있다. </p> 
+       <p class="pty1_de2_1">⑦ 제5항 또는 제6항에 따라 요구를 받은 중앙관서의 장은 지체 없이 시정, 주의 또는 징계 처분 등 필요한 조치를 하고 그 결과를 조달청장에게 알려야 한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J8:0" id="J8:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0008', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690683', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000800" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="8:0:000800:94690683" /> <span class="bl"><label for="Y000800"> 제8조(관리기관) </label> </span> 각 중앙관서의 장은 그 소관 물품을 관리한다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J9:0" id="J9:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0009', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690685', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y000900" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="9:0:000900:94690685" /> <span class="bl"><label for="Y000900"> 제9조(물품관리관) </label> </span> ① 각 중앙관서의 장은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58462');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 그 소관 물품관리에 관한 사무를 소속 공무원에게 위임할 수 있고, 필요하면 다른 중앙관서의 소속 공무원에게 위임할 수 있다. </p>
+       <p class="pty1_de2_1">② 제1항에 따라 각 중앙관서의 장으로부터 물품관리에 관한 사무를 위임받은 공무원을 물품관리관(物品管理官)이라 한다. </p> 
+       <p class="pty1_de2_1">③ 제1항에 따른 물품관리에 관한 사무의 위임은 특정한 직위를 지정하여 할 수 있다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J10:0" id="J10:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0010', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690691', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001000" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="10:0:001000:94690691" /> <span class="bl"><label for="Y001000"> 제10조(물품출납공무원) </label> </span> ① 물품관리관[<a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740803','JO','');" href="javascript:;">제12조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740805','JO','');" href="javascript:;">제1항</a>에 따라 그의 사무의 일부를 분장(分掌)하는 공무원을 포함한다. 이하 같다]은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58463');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 그가 소속된 관서의 공무원에게 그 관리하는 물품의 출납(出納)과 보관에 관한 사무(출납명령에 관한 사무는 제외한다)를 위임하여야 한다. </p>
+       <p class="pty1_de2_1">② 제1항에 따라 물품의 출납과 보관에 관한 사무를 위임받은 공무원을 물품출납공무원이라 한다. </p> 
+       <p class="pty1_de2_1">③ 제1항에 따라 물품관리관이 그 사무를 위임하는 경우에는 특정한 직위를 지정하여 할 수 있다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J11:0" id="J11:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0011', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690693', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001100" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="11:0:001100:94690693" /> <span class="bl"><label for="Y001100"> 제11조(물품운용관) </label> </span> ① 물품관리관은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58488');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 그가 소속된 관서의 공무원에게 국가의 사무 또는 사업의 목적과 용도에 따라서 물품을 사용하게 하거나 사용 중인 물품의 관리에 관한 사무(이하 “물품의 사용에 관한 사무”라 한다)를 위임하여야 한다. </p>
+       <p class="pty1_de2_1">② 제1항에 따라 물품의 사용에 관한 사무를 위임받은 공무원을 물품운용관이라 한다. </p> 
+       <p class="pty1_de2_1">③ 제1항에 따라 물품관리관이 그 사무를 위임하는 경우에는 특정한 직위를 지정하여 할 수 있다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J12:0" id="J12:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0012', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690697', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001200" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="12:0:001200:94690697" /> <span class="bl"><label for="Y001200"> 제12조(관리기관의 분임 및 대리) </label> </span> ① 각 중앙관서의 장은 물품관리관의 사무의 일부를 분장하는 공무원을, 물품관리관은 물품출납공무원의 사무의 일부를 분장하는 공무원을 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58489');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 각각 둘 수 있다. </p>
+       <p class="pty1_de2_1">② 각 중앙관서의 장은 물품관리관이 부득이한 사유로 직무를 수행할 수 없을 때에는 그 사무를 대리하는 공무원을, 물품관리관은 물품출납공무원 또는 물품운용관이 부득이한 사유로 직무를 수행할 수 없을 때에는 그 사무를 대리하는 공무원을 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58490');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 각각 지정할 수 있다. <span class="sfon">&lt;개정 2020. 6. 9.&gt;</span> </p> 
+       <p class="pty1_de2_1">③ 제1항과 제2항에 따라 각 중앙관서의 장이나 물품관리관이 공무원을 두거나 지정할 경우에는 특정한 직위를 지정하여 할 수 있다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J13:0" id="J13:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0013', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690699', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001300" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="13:0:001300:94690699" /> <span class="bl"><label for="Y001300"> 제13조(지방자치단체의 장 등에 대한 위임) </label> </span> 각 중앙관서의 장은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58491');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 그 소관 물품관리에 관한 사무를 지방자치단체의 장이나 그 소속 공무원에게 위임할 수 있다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J14:0" id="J14:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0014', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690701', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001400" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="14:0:001400:94690701" /> <span class="bl"><label for="Y001400"> 제14조 </label> </span> <input type="hidden" id="delJo94690701" value="삭제" /> 삭제 <span class="sfon">&lt;1995. 12. 29.&gt;</span> </p> 
+      </div> 
+     </div> 
+     <a name="pjuk:94690705" id="pjuk:94690705"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="001500" data-joseq="94690705">         제4장 물품의 관리 <span class="sfon">&lt;개정 2009. 3. 25.&gt;</span> </p> 
+     </div> 
+     <a name="pjuk:94690709" id="pjuk:94690709"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="001500" data-joseq="94690709">         제1절 통칙 <span class="sfon">&lt;개정 2009. 3. 25.&gt;</span> </p> 
+     </div> 
+     <a name="J15:0" id="J15:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0015', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690713', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001500" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="15:0:001500:94690713" /> <span class="bl"><label for="Y001500"> 제15조(물품수급관리계획) </label> </span> ① 조달청장은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58492');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 매년 물품수급관리계획 작성지침을 정하여 각 중앙관서의 장에게 통보하여야 한다. 이 경우 중앙관서별 지침을 따로 정할 수 있다. </p>
+       <p class="pty1_de2_1">② 각 중앙관서의 장은 제1항의 물품수급관리계획 작성지침에 따라 매년 그 소관 물품의 취득ㆍ보관ㆍ사용 및 처분에 관한 계획(이하 “물품수급관리계획”이라 한다)을 수립하여 조달청장에게 제출하여야 한다. </p> 
+       <p class="pty1_de2_1">③ 조달청장은 제2항에 따라 제출된 물품수급관리계획을 종합한 정부종합물품수급관리계획을 작성하여 재정경제부장관에게 제출하여야 한다. <span class="sfon">&lt;개정 2025. 10. 1.&gt;</span> </p> 
+       <p class="pty1_de2_1">④ 각 중앙관서의 장은 물품수급관리계획에 따라 그 소관 물품을 관리하여야 한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J16:0" id="J16:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0016', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690717', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:joDelegatePop('276107', '0016', '00', '010102');return false; " style="text-decoration: none;" title="위임행정규칙 팝업으로 이동"> <img src="images/button/btn_entrust3_2.gif" alt="위임행정규칙버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001600" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="16:0:001600:94690717" /> <span class="bl"><label for="Y001600"> 제16조(물품의 정수관리) </label> </span> ① 조달청장은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58493');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 주요 물품의 정수책정기준(定數策定基準)을 <a href="#AJAX" title="팝업으로 이동" class="delegatedAdmRul_link" onclick="javascript:joDelegatePop('276107','0016','00','010102','DEG','정하여','61585');">정하여</a> 각 중앙관서의 장에게 통보하여야 한다. 다만, 국회ㆍ대법원 및 헌법재판소 소관 주요 물품의 정수책정기준은 해당 중앙관서의 장이 따로 정할 수 있다. </p>
+       <p class="pty1_de2_1">② 물품관리관은 소속 중앙관서의 장의 승인을 받아 주요 물품과 그 밖에 필요한 물품에 대하여 정수를 정하여 관리하여야 한다. 이 경우 주요 물품에 대하여는 제1항에 따른 정수책정기준에 따라 정수를 정하여야 한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <div class="rule_area"> 
+        <div class="btn_rule"> 
+         <a href="javascript:viewDelegatedAdmRul('001600', '276107', '0016', '00', '010102')"><img id="delegatedAdmRul_img_001600" src="images/common/btn_rule_view.gif" title="위임행정규칙" alt="위임행정규칙" /></a> 
+        </div> 
+        <div id="delegated_001600" class="rule_box" style="display: none;"></div> 
+       </div> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J16:2" id="J16:2"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0016', '02' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690721', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:joDelegatePop('276107', '0016', '02', '010102');return false; " style="text-decoration: none;" title="위임행정규칙 팝업으로 이동"> <img src="images/button/btn_entrust3_2.gif" alt="위임행정규칙버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001602" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="16:2:001602:94690721" /> <span class="bl"><label for="Y001602"> 제16조의2(물품의 내용연수) </label> </span> ① 조달청장은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58494');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 각 중앙관서(그 소속 기관을 포함한다)에서 공통적으로 사용하며 관리가 필요한 물품에 대한 내용연수(耐用年數)를 <a href="#AJAX" title="팝업으로 이동" class="delegatedAdmRul_link" onclick="javascript:joDelegatePop('276107','0016','02','010102','DEG','정하여','17788');">정하여</a> 각 중앙관서의 장에게 통보하여야 한다. </p>
+       <p class="pty1_de2_1">② 각 중앙관서의 장은 제1항에 따라 내용연수가 <a href="#AJAX" title="팝업으로 이동" class="delegatedAdmRul_link" onclick="javascript:joDelegatePop('276107','0016','02','010102','DEG','정하여','17789');">정하여</a>지지 아니한 물품에 대하여 내용연수를 <a href="#AJAX" title="팝업으로 이동" class="delegatedAdmRul_link" onclick="javascript:joDelegatePop('276107','0016','02','010102','DEG','정하여','17789');">정하여</a> 운영할 수 있다. 이 경우 조달청장에게 통보하여야 한다. </p> 
+       <p class="pty1_de2_1">③ 각 중앙관서의 장은 그 관서의 특수한 사정으로 제1항에 따라 정하여진 내용연수를 적용하기 곤란한 경우에는 조달청장과 협의하여 내용연수를 조정할 수 있다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[본조신설 2009. 3. 25.]</span> </p> 
+       <div class="rule_area"> 
+        <div class="btn_rule"> 
+         <a href="javascript:viewDelegatedAdmRul('001602', '276107', '0016', '02', '010102')"><img id="delegatedAdmRul_img_001602" src="images/common/btn_rule_view.gif" title="위임행정규칙" alt="위임행정규칙" /></a> 
+        </div> 
+        <div id="delegated_001602" class="rule_box" style="display: none;"></div> 
+       </div> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J17:0" id="J17:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0017', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690727', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001700" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="17:0:001700:94690727" /> <span class="bl"><label for="Y001700"> 제17조 </label> </span> <input type="hidden" id="delJo94690727" value="삭제" /> 삭제 <span class="sfon">&lt;1995. 12. 29.&gt;</span> </p> 
+      </div> 
+     </div> 
+     <a name="J18:0" id="J18:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0018', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690731', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001800" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="18:0:001800:94690731" /> <span class="bl"><label for="Y001800"> 제18조(재고관리) </label> </span> 각 중앙관서의 장은 사용빈도가 높거나 재고(在庫)를 유지할 필요가 있는 물품에 대하여는 재고를 적정하게 유지할 수 있도록 재고관리기준을 정하여 관리하여야 한다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J19:0" id="J19:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0019', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690735', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y001900" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="19:0:001900:94690735" /> <span class="bl"><label for="Y001900"> 제19조(재물조사) </label> </span> ① 각 중앙관서의 장은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58495');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 연 1회 그 소관 물품에 대한 정기재물조사(定期在物調査)를 실시하여야 하고, 필요하다고 인정하면 정기재물조사 외에 수시로 재물조사를 실시할 수 있다. </p>
+       <p class="pty1_de2_1">② 조달청장은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58496');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 각 중앙관서의 장의 소관 물품에 대한 특별재물조사를 실시할 수 있다. </p> 
+       <p class="pty1_de2_1">③ 각 중앙관서의 장은 제1항에 따른 정기재물조사의 보고서를 조달청장에게 제출하여야 한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J20:0" id="J20:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0020', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690739', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002000" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="20:0:002000:94690739" /> <span class="bl"><label for="Y002000"> 제20조(재물조정) </label> </span> 각 중앙관서의 장은 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740807','JO','');" href="javascript:;">제19조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740811','JO','');" href="javascript:;">제1항</a> 및 <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740809','JO','');" href="javascript:;">제2항</a>에 따른 재물조사 결과 물품의 증감(增減)이 발견된 경우 그 원인이 사무상 착오라는 것이 명백하면 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58497');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 이를 조정할 수 있다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J21:0" id="J21:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0021', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690741', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002100" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="21:0:002100:94690741" /> <span class="bl"><label for="Y002100"> 제21조(물품관리운용보고서의 작성) </label> </span> ① 각 중앙관서의 장은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58498');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 그 소관 물품에 관하여 물품관리운용보고서를 작성하여 다음 연도 2월 20일까지 조달청장에게 제출하여야 하며, 조달청장은 이를 통합하여 3월 10일까지 재정경제부장관에게 제출하여야 한다. <span class="sfon">&lt;개정 2025. 10. 1.&gt;</span> </p>
+       <p class="pty1_de2_1">② 제1항에 따른 물품관리운용보고서에 포함될 내용은 다음 각 호와 같다. </p> 
+       <p class="pty1_de2h">1. 물품의 취득 및 처분 현황 </p> 
+       <p class="pty1_de2h">2. 소관별ㆍ품종별ㆍ회계별 물품 현황 </p> 
+       <p class="pty1_de2h">3. 그 밖에 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58499');" href="javascript:;">대통령령</a>으로 정하는 물품의 효율적 관리를 위하여 필요하다고 인정되는 사항 </p> 
+       <p class="pty1_de2_1">③ 재정경제부장관은 제1항의 물품관리운용보고서를 다음 연도 4월 10일까지 감사원에 제출하여 검사를 받아야 한다. <span class="sfon">&lt;개정 2025. 10. 1.&gt;</span> </p> 
+       <p class="pty1_de2_1">④ 재정경제부장관은 제3항에 따라 감사원의 검사를 받은 물품관리운용보고서와 감사원의 검사보고서를 다음 연도 5월 31일까지 국회에 제출하여야 한다. <span class="sfon">&lt;개정 2025. 10. 1.&gt;</span> </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J22:0" id="J22:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0022', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690747', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002200" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="22:0:002200:94690747" /> <span class="bl"><label for="Y002200"> 제22조(관리전환) </label> </span> ① 물품관리관은 물품의 효율적인 사용 및 처분을 위하여 필요하면 그 소관 물품을 다른 물품관리관의 소관으로 전환(이하 “관리전환”이라 한다)할 수 있다. 다만, 다른 중앙관서 소관 물품으로의 관리전환은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58500');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 소속 중앙관서의 장의 승인을 받아야 한다. </p>
+       <p class="pty1_de2_1">② 물품관리관은 회계 상호 간의 관리전환 중 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58528');" href="javascript:;">대통령령</a>으로 정하는 관리전환의 경우 외에는 유상(有償)으로 정리하여야 한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J23:0" id="J23:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0023', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690749', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+       <li><a href="javascript:;" onclick="javascript:joDelegatePop('276107', '0023', '00', '010102');return false; " style="text-decoration: none;" title="위임행정규칙 팝업으로 이동"> <img src="images/button/btn_entrust3_2.gif" alt="위임행정규칙버튼" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002300" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="23:0:002300:94690749" /> <span class="bl"><label for="Y002300"> 제23조(물품의 정비) </label> </span> ① 각 중앙관서의 장은 주요 정비대상물품을 선정하고 그 정비기준을 정하여야 한다. 이 경우 <a href="#AJAX" title="팝업으로 이동" class="delegatedAdmRul_link" onclick="javascript:joDelegatePop('276107','0023','00','010102','DEG','조달청장이 정한','5465');">조달청장이 정한</a> 정비기준이 있으면 이에 따라 정하여야 한다. </p>
+       <p class="pty1_de2_1">② 각 중앙관서의 장은 제1항의 정비기준에 따라 주요 정비대상물품을 정비하여야 한다. </p> 
+       <p class="pty1_de2_1">③ 조달청장은 제1항에 따라 선정된 주요 정비대상물품을 조달청에서 정비할 수 있다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <div class="rule_area"> 
+        <div class="btn_rule"> 
+         <a href="javascript:viewDelegatedAdmRul('002300', '276107', '0023', '00', '010102')"><img id="delegatedAdmRul_img_002300" src="images/common/btn_rule_view.gif" title="위임행정규칙" alt="위임행정규칙" /></a> 
+        </div> 
+        <div id="delegated_002300" class="rule_box" style="display: none;"></div> 
+       </div> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J24:0" id="J24:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0024', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690753', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002400" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="24:0:002400:94690753" /> <span class="bl"><label for="Y002400"> 제24조(표준서식) </label> </span> 물품관리관ㆍ물품운용관 및 물품출납공무원(<a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740887','JO','');" href="javascript:;">제12조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740885','JO','');" href="javascript:;">제1항</a>에 따라 그 사무의 일부를 분장하는 공무원을 포함한다. 이하 같다)은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58529');" href="javascript:;">대통령령</a>으로 정하는 표준서식(전산처리에 필요한 입ㆍ출력자료서식을 포함한다. 이하 같다)에 물품관리에 필요한 사항을 기록ㆍ유지하여야 한다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J25:0" id="J25:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0025', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690755', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002500" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="25:0:002500:94690755" /> <span class="bl"><label for="Y002500"> 제25조(물품관리사무의 전산화) </label> </span> 각 중앙관서의 장은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58530');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 물품관리에 관한 사무를 전산화하여 물품을 효율적으로 관리하여야 한다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J26:0" id="J26:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0026', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690759', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002600" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="26:0:002600:94690759" /> <span class="bl"><label for="Y002600"> 제26조(물품관리종사공무원의 주의의무) </label> </span> 물품관리에 관한 사무에 종사하는 공무원은 이 법과 그 밖의 물품관리에 관한 법령을 준수하는 것 외에 선량한 관리자의 주의로써 사무에 종사하여야 한다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J27:0" id="J27:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0027', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690763', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002700" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="27:0:002700:94690763" /> <span class="bl"><label for="Y002700"> 제27조(물품관리종사공무원의 행위의 제한) </label> </span> ① 물품관리에 관한 사무에 종사하는 공무원은 그 취급하는 물품을 국가로부터 양수(讓受)할 수 없다. 다만, <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58531');" href="javascript:;">대통령령</a>으로 정한 물품의 경우에는 그러하지 아니하다. </p>
+       <p class="pty1_de2_1">② 제1항을 위반하여 행한 행위는 그 효력이 없다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:94690769" id="pjuk:94690769"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="002800" data-joseq="94690769">         제2절 취득 <span class="sfon">&lt;개정 2009. 3. 25.&gt;</span> </p> 
+     </div> 
+     <a name="J28:0" id="J28:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0028', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690771', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002800" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="28:0:002800:94690771" /> <span class="bl"><label for="Y002800"> 제28조(취득) </label> </span> ① 물품관리관은 물품수급관리계획에 정하여진 물품에 대하여는 그 계획의 범위에서, 그 밖의 물품에 대하여는 필요할 때마다 계약담당공무원에게 물품의 취득에 관한 필요한 조치를 할 것을 청구하여야 한다. </p>
+       <p class="pty1_de2_1">② 계약담당공무원은 제1항에 따른 청구가 있으면 예산의 범위에서 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58532');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 해당 물품을 취득하기 위한 필요한 조치를 하여야 한다. </p> 
+       <p class="pty1_de2_1">③ 물품은 중앙관서의 장 또는 그 위임을 받은 공무원이 지명하는 관계 공무원이나 기술자의 검수(檢受)를 받지 아니하고는 취득할 수 없다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J29:0" id="J29:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0029', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690773', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y002900" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="29:0:002900:94690773" /> <span class="bl"><label for="Y002900"> 제29조(취득의 제한) </label> </span> 물품관리관은 물품을 구매하려는 경우 다른 물품관리관이 관리전환을 하기 위하여 동일한 품명의 물품에 대한 다른 기관의 취득의사를 조회 중이고 그 물품으로 사업목적을 달성할 수 있을 것으로 판단되는 경우에는 그 조회 중인 물품을 관리전환받아야 한다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:94690777" id="pjuk:94690777"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="003000" data-joseq="94690777">         제3절 보관 <span class="sfon">&lt;개정 2009. 3. 25.&gt;</span> </p> 
+     </div> 
+     <a name="J30:0" id="J30:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0030', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690779', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003000" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="30:0:003000:94690779" /> <span class="bl"><label for="Y003000"> 제30조(보관의 원칙) </label> </span> 물품은 항상 사용하거나 처분할 수 있도록 선량한 관리자의 주의로써 국가의 시설에 보관하여야 한다. 다만, 물품관리관이 국가의 시설에 보관하는 것이 물품의 사용이나 처분에 부적당하다고 인정하거나 그 밖에 특별한 사유가 있으면 국가 외의 자의 시설에 보관할 수 있다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J31:0" id="J31:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0031', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690781', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003100" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="31:0:003100:94690781" /> <span class="bl"><label for="Y003100"> 제31조(출납명령) </label> </span> ① 물품관리관은 물품을 출납하게 하려면 물품출납공무원에게 출납하여야 할 물품의 분류를 명백히 하여 그 출납을 명하여야 한다. </p>
+       <p class="pty1_de2_1">② 물품출납공무원은 제1항에 따른 명령이 없으면 물품을 출납할 수 없다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J32:0" id="J32:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0032', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690785', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003200" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="32:0:003200:94690785" /> <span class="bl"><label for="Y003200"> 제32조(사용할 수 없는 물품 등의 처리) </label> </span> ① 물품출납공무원은 보관 중인 물품(<a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740889','JO','');" href="javascript:;">제34조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740891','JO','');" href="javascript:;">제2항</a>에 따른 명령에 따라 반납된 물품은 제외한다) 중 사용할 수 없거나 수선 또는 개조가 필요한 물품이 있다고 인정하면 그 사실을 물품관리관에게 보고하여야 한다. </p>
+       <p class="pty1_de2_1">② 물품관리관은 제1항 또는 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740813','JO','');" href="javascript:;">제34조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740815','JO','');" href="javascript:;">제1항</a>에 따른 보고에 의하여 수선이나 개조가 필요한 물품이 있다고 인정하면 계약담당공무원이나 그 밖의 관계 공무원에게 그 수선이나 개조를 위한 필요한 조치를 할 것을 청구하여야 한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:94690791" id="pjuk:94690791"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="003300" data-joseq="94690791">         제4절 사용 <span class="sfon">&lt;개정 2009. 3. 25.&gt;</span> </p> 
+     </div> 
+     <a name="J33:0" id="J33:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0033', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690795', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003300" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="33:0:003300:94690795" /> <span class="bl"><label for="Y003300"> 제33조(사용) </label> </span> 물품관리관은 물품을 사용하게 하기 위하여 출납명령을 한 때에는 그 사용 목적을 명백히 하여 그 사실을 물품운용관에게 알려야 한다. 다만, 물품운용관의 요청에 따라 출납명령을 한 때에는 그러하지 아니하다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J34:0" id="J34:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0034', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690801', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003400" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="34:0:003400:94690801" /> <span class="bl"><label for="Y003400"> 제34조(사용 중인 물품의 반납) </label> </span> ① 물품운용관은 사용 중인 물품 중 사용할 필요가 없거나 사용할 수 없는 물품 또는 수선이나 개조가 필요한 물품이 있다고 인정하면 그 사실을 물품관리관에게 보고하여야 한다. </p>
+       <p class="pty1_de2_1">② 물품관리관은 제1항에 따른 보고를 받은 경우에는 그 사실 여부를 확인하여 그에 해당되는 물품이라는 것이 인정되면 물품운용관에게 그 물품의 반납을 명하여야 한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:94690807" id="pjuk:94690807"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="003500" data-joseq="94690807">         제5절 처분 <span class="sfon">&lt;개정 2009. 3. 25.&gt;</span> </p> 
+     </div> 
+     <a name="J35:0" id="J35:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0035', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690811', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003500" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="35:0:003500:94690811" /> <span class="bl"><label for="Y003500"> 제35조(불용의 결정 등) </label> </span> ① 물품관리관은 그 소관 물품 중 사용할 필요가 없거나 사용할 수 없는 물품이 있으면 그 물품에 대하여 불용의 결정을 하여야 한다. 다만, <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58533');" href="javascript:;">대통령령</a>으로 정하는 물품에 대하여는 소속 중앙관서의 장의 승인을 받아야 한다. </p>
+       <p class="pty1_de2_1">② 물품관리관은 제1항에 따라 불용의 결정을 한 물품(이하 “불용품”이라 한다)이 매각하기에 부적당하거나 매각하면 국가에 불리하다고 인정될 경우 또는 매각할 수 없는 경우에는 폐기할 수 있다. 다만, <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58534');" href="javascript:;">대통령령</a>으로 정하는 물품에 대하여는 소속 중앙관서의 장의 승인을 받아야 한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J35:2" id="J35:2"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0035', '02' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690815', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003502" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="35:2:003502:94690815" /> <span class="bl"><label for="Y003502"> 제35조의2(교환) </label> </span> 물품관리관은 물품을 효율적으로 관리하기 위하여 필요하면 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58535');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 국가 외의 자가 소유하고 있는 다른 물품과 교환할 수 있다. </p>
+       <p class="pty1_de2"> <span class="sfon">[본조신설 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J36:0" id="J36:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0036', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690819', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003600" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="36:0:003600:94690819" /> <span class="bl"><label for="Y003600"> 제36조(매각) </label> </span> ① 물품은 매각을 목적으로 한 물품이거나 불용품이 아니면 매각할 수 없다. </p>
+       <p class="pty1_de2_1">② 물품관리관은 제1항의 물품 중 매각을 목적으로 한 물품으로서 물품수급관리계획에 정하여진 물품에 대하여는 그 계획의 범위에서, 그 밖의 물품에 대하여는 필요할 때마다 계약담당공무원에게 매각에 관한 필요한 조치를 할 것을 청구하여야 한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J37:0" id="J37:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0037', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690821', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003700" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="37:0:003700:94690821" /> <span class="bl"><label for="Y003700"> 제37조(불용품 매각의 요청 등) </label> </span> ① 각 중앙관서의 장은 불용품 중 활용이 가능한 것은 조달청장에게 매각하여 줄 것을 요청할 수 있다. </p>
+       <p class="pty1_de2_1">② 각 중앙관서의 장은 활용이 가능한 불용품이 관리전환ㆍ매각 등을 통하여 처분되지 아니하는 경우에는 조달청장에게 무상(無償)으로 관리전환을 할 수 있다. </p> 
+       <p class="pty1_de2_1">③ 조달청장은 제2항에 따라 무상으로 관리전환받은 불용품을 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58536');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 보관ㆍ사용 및 처분하여야 한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J38:0" id="J38:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0038', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690823', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003800" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="38:0:003800:94690823" /> <span class="bl"><label for="Y003800"> 제38조(불용품의 양여) </label> </span> ① 각 중앙관서의 장은 불용품의 활용을 위하여 필요하면 해당 물품을 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58537');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 지방자치단체, <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1031740817','ALLJO','');" href="javascript:;">「공공기관의 운영에 관한 법률」</a>에 따른 공공기관, 교육ㆍ연구기관, 국가보훈단체 또는 그 밖의 비영리단체에 무상으로 양여할 수 있다. </p>
+       <p class="pty1_de2_1">② 제1항의 교육ㆍ연구기관, 국가보훈단체 및 비영리단체의 범위는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58538');" href="javascript:;">대통령령</a>으로 정한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J39:0" id="J39:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0039', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690825', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y003900" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="39:0:003900:94690825" /> <span class="bl"><label for="Y003900"> 제39조(매각의 특례) </label> </span> 각 중앙관서의 장이나 조달청장은 매각을 목적으로 한 물품이나 불용품을 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1031740819','ALLJO','');" href="javascript:;">「국가를 당사자로 하는 계약에 관한 법률」</a>에도 불구하고 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58539');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 경매 또는 수의계약에 의하여 매각할 수 있다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J40:0" id="J40:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0040', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690827', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004000" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="40:0:004000:94690827" /> <span class="bl"><label for="Y004000"> 제40조(처분물품의 회계처리) </label> </span> ① 조달청장은 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740831','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740833','JO','');" href="javascript:;">제1항</a>에 따라 매각을 요청받은 불용품을 매각하면 그 매각대금을 불용품의 매각을 요청한 중앙관서의 세입으로 납부하여야 한다. </p>
+       <p class="pty1_de2_1">② 조달청장에게 불용품의 매각을 요청한 중앙관서의 장은 해당 불용품이 매각되면 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58540');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 이에 드는 수수료를 지급하여야 한다. </p> 
+       <p class="pty1_de2_1">③ 조달청장은 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740821','JO','');" href="javascript:;">제37조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740823','JO','');" href="javascript:;">제2항</a>에 따라 무상으로 관리전환받은 불용품을 매각한 경우 그 매각대금에서 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58541');" href="javascript:;">대통령령</a>으로 정하는 비용을 뺀 금액은 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1031740825','ALLJO','');" href="javascript:;">「정부기업예산법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740827','JO','');" href="javascript:;">제3조</a><a title="팝업으로 이동" class="link sfon4" onclick="javascript:fncLsLawPop('1031740829','JO','');" href="javascript:;">제4호</a>에 따른 조달특별회계의 세입으로 한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J41:0" id="J41:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0041', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690829', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004100" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="41:0:004100:94690829" /> <span class="bl"><label for="Y004100"> 제41조(대부의 제한) </label> </span> ① 물품은 대부를 목적으로 한 물품이거나 대부하여도 국가의 사업 또는 사무에 지장이 없다고 인정되는 물품이 아니면 대부할 수 없다. </p>
+       <p class="pty1_de2_1">② 물품을 대부하면 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58299');" href="javascript:;">대통령령</a>으로 정하는 요율에 따라 대부료를 징수한다. 다만, <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58300');" href="javascript:;">대통령령</a>으로 정하는 기관ㆍ단체에 대하여는 그 대부료를 면제할 수 있다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J42:0" id="J42:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0042', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690831', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004200" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="42:0:004200:94690831" /> <span class="bl"><label for="Y004200"> 제42조(출자 등의 제한) </label> </span> 물품은 법률에 따르지 아니하고는 출자를 목적으로 하거나 이에 사권(私權)을 설정할 수 없다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:94690833" id="pjuk:94690833"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="004300" data-joseq="94690833">         제6절 자연감모와 물품의 관급 <span class="sfon">&lt;개정 2009. 3. 25.&gt;</span> </p> 
+     </div> 
+     <a name="J43:0" id="J43:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0043', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690835', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004300" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="43:0:004300:94690835" /> <span class="bl"><label for="Y004300"> 제43조(자연감모) </label> </span> ① 물품의 장기보관이나 운송, 그 밖의 불가피한 사유로 인하여 생기는 감모(減耗)는 자연감모로 하여 정리할 수 있다. </p>
+       <p class="pty1_de2_1">② 자연감모로 하여 정리할 수 있는 물품의 종류ㆍ품명 및 자연감모율에 관하여는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58301');" href="javascript:;">대통령령</a>으로 정한다. </p> 
+       <p class="pty1_de2_1">③ 각 중앙관서의 장은 그 소관 물품에 자연감모가 생기면 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58302');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 감사원에 통보하여야 한다. </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J44:0" id="J44:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0044', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690837', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004400" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="44:0:004400:94690837" /> <span class="bl"><label for="Y004400"> 제44조(물품의 관급) </label> </span> 물품은 법률에 따른 계약에 의하지 아니하고는 공사(工事)ㆍ제조, 그 밖의 계약자에게 관급(官給)할 수 없다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="pjuk:94690839" id="pjuk:94690839"></a> 
+     <div class="pgroup" style="padding-bottom: 0px; margin-bottom: 5px;"> 
+      <p class="gtit" style="padding-top: 5px; margin-bottom: 0px;" data-joidfull="004500" data-joseq="94690839">         제5장 보칙 <span class="sfon">&lt;개정 2009. 3. 25.&gt;</span> </p> 
+     </div> 
+     <a name="J45:0" id="J45:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0045', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690841', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004500" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="45:0:004500:94690841" /> <span class="bl"><label for="Y004500"> 제45조(물품관리종사공무원의 책임) </label> </span> 물품관리관ㆍ물품운용관ㆍ물품출납공무원 및 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740835','JO','');" href="javascript:;">제12조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740837','JO','');" href="javascript:;">제2항</a>에 따라 그 사무를 대리하는 공무원과 물품을 사용하는 공무원의 책임에 관하여는 따로 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('147141');" href="javascript:;">법률</a>로 정한다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J46:0" id="J46:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0046', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690843', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004600" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="46:0:004600:94690843" /> <span class="bl"><label for="Y004600"> 제46조(망실ㆍ훼손된 물품의 처리) </label> </span> 각 중앙관서의 장은 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740845','JO','');" href="javascript:;">제19조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740847','JO','');" href="javascript:;">제1항</a> 및 <a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740849','JO','');" href="javascript:;">제2항</a>에 따른 재물조사 결과 물품이 없어지거나 물품이 훼손(毁損)된 것이 발견되면 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58303');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1031740839','ALLJO','');" href="javascript:;">「회계관계직원 등의 책임에 관한 법률」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740841','JO','');" href="javascript:;">제6조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740843','JO','');" href="javascript:;">제1항</a>에 따른 변상명령을 할 수 있다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J47:0" id="J47:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0047', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690845', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004700" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="47:0:004700:94690845" /> <span class="bl"><label for="Y004700"> 제47조(준용규정) </label> </span> 이 법에 따른 물품이 아닌 동산(<a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740895','JO','');" href="javascript:;">제2조</a><a title="팝업으로 이동" class="link sfon3" onclick="javascript:fncLsLawPop('1031740893','JO','');" href="javascript:;">제1항</a> 각 호에 해당하는 동산은 제외한다) 중 다음 각 호의 동산에 관하여는 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740853','JO','');" href="javascript:;">제7조부터 제10조</a>까지, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740871','JO','');" href="javascript:;">제12조</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740869','JO','');" href="javascript:;">제13조</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740863','JO','');" href="javascript:;">제24조</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740865','JO','');" href="javascript:;">제26조</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740859','JO','');" href="javascript:;">제27조</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740851','JO','');" href="javascript:;">제30조</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740857','JO','');" href="javascript:;">제31조</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740855','JO','');" href="javascript:;">제42조</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740867','JO','');" href="javascript:;">제45조</a>, <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740861','JO','');" href="javascript:;">제48조</a> 및 <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740873','JO','');" href="javascript:;">제49조</a>를 준용한다. </p>
+       <p class="pty1_de2_1"> </p> 
+       <p class="pty1_de2h">1. 국가가 국가 외의 자로부터 기탁받은 동산. 다만, 통상우편물은 제외한다. </p> 
+       <p class="pty1_de2h">2. 법령에 따라 수사(搜査) 등을 하기 위하여 증거물로서 보관된 동산 </p> 
+       <p class="pty1_de2h">3. 법령에 따라 통고처분 또는 국세 체납처분 등을 하기 위하여 압수하거나 압류한 동산 </p> 
+       <p class="pty1_de2h">4. 그 밖에 각 중앙관서의 장이 지정하는 동산 </p> 
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J48:0" id="J48:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0048', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690847', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004800" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="48:0:004800:94690847" /> <span class="bl"><label for="Y004800"> 제48조(검사) </label> </span> 각 중앙관서의 장은 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58304');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 정기적으로 물품관리에 관한 검사를 하여야 하고, 물품관리관ㆍ물품운용관 또는 물품출납공무원이 교체된 경우나 그 밖에 필요한 경우에는 수시로 그 소관 물품의 관리에 관하여 검사하여야 한다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <a name="J49:0" id="J49:0"></a> 
+     <div class="pgroup"> 
+      <ul class="lawico01"> 
+       <li><a title="조문체계도 팝업으로 이동" style="text-decoration: none;" onclick="javascript:joStmdPop('276107', '0049', '00' );return false; " href="#AJAX"> <img alt="조문체계도버튼" src="/LSW/images/button/btn_jostmdico.gif" /> </a></li> 
+       <li><a title="연혁 팝업으로 이동" style="text-decoration: none;" onclick="javascript:fJoHstShow(this, '001595', '276107', '94690849', '010202');return false;" href="#AJAX"> <img alt="연혁" src="/LSW/images/button/btn_year3.gif" /> </a></li> 
+      </ul> 
+      <div class="lawcon"> 
+       <p class="pty1_p4"> <input name="joNoList" id="Y004900" style="vertical-align: middle;" onclick="javascript:getJoSelectLayer(this,'');" type="checkbox" value="49:0:004900:94690849" /> <span class="bl"><label for="Y004900"> 제49조(적용배제) </label> </span> <a title="팝업으로 이동" class="link sfon1" onclick="javascript:fncLsLawPop('1031740875','ALLJO','');" href="javascript:;">「국고금관리법」</a> <a title="팝업으로 이동" class="link sfon2" onclick="javascript:fncLsLawPop('1031740877','JO','');" href="javascript:;">제24조</a>에 따른 관서운영경비로써 취득한 물품과 그 밖에 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58305');" href="javascript:;">대통령령</a>으로 정한 물품의 관리에 관하여는 <a title="팝업으로 이동" class="link" onclick="javascript:fncLsPttnLinkPop('58306');" href="javascript:;">대통령령</a>으로 정하는 바에 따라 이 법의 일부를 적용하지 아니할 수 있다. </p>
+       <p class="pty1_de2"> <span class="sfon">[전문개정 2009. 3. 25.]</span> </p> 
+       <p></p> 
+      </div> 
+     </div> 
+     <!-- 조문정보 --> 
+     <!-- 부칙 영역 끝 --> 
+     <br /> 
+     <div id="arDivArea"> 
+      <a name="arArea"></a> 
+      <a name="J12003117" id="J12003117"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <a class="nun" onclick="javascript:arView('ar12003117','<법률 제3947호, 1987. 11. 28.>'); return false;" href="#AJAX"> <img id="ar12003117btn" style="vertical-align: middle;" alt="부칙 <법률 제3947호, 1987. 11. 28.>조문목록 접기" src="/LSW/images/button/btn_cocl.gif" /> </a> <input name="arInf" id="chk12003117" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제3947호, 1987. 11. 28.>체크박스 " value="12003117" /> <a class="nun" onclick="javascript:arView('ar12003117','<법률 제3947호, 1987. 11. 28.>'); return false;" href="#AJAX"> <label for="chk12003117"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제3947호, 1987. 11. 28.&gt;</span> </a> <a class="nun" onclick="javascript:arView('ar12003117','<법률 제3947호, 1987. 11. 28.>');return false;" href="#AJAX"> <img id="ar12003117MrBtn" style="vertical-align: middle;" alt="부칙 <법률 제3947호, 1987. 11. 28.>보기" src="/LSW/images/button/btn_more_bu.gif" /> </a> </p> 
+       <p class="pty3_dep1"><span class="bl">제1조 (시행일)</span> 이 법은 공포후 6월이 경과한 날로부터 시행한다.</p>
+       <div id="ar12003117">
+        <p class="pty3_dep1"><span class="bl">제2조 (다른 법률의 개정)</span> ①국가채권관리법중 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제19조제3항중 “물품관리법 제41조”를 “물품관리법 제47조”로 하고, “동법 제11조”를 “동법 제10조”로 하며, “동법 제26조”를 “동법 제31조”로 한다.</p>
+        <p class="pty3_dep2"> ②군수품관리법중 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제4조중 “물품관리법 제10조제4항ㆍ제11조 내지 제13조ㆍ제15조ㆍ제20조 내지 제25조ㆍ제28조ㆍ제29조ㆍ제31조ㆍ제33조 및 제35조”를 “물품관리법 제7조ㆍ제9조제3항ㆍ제10조 내지 제12조ㆍ제26조 내지 제28조ㆍ제30조ㆍ제32조 내지 제34조ㆍ제36조ㆍ제42조 및 제44조”로 한다.</p>
+        <p class="pty3_dep2"> 제8조중 “물품관리법 제11조와 제12조”를 “물품관리법 제10조와 제11조”로 한다.</p>
+        <p class="pty3_dep2"> 제10조제3항중 “물품관리법 제19조제3항”을 “물품관리법 제22조제3항”으로 한다.</p>
+        <p class="pty3_dep2"> 제11조중 “물품관리법 제22조”를 “물품관리법 제28조”로 한다.</p>
+        <p class="pty3_dep2"> ③문화재보호법중 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제50조중 “물품관리법 제15조”를 “물품관리법 제7조”로 한다.</p>
+       </div> 
+      </div> 
+      <a name="J12003119" id="J12003119"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <a class="nun" onclick="javascript:arView('ar12003119','<법률 제4408호, 1991. 11. 30.>'); return false;" href="#AJAX"> <img id="ar12003119btn" style="vertical-align: middle;" alt="부칙 <법률 제4408호, 1991. 11. 30.>조문목록 접기" src="/LSW/images/button/btn_cocl.gif" /> </a> <input name="arInf" id="chk12003119" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제4408호, 1991. 11. 30.>체크박스 " value="12003119" /> <a class="nun" onclick="javascript:arView('ar12003119','<법률 제4408호, 1991. 11. 30.>'); return false;" href="#AJAX"> <label for="chk12003119"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제4408호, 1991. 11. 30.&gt;</span> </a> <a class="nun" onclick="javascript:fncArLawPop('헌법재판소법', '19911130', '04408');" href="#AJAX"> <span class="sfon">(헌법재판소법) </span> </a> <a class="nun" onclick="javascript:arView('ar12003119','<법률 제4408호, 1991. 11. 30.>');return false;" href="#AJAX"> <img id="ar12003119MrBtn" style="vertical-align: middle;" alt="부칙 <법률 제4408호, 1991. 11. 30.>보기" src="/LSW/images/button/btn_more_bu.gif" /> </a> </p> 
+       <p class="pty3_dep1"><span class="bl">제1조 (시행일)</span> 이 법은 공포한 날부터 시행한다.</p>
+       <div id="ar12003119">
+        <p class="pty3_dep1"><span class="bl">제2조</span> 생략</p>
+        <p class="pty3_dep1"><span class="bl">제3조 (다른 법률의 개정)</span> ①내지 ⑥생략</p>
+        <p class="pty3_dep2"> ⑦물품관리법중 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제16조제1항 단서중 “국회와 대법원”을 “국회ㆍ대법원 및 헌법재판소”로 한다.</p>
+        <p class="pty3_dep2"> ⑧생략</p>
+       </div> 
+      </div> 
+      <a name="J12003121" id="J12003121"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <a class="nun" onclick="javascript:arView('ar12003121','<법률 제4868호, 1995. 1. 5.>'); return false;" href="#AJAX"> <img id="ar12003121btn" style="vertical-align: middle;" alt="부칙 <법률 제4868호, 1995. 1. 5.>조문목록 접기" src="/LSW/images/button/btn_cocl.gif" /> </a> <input name="arInf" id="chk12003121" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제4868호, 1995. 1. 5.>체크박스 " value="12003121" /> <a class="nun" onclick="javascript:arView('ar12003121','<법률 제4868호, 1995. 1. 5.>'); return false;" href="#AJAX"> <label for="chk12003121"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제4868호, 1995. 1. 5.&gt;</span> </a> <a class="nun" onclick="javascript:fncArLawPop('국가를당사자로하는계약에관한법률', '19950105', '04868');" href="#AJAX"> <span class="sfon">(국가를당사자로하는계약에관한법률) </span> </a> <a class="nun" onclick="javascript:arView('ar12003121','<법률 제4868호, 1995. 1. 5.>');return false;" href="#AJAX"> <img id="ar12003121MrBtn" style="vertical-align: middle;" alt="부칙 <법률 제4868호, 1995. 1. 5.>보기" src="/LSW/images/button/btn_more_bu.gif" /> </a> </p> 
+       <p class="pty3_dep1"><span class="bl">제1조 (시행일)</span> 이 법은 공포후 6월이 경과한 날부터 시행한다. &lt;단서 생략&gt;</p>
+       <div id="ar12003121">
+        <p class="pty3_dep1"><span class="bl">제2조</span> 생략</p>
+        <p class="pty3_dep1"><span class="bl">제3조 (다른 법률의 개정)</span> ①생략</p>
+        <p class="pty3_dep2"> ②물품관리법중 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제39조중 “예산회계법”을 “국가를당사자로하는계약에관한법률”로 한다.</p>
+        <p class="pty3_dep2"> ③내지 ⑥생략</p>
+        <p class="pty3_dep1"><span class="bl">제4조</span> 생략</p>
+       </div> 
+      </div> 
+      <a name="J12003123" id="J12003123"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <img id="ar12003123btn" style="vertical-align: middle;" alt="부칙<법률 제5048호, 1995. 12. 29.>조문목록 없음" src="/LSW/images/button/btn_dot.gif" /> <input name="arInf" id="chk12003123" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제5048호, 1995. 12. 29.>체크박스 " value="12003123" /> <a class="nun" onclick="javascript:arView('ar12003123','<법률 제5048호, 1995. 12. 29.>'); return false;" href="#AJAX"> <label for="chk12003123"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제5048호, 1995. 12. 29.&gt;</span> </a> </p> 
+       <p class="pty3_dep1">이 법은 1996년 3월 1일부터 시행한다.</p> 
+      </div> 
+      <a name="J12003125" id="J12003125"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <img id="ar12003125btn" style="vertical-align: middle;" alt="부칙<법률 제5454호, 1997. 12. 13.>조문목록 없음" src="/LSW/images/button/btn_dot.gif" /> <input name="arInf" id="chk12003125" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제5454호, 1997. 12. 13.>체크박스 " value="12003125" /> <a class="nun" onclick="javascript:arView('ar12003125','<법률 제5454호, 1997. 12. 13.>'); return false;" href="#AJAX"> <label for="chk12003125"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제5454호, 1997. 12. 13.&gt;</span> </a> <a class="nun" onclick="javascript:fncArLawPop('정부부처명칭등의변경에따른건축법등의정비에관한법률', '19971213', '05454');" href="#AJAX"> <span class="sfon">(정부부처명칭등의변경에따른건축법등의정비에관한법률) </span> </a> </p> 
+       <p class="pty3_dep1">이 법은 1998년 1월 1일부터 시행한다. &lt;단서 생략&gt;</p> 
+      </div> 
+      <a name="J12003127" id="J12003127"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <img id="ar12003127btn" style="vertical-align: middle;" alt="부칙<법률 제6077호, 1999. 12. 31.>조문목록 없음" src="/LSW/images/button/btn_dot.gif" /> <input name="arInf" id="chk12003127" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제6077호, 1999. 12. 31.>체크박스 " value="12003127" /> <a class="nun" onclick="javascript:arView('ar12003127','<법률 제6077호, 1999. 12. 31.>'); return false;" href="#AJAX"> <label for="chk12003127"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제6077호, 1999. 12. 31.&gt;</span> </a> </p> 
+       <p class="pty3_dep1">이 법은 2000년 1월 1일부터 시행한다.</p> 
+      </div> 
+      <a name="J12003129" id="J12003129"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <a class="nun" onclick="javascript:arView('ar12003129','<법률 제6461호, 2001. 4. 7.>'); return false;" href="#AJAX"> <img id="ar12003129btn" style="vertical-align: middle;" alt="부칙 <법률 제6461호, 2001. 4. 7.>조문목록 접기" src="/LSW/images/button/btn_cocl.gif" /> </a> <input name="arInf" id="chk12003129" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제6461호, 2001. 4. 7.>체크박스 " value="12003129" /> <a class="nun" onclick="javascript:arView('ar12003129','<법률 제6461호, 2001. 4. 7.>'); return false;" href="#AJAX"> <label for="chk12003129"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제6461호, 2001. 4. 7.&gt;</span> </a> <a class="nun" onclick="javascript:fncArLawPop('회계관계직원등의책임에관한법률', '20010407', '06461');" href="#AJAX"> <span class="sfon">(회계관계직원등의책임에관한법률) </span> </a> <a class="nun" onclick="javascript:arView('ar12003129','<법률 제6461호, 2001. 4. 7.>');return false;" href="#AJAX"> <img id="ar12003129MrBtn" style="vertical-align: middle;" alt="부칙 <법률 제6461호, 2001. 4. 7.>보기" src="/LSW/images/button/btn_more_bu.gif" /> </a> </p> 
+       <p class="pty3_dep1"><span class="bl">제1조 (시행일)</span> 이 법은 공포한 날부터 시행한다.</p>
+       <div id="ar12003129">
+        <p class="pty3_dep1"><span class="bl">제2조</span> 생략</p>
+        <p class="pty3_dep1"><span class="bl">제3조 (다른 법률의 개정)</span> ①생략</p>
+        <p class="pty3_dep2"> ②물품관리법중 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제46조중 “회계관계직원등의책임에관한법률 제5조제1항”을 “회계관계직원등의책임에관한법률 제6조제1항”으로 한다.</p>
+        <p class="pty3_dep2"> ③생략</p>
+        <p class="pty3_dep1"><span class="bl">제4조</span> 생략</p>
+       </div> 
+      </div> 
+      <a name="J12003131" id="J12003131"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <a class="nun" onclick="javascript:arView('ar12003131','<법률 제6836호, 2002. 12. 30.>'); return false;" href="#AJAX"> <img id="ar12003131btn" style="vertical-align: middle;" alt="부칙 <법률 제6836호, 2002. 12. 30.>조문목록 접기" src="/LSW/images/button/btn_cocl.gif" /> </a> <input name="arInf" id="chk12003131" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제6836호, 2002. 12. 30.>체크박스 " value="12003131" /> <a class="nun" onclick="javascript:arView('ar12003131','<법률 제6836호, 2002. 12. 30.>'); return false;" href="#AJAX"> <label for="chk12003131"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제6836호, 2002. 12. 30.&gt;</span> </a> <a class="nun" onclick="javascript:fncArLawPop('국고금관리법', '20021230', '06836');" href="#AJAX"> <span class="sfon">(국고금관리법) </span> </a> <a class="nun" onclick="javascript:arView('ar12003131','<법률 제6836호, 2002. 12. 30.>');return false;" href="#AJAX"> <img id="ar12003131MrBtn" style="vertical-align: middle;" alt="부칙 <법률 제6836호, 2002. 12. 30.>보기" src="/LSW/images/button/btn_more_bu.gif" /> </a> </p> 
+       <p class="pty3_dep1"><span class="bl">제1조 (시행일)</span> 이 법은 2003년 1월 1일부터 시행한다.</p>
+       <div id="ar12003131">
+        <p class="pty3_dep1"><span class="bl">제2조</span> 내지 제5조 생략</p>
+        <p class="pty3_dep1"><span class="bl">제6조 (다른 법률의 개정)</span> ①내지 ⑥생략</p>
+        <p class="pty3_dep2"> ⑦물품관리법중 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제49조중 “예산회계법 제69조의 규정에 의한 도급경비”를 “국고금관리법 제24조의 규정에 의한 관서운영경비”로 한다.</p>
+        <p class="pty3_dep2"> ⑧내지 ㉛생략</p>
+        <p class="pty3_dep1"><span class="bl">제7조</span> 생략</p>
+       </div> 
+      </div> 
+      <a name="J12003133" id="J12003133"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <a class="nun" onclick="javascript:arView('ar12003133','<법률 제8047호, 2006. 10. 4.>'); return false;" href="#AJAX"> <img id="ar12003133btn" style="vertical-align: middle;" alt="부칙 <법률 제8047호, 2006. 10. 4.>조문목록 접기" src="/LSW/images/button/btn_cocl.gif" /> </a> <input name="arInf" id="chk12003133" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제8047호, 2006. 10. 4.>체크박스 " value="12003133" /> <a class="nun" onclick="javascript:arView('ar12003133','<법률 제8047호, 2006. 10. 4.>'); return false;" href="#AJAX"> <label for="chk12003133"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제8047호, 2006. 10. 4.&gt;</span> </a> <a class="nun" onclick="javascript:fncArLawPop('기업예산회계법', '20061004', '08047');" href="#AJAX"> <span class="sfon">(기업예산회계법) </span> </a> <a class="nun" onclick="javascript:arView('ar12003133','<법률 제8047호, 2006. 10. 4.>');return false;" href="#AJAX"> <img id="ar12003133MrBtn" style="vertical-align: middle;" alt="부칙 <법률 제8047호, 2006. 10. 4.>보기" src="/LSW/images/button/btn_more_bu.gif" /> </a> </p> 
+       <p class="pty3_dep1"><span class="bl">제1조 (시행일)</span> 이 법은 2007년 1월 1일부터 시행한다.</p>
+       <div id="ar12003133">
+        <p class="pty3_dep1"><span class="bl">제2조 (다른 법률의 개정)</span> ①및 ②생략</p>
+        <p class="pty3_dep2"> ③물품관리법 일부를 다음과 같이 개정한다. </p>
+        <p class="pty3_dep2"> 제40조제3항 중 “기업예산회계법 제3조제5호의 규정에 의한 조달특별회계”를 “「기업예산회계법」 제3조제4호의 규정에 의한 조달특별회계”로 한다.</p>
+       </div> 
+      </div> 
+      <a name="J12003135" id="J12003135"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <a class="nun" onclick="javascript:arView('ar12003135','<법률 제8050호, 2006. 10. 4.>'); return false;" href="#AJAX"> <img id="ar12003135btn" style="vertical-align: middle;" alt="부칙 <법률 제8050호, 2006. 10. 4.>조문목록 접기" src="/LSW/images/button/btn_cocl.gif" /> </a> <input name="arInf" id="chk12003135" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제8050호, 2006. 10. 4.>체크박스 " value="12003135" /> <a class="nun" onclick="javascript:arView('ar12003135','<법률 제8050호, 2006. 10. 4.>'); return false;" href="#AJAX"> <label for="chk12003135"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제8050호, 2006. 10. 4.&gt;</span> </a> <a class="nun" onclick="javascript:fncArLawPop('국가재정법', '20061004', '08050');" href="#AJAX"> <span class="sfon">(국가재정법) </span> </a> <a class="nun" onclick="javascript:arView('ar12003135','<법률 제8050호, 2006. 10. 4.>');return false;" href="#AJAX"> <img id="ar12003135MrBtn" style="vertical-align: middle;" alt="부칙 <법률 제8050호, 2006. 10. 4.>보기" src="/LSW/images/button/btn_more_bu.gif" /> </a> </p> 
+       <p class="pty3_dep1"><span class="bl">제1조 (시행일)</span> 이 법은 2007년 1월 1일부터 시행한다. &lt;단서 생략&gt;</p>
+       <div id="ar12003135">
+        <p class="pty3_dep1"><span class="bl">제2조</span> 내지 제10조 생략</p>
+        <p class="pty3_dep1"><span class="bl">제11조 (다른 법률의 개정)</span> ①내지 ㉘생략</p>
+        <p class="pty3_dep2"> ㉙물품관리법 일부를 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제2조제2항 중 “예산회계법 제14조”를 “「국가재정법」 제6조”로 한다.</p>
+        <p class="pty3_dep2"> 제21조제1항 중 “2월말”을 “2월 20일”로, “4월 30일”을 “3월 10일”로 하고, 동조제2항 중 “6월 10일”을 “4월 10일”로, 동조제3항 중 “국회의 정기회에”를 “다음 연도 5월 31일까지 국회에”로 한다.</p>
+        <p class="pty3_dep2"> ㉚내지 &lt;59&gt;생략</p>
+        <p class="pty3_dep1"><span class="bl">제12조</span> 생략</p>
+       </div> 
+      </div> 
+      <a name="J12003137" id="J12003137"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <a class="nun" onclick="javascript:arView('ar12003137','<법률 제8852호, 2008. 2. 29.>'); return false;" href="#AJAX"> <img id="ar12003137btn" style="vertical-align: middle;" alt="부칙 <법률 제8852호, 2008. 2. 29.>조문목록 접기" src="/LSW/images/button/btn_cocl.gif" /> </a> <input name="arInf" id="chk12003137" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제8852호, 2008. 2. 29.>체크박스 " value="12003137" /> <a class="nun" onclick="javascript:arView('ar12003137','<법률 제8852호, 2008. 2. 29.>'); return false;" href="#AJAX"> <label for="chk12003137"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제8852호, 2008. 2. 29.&gt;</span> </a> <a class="nun" onclick="javascript:fncArLawPop('정부조직법', '20080229', '08852');" href="#AJAX"> <span class="sfon">(정부조직법) </span> </a> <a class="nun" onclick="javascript:arView('ar12003137','<법률 제8852호, 2008. 2. 29.>');return false;" href="#AJAX"> <img id="ar12003137MrBtn" style="vertical-align: middle;" alt="부칙 <법률 제8852호, 2008. 2. 29.>보기" src="/LSW/images/button/btn_more_bu.gif" /> </a> </p> 
+       <p class="pty3_dep1"><span class="bl">제1조 (시행일)</span> 이 법은 공포한 날부터 시행한다. 다만, ㆍㆍㆍ&lt;생략&gt;ㆍㆍㆍ, 부칙 제6조에 따라 개정되는 법률 중 이 법의 시행 전에 공포되었으나 시행일이 도래하지 아니한 법률을 개정한 부분은 각각 해당 법률의 시행일부터 시행한다.</p>
+       <div id="ar12003137">
+        <p class="pty3_dep1"><span class="bl">제2조</span> 부터 제5조까지 생략</p>
+        <p class="pty3_dep1"><span class="bl">제6조 (다른 법률의 개정)</span> ① 부터 ㉙ 까지 생략</p>
+        <p class="pty3_dep2"> ㉚ 물품관리법 일부를 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제7조제1항, 제15조제3항 및 제21조제1항ㆍ제2항 중 “재정경제부장관”을 각각 “기획재정부장관”으로 한다.</p>
+        <p class="pty3_dep2"> ㉛ 부터 &lt;760&gt; 까지 생략</p>
+        <p class="pty3_dep1"><span class="bl">제7조</span> 생략</p>
+       </div> 
+      </div> 
+      <a name="J12003139" id="J12003139"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <a class="nun" onclick="javascript:arView('ar12003139','<법률 제9280호,  2008. 12. 31.>'); return false;" href="#AJAX"> <img id="ar12003139btn" style="vertical-align: middle;" alt="부칙 <법률 제9280호,  2008. 12. 31.>조문목록 접기" src="/LSW/images/button/btn_cocl.gif" /> </a> <input name="arInf" id="chk12003139" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제9280호,  2008. 12. 31.>체크박스 " value="12003139" /> <a class="nun" onclick="javascript:arView('ar12003139','<법률 제9280호,  2008. 12. 31.>'); return false;" href="#AJAX"> <label for="chk12003139"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제9280호, 2008. 12. 31.&gt;</span> </a> <a class="nun" onclick="javascript:fncArLawPop('정부기업예산법', '20081231', '09280');" href="#AJAX"> <span class="sfon">(정부기업예산법) </span> </a> <a class="nun" onclick="javascript:arView('ar12003139','<법률 제9280호,  2008. 12. 31.>');return false;" href="#AJAX"> <img id="ar12003139MrBtn" style="vertical-align: middle;" alt="부칙 <법률 제9280호,  2008. 12. 31.>보기" src="/LSW/images/button/btn_more_bu.gif" /> </a> </p> 
+       <p class="pty3_dep1"><span class="bl">제1조(시행일)</span> 이 법은 2009년 1월 1일부터 시행한다.</p>
+       <div id="ar12003139">
+        <p class="pty3_dep1"><span class="bl">제2조</span> 부터 제4조까지 생략</p>
+        <p class="pty3_dep1"><span class="bl">제5조(다른 법률의 개정)</span> ① 부터 ③ 까지 생략</p>
+        <p class="pty3_dep2"> ④ 물품관리법 일부를 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제40조제3항 중 “「기업예산회계법」”을 “「정부기업예산법」”으로 한다.</p>
+        <p class="pty3_dep2"> ⑤ 부터 ⑨ 까지 생략</p>
+        <p class="pty3_dep1"><span class="bl">제6조</span> 생략</p>
+       </div> 
+      </div> 
+      <a name="J12003141" id="J12003141"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <a class="nun" onclick="javascript:arView('ar12003141','<법률 제9401호,  2009. 1. 30.>'); return false;" href="#AJAX"> <img id="ar12003141btn" style="vertical-align: middle;" alt="부칙 <법률 제9401호,  2009. 1. 30.>조문목록 접기" src="/LSW/images/button/btn_cocl.gif" /> </a> <input name="arInf" id="chk12003141" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제9401호,  2009. 1. 30.>체크박스 " value="12003141" /> <a class="nun" onclick="javascript:arView('ar12003141','<법률 제9401호,  2009. 1. 30.>'); return false;" href="#AJAX"> <label for="chk12003141"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제9401호, 2009. 1. 30.&gt;</span> </a> <a class="nun" onclick="javascript:fncArLawPop('국유재산법', '20090130', '09401');" href="#AJAX"> <span class="sfon">(국유재산법) </span> </a> <a class="nun" onclick="javascript:arView('ar12003141','<법률 제9401호,  2009. 1. 30.>');return false;" href="#AJAX"> <img id="ar12003141MrBtn" style="vertical-align: middle;" alt="부칙 <법률 제9401호,  2009. 1. 30.>보기" src="/LSW/images/button/btn_more_bu.gif" /> </a> </p> 
+       <p class="pty3_dep1"><span class="bl">제1조(시행일)</span> 이 법은 공포 후 6개월이 경과한 날부터 시행한다. &lt;단서 생략&gt;</p>
+       <div id="ar12003141">
+        <p class="pty3_dep1"><span class="bl">제2조</span> 부터 제9조까지 생략</p>
+        <p class="pty3_dep1"><span class="bl">제10조(다른 법률의 개정)</span> ① 부터 ㉚ 까지 생략</p>
+        <p class="pty3_dep2"> ㉛ 물품관리법 일부를 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제2조제1항제3호 중 “국유재산법 제3조제1항제1호 내지 제3호와 동조제3항의 규정에 의한”을 “「국유재산법」 제5조제1항제1호부터 제3호까지와 같은 조 제2항에 따른”으로 한다.</p>
+        <p class="pty3_dep2"> ㉜ 부터 &lt;86&gt; 까지 생략</p>
+        <p class="pty3_dep1"><span class="bl">제11조</span> 생략</p>
+       </div> 
+      </div> 
+      <a name="J12003143" id="J12003143"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <img id="ar12003143btn" style="vertical-align: middle;" alt="부칙<법률 제9516호, 2009. 3. 25.>조문목록 없음" src="/LSW/images/button/btn_dot.gif" /> <input name="arInf" id="chk12003143" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제9516호, 2009. 3. 25.>체크박스 " value="12003143" /> <a class="nun" onclick="javascript:arView('ar12003143','<법률 제9516호, 2009. 3. 25.>'); return false;" href="#AJAX"> <label for="chk12003143"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제9516호, 2009. 3. 25.&gt;</span> </a> </p> 
+       <p class="pty3_dep1">①(시행일) 이 법은 공포 후 6개월이 경과한 날부터 시행한다.</p>
+       <p class="pty3_dep1">②(경과조치) 「국가회계법」 제11조에 따른 국가회계기준이 시행될 때까지는 소관 물품의 분류 등에 관하여 제5조 및 제21조의 개정규정에도 불구하고 종전의 제5조 및 제21조에 따른다.</p> 
+      </div> 
+      <a name="J12003145" id="J12003145"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <img id="ar12003145btn" style="vertical-align: middle;" alt="부칙<법률 제17339호, 2020. 6. 9.>조문목록 없음" src="/LSW/images/button/btn_dot.gif" /> <input name="arInf" id="chk12003145" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제17339호, 2020. 6. 9.>체크박스 " value="12003145" /> <a class="nun" onclick="javascript:arView('ar12003145','<법률 제17339호, 2020. 6. 9.>'); return false;" href="#AJAX"> <label for="chk12003145"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제17339호, 2020. 6. 9.&gt;</span> </a> <a class="nun" onclick="javascript:fncArLawPop('법률용어 정비를 위한 기획재정위원회 소관 33개 법률 일부개정을 위한 법률', '20200609', '17339');" href="#AJAX"> <span class="sfon">(법률용어 정비를 위한 기획재정위원회 소관 33개 법률 일부개정을 위한 법률) </span> </a> </p> 
+       <p class="pty3_dep1">이 법은 공포한 날부터 시행한다. &lt;단서 생략&gt;</p> 
+      </div> 
+      <a name="J12003147" id="J12003147"></a> 
+      <div class="pgroup"> 
+       <p class="pty3" style="margin-bottom: -1px;"> <a class="nun" onclick="javascript:arView('ar12003147','<법률 제21065호,  2025. 10. 1.>'); return false;" href="#AJAX"> <img id="ar12003147btn" style="vertical-align: middle;" alt="부칙 <법률 제21065호,  2025. 10. 1.>조문목록 접기" src="/LSW/images/button/btn_cocl.gif" /> </a> <input name="arInf" id="chk12003147" style="vertical-align: middle;" type="checkbox" alt="부칙 <법률 제21065호,  2025. 10. 1.>체크박스 " value="12003147" /> <a class="nun" onclick="javascript:arView('ar12003147','<법률 제21065호,  2025. 10. 1.>'); return false;" href="#AJAX"> <label for="chk12003147"> <span class="bl"> 부      칙</span> </label> <span class="sfon">&lt;법률 제21065호, 2025. 10. 1.&gt;</span> </a> <a class="nun" onclick="javascript:fncArLawPop('정부조직법', '20251001', '21065');" href="#AJAX"> <span class="sfon">(정부조직법) </span> </a> <a class="nun" onclick="javascript:arView('ar12003147','<법률 제21065호,  2025. 10. 1.>');return false;" href="#AJAX"> <img id="ar12003147MrBtn" style="vertical-align: middle;" alt="부칙 <법률 제21065호,  2025. 10. 1.>보기" src="/LSW/images/button/btn_more_bu.gif" /> </a> </p> 
+       <p class="pty3_dep1"><span class="bl">제1조(시행일)</span> 이 법은 공포한 날부터 시행한다. 다만, 부칙 제7조에 따라 개정되는 법률 중 이 법 시행 전에 공포되었으나 시행일이 도래하지 아니한 법률을 개정한 부분은 각각 해당 법률의 시행일부터 시행하고, 다음 각 호의 개정규정은 해당 호에서 정하는 날부터 시행한다.</p>
+       <div id="ar12003147">
+        <p class="pty3_dep2"> 1. 다음 각 목의 개정규정은 2026년 1월 2일부터 시행한다. 다만, 부칙 제7조에 따라 개정되는 법률(가목 및 나목의 개정규정과 관련되는 부분으로 한정한다) 중 본문에 따른 시행일 전에 공포되었으나 본문에 따른 시행일이 도래하지 아니한 법률을 개정한 부분은 각각 해당 법률의 시행일부터 시행한다.</p>
+        <p class="pty3_dep2"> 가. 제19조제4항, 제23조, 제29조제1항제1호 및 제30조의 개정규정</p>
+        <p class="pty3_dep2"> 나. 제12조제2항, 제19조제3항, 제22조 및 제29조제2항 단서의 개정규정(재정경제부장관 및 재정경제부에 관한 부분으로 한정한다)</p>
+        <p class="pty3_dep2"> 다. 부칙 제7조에 따라 개정되는 법률(가목 및 나목의 개정규정과 관련되는 부분으로 한정한다)</p>
+        <p class="pty3_dep2"> 2. 생략</p>
+        <p class="pty3_dep1"><span class="bl">제2조</span> 부터 제6조까지 생략</p>
+        <p class="pty3_dep1"><span class="bl">제7조(다른 법률의 개정)</span> ①부터 ㉘까지 생략</p>
+        <p class="pty3_dep2"> ㉙ 물품관리법 일부를 다음과 같이 개정한다.</p>
+        <p class="pty3_dep2"> 제7조제1항, 제15조제3항 및 제21조제1항ㆍ제3항ㆍ제4항 중 “기획재정부장관”을 각각 “재정경제부장관”으로 한다.</p>
+        <p class="pty3_dep2"> ㉚부터 &lt;626&gt;까지 생략</p>
+        <p class="pty3_dep1"><span class="bl">제8조</span> 생략</p>
+       </div> 
+      </div> 
+     </div> 
+     <!-- 부칙 영역 끝 --> 
+     <!-- 별표 서식 시작 --> 
+     <!-- 별표 서식 끝 --> 
+    </div> 
+   </div> 
+  </div> 
+ </body>
+</html>

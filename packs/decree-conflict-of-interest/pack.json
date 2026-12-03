@@ -1,0 +1,24 @@
+{
+  "id": "decree-conflict-of-interest",
+  "name": "공직자의 이해충돌 방지법 시행령",
+  "label": "공직자의 이해충돌 방지법 시행령 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2025-12-30-35974",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "국민권익위원회 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "014214",
+    "title": "공직자의 이해충돌 방지법 시행령",
+    "law_type": "대통령령",
+    "promulgated_on": "2025-12-30",
+    "promulgation_no": "35974",
+    "effective_on": "2025-12-30",
+    "ministry": "국민권익위원회",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=281815",
+    "fetched_at": "2026-10-31T15:19:43+00:00",
+    "raw_sha256": "a2bf0adb8e8ce7126644c6f7144eadb09a17da327b4c5f1727a0887aa57c90ff",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}

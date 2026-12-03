@@ -1,0 +1,24 @@
+{
+  "id": "law-public-ethics",
+  "name": "공직자윤리법",
+  "label": "공직자윤리법 (법제처 공개 법령)",
+  "synthetic": false,
+  "kind": "public_law",
+  "workflow": "규정 참조",
+  "revision": "2026-08-04-21857",
+  "status": "PUBLIC_LAW_REFERENCE",
+  "scope": "인사혁신처 소관 공개 법령 · 인용 참조 전용",
+  "provenance": {
+    "law_id": "001718",
+    "title": "공직자윤리법",
+    "law_type": "법률",
+    "promulgated_on": "2026-08-04",
+    "promulgation_no": "21857",
+    "effective_on": "2026-10-02",
+    "ministry": "인사혁신처",
+    "source_url": "https://www.law.go.kr/DRF/lawService.do?target=law&type=XML&MST=290747",
+    "fetched_at": "2026-10-31T15:19:44+00:00",
+    "raw_sha256": "b619be428bc700519ac47d4259bbbdd1c9d0cd9004bbc923e2bfd6fca0da77b1",
+    "fetch_method": "law.go.kr DRF lawService"
+  }
+}
